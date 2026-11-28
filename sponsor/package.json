@@ -13,10 +13,10 @@
     "build": "tsc -p tsconfig.json --noEmit"
   },
   "dependencies": {
-    "@midnight-ntwrk/midnight-js-protocol": "4.1.1",
+    "@midnightntwrk/midnight-js-protocol": "5.0.3",
+    "@scure/bip39": "^2.4.0",
     "@stockandfoil/sdk": "0.1.0",
-    "ws": "8.21.3",
-    "@scure/bip39": "^2.4.0"
+    "ws": "8.21.3"
   },
   "devDependencies": {
     "@types/node": "^24.0.0",

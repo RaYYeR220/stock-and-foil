@@ -13,9 +13,10 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "@midnight-ntwrk/compact-runtime": "0.16.0"
+    "@midnight-ntwrk/compact-runtime": "0.21.0"
   },
   "devDependencies": {
+    "@noble/curves": "^1.9.7",
     "@types/node": "^24.0.0",
     "fast-check": "^4.10.0",
     "typescript": "^5.9.3",

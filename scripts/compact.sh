@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Compile Compact sources with toolchain 0.31.1.
+# Compile Compact sources with toolchain 0.36.1.
 #
 #   scripts/compact.sh [--skip-zk] <src.compact> <outdir>
 #
@@ -9,7 +9,7 @@
 set -euo pipefail
 export MSYS_NO_PATHCONV=1 MSYS2_ARG_CONV_EXCL='*'
 
-VERSION=0.31.1
+VERSION=0.36.1
 IMAGE="${COMPACTC_IMAGE:-stockandfoil/compactc:${VERSION}}"
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
@@ -35,13 +35,13 @@ rel_to_root() {
   echo "/w${p:${#ROOT}}"
 }
 
-if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
-  echo "building $IMAGE ..." >&2
-  docker build -q -t "$IMAGE" "$ROOT/tools/compactc" >&2
-fi
-
 host_root="$ROOT"
 if pwd -W >/dev/null 2>&1; then host_root="$(cd "$ROOT" && pwd -W)"; fi
+
+if ! docker image inspect "$IMAGE" >/dev/null 2>&1; then
+  echo "building $IMAGE ..." >&2
+  docker build -q -t "$IMAGE" "${host_root}/tools/compactc" >&2
+fi
 
 src="$(rel_to_root "${pos[0]}")"
 out="$(rel_to_root "${pos[1]}")"
