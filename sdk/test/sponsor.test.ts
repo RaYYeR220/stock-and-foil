@@ -6,7 +6,7 @@
 // says, so a transaction it mis-reads is a transaction the allowlist does not really cover. It
 // reads the ledger's own objects structurally, which is what these cases pin down.
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import type { FinalizedTransaction } from '@midnight-ntwrk/midnight-js-protocol/ledger';
+import type { FinalizedTransaction } from '@midnightntwrk/midnight-js-protocol/v9';
 import {
   describeTransaction,
   deserializeSponsoredTx,
@@ -191,6 +191,7 @@ describe('requestSponsorship', () => {
 
 describe('sponsoredWalletAdapter', () => {
   const base = (paysDustFees: boolean | undefined): WalletAdapter => ({
+    supportedEras: ['v9'],
     paysDustFees,
     getCoinPublicKey: () => 'coin',
     getEncryptionPublicKey: () => 'enc',

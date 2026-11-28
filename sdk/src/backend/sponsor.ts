@@ -35,8 +35,8 @@ import type {
   Proof,
   SignatureEnabled,
   TransactionId,
-} from '@midnight-ntwrk/midnight-js-protocol/ledger';
-import { Transaction } from '@midnight-ntwrk/midnight-js-protocol/ledger';
+} from '@midnightntwrk/midnight-js-protocol/v9';
+import { Transaction } from '@midnightntwrk/midnight-js-protocol/v9';
 import { fromHex, hex } from '../bytes.js';
 import type { WalletAdapter } from './providers.js';
 
@@ -213,7 +213,14 @@ export function deserializeSponsoredTx(txHex: string): FinalizedTransaction {
   }
 }
 
-export const serializeSponsoredTx = (tx: FinalizedTransaction): string => hex(tx.serialize());
+/**
+ * The hex a sponsor is handed.
+ *
+ * Takes anything that serializes itself, which is both of the things that reach it: a ledger
+ * `FinalizedTransaction` the service rebuilt, and the era-tagged handle midnight-js hands a
+ * wallet provider. Both write the same bytes, which is the whole reason the handle exists.
+ */
+export const serializeSponsoredTx = (tx: { serialize(): Uint8Array }): string => hex(tx.serialize());
 
 // ------------------------------------------------------------------------------------- the client
 

@@ -12,6 +12,9 @@
  * The four `BAD_*_KEY*` codes are raised by the **constructor**, so they refuse a deployment
  * rather than a call: a registry whose disclosure ceremony is degenerate or inconsistent cannot
  * be created in the first place.
+ *
+ * `BAD_ACK_SIGNATURE` belongs to `acknowledgeBySignature`, where the acknowledgment is an ECDSA
+ * signature the buyer's own system made rather than a transaction the buyer sent.
  */
 export const REFUSAL_CODES = [
   'ALREADY_ACKNOWLEDGED',
@@ -19,6 +22,7 @@ export const REFUSAL_CODES = [
   'ALREADY_CLAIMED',
   'ALREADY_ENCUMBERED',
   'ALREADY_SETTLED',
+  'BAD_ACK_SIGNATURE',
   'BAD_AUDITOR_KEY',
   'BAD_DISCLOSURE_KEY',
   'BAD_EPHEMERAL',
@@ -64,6 +68,8 @@ export const REFUSAL_MESSAGES: Record<RefusalCode, string> = {
   ALREADY_CLAIMED: 'The proceeds of this invoice have already been paid out.',
   ALREADY_ENCUMBERED: 'This receivable is already pledged to a financier.',
   ALREADY_SETTLED: 'This invoice has already been settled through the registry.',
+  BAD_ACK_SIGNATURE:
+    'The buyer’s signature does not cover these invoice terms, or was not made by the key the operator admitted.',
   BAD_AUDITOR_KEY: 'The auditor key is degenerate or duplicates another registry key.',
   BAD_DISCLOSURE_KEY: 'The disclosure key is degenerate; records sealed to it would have no secrecy.',
   BAD_EPHEMERAL: 'The sealing key for this record was degenerate; retry with fresh randomness.',
@@ -123,15 +129,23 @@ export class Refusal extends Error {
 export const isRefusal = (error: unknown): error is Refusal => error instanceof Refusal;
 
 /**
- * Flattens an error and its `cause` chain. The simulator throws
- * `CompactError: failed assert: X`; `callTx` wraps the same text in a scoped-transaction error
- * whose `cause.message` carries it.
+ * Flattens an error, its `cause` chain and any failures it aggregates.
+ *
+ * The simulator rejects with `CompactError: failed assert: X`. On a network the same text is
+ * wrapped, and a single `cause` is no longer enough to find it: midnight-js reports a contract
+ * execution as an error carrying *every* failure in an `errors` array and nominating only one of
+ * them as `cause` — the first *coded* one, which is rarely the assert — and the wallet raises an
+ * `AggregateError` when a failed operation also failed to unwind. Following both edges means a
+ * refusal stays a typed `Refusal` wherever in that structure the assert ended up.
  */
 function messages(error: unknown, depth = 0): string {
   if (error === null || error === undefined || depth > 8) return '';
   const own = error instanceof Error ? error.message : String(error);
-  const cause = (error as { cause?: unknown }).cause;
-  return cause === undefined ? own : `${own} ${messages(cause, depth + 1)}`;
+  const nested = [
+    (error as { cause?: unknown }).cause,
+    ...((error as { errors?: unknown }).errors instanceof Array ? (error as { errors: unknown[] }).errors : []),
+  ].filter((e) => e !== undefined && e !== null);
+  return nested.reduce<string>((text, e) => `${text} ${messages(e, depth + 1)}`, own);
 }
 
 /** The refusal code carried by an error, or `undefined` if it is not a refusal. */

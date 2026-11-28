@@ -26,13 +26,13 @@ interface Sandbox {
   invoice: Invoice;
 }
 
-const deploy = (keys: RegistryKeys): SimulatorBackend =>
+const deploy = (keys: RegistryKeys): Promise<SimulatorBackend> =>
   SimulatorBackend.deploy({ constructorArgs: keys.constructorArgs, operator: keys.operator, now: T0 });
 
 /** A world with one receivable acknowledged, offered and pledged: every ledger map is populated. */
 async function sandbox(): Promise<Sandbox> {
   const keys = generateRegistryKeys();
-  const backend = deploy(keys);
+  const backend = await deploy(keys);
   const operator = new OperatorClient(backend, keys.operator);
   const debtor = new DebtorClient(backend, generatePersona('debtor'));
   const seller = new SellerClient(backend, generatePersona('seller'));
@@ -110,7 +110,7 @@ describe('the snapshot codec', () => {
 
     // What a reload does: the same keys deploy the same registry again, and the stored world is
     // restored on top of it.
-    const reloaded = deploy(world.keys);
+    const reloaded = await deploy(world.keys);
     expect((await reloaded.publicState()).counts.pledges).toBe(0);
     reloaded.restore(decodeSnapshot(text));
 
@@ -129,7 +129,7 @@ describe('the snapshot codec', () => {
   it('carries the block time the sandbox was left at', async () => {
     const world = await sandbox();
     world.backend.advanceBy(30n * DAY);
-    const reloaded = deploy(world.keys);
+    const reloaded = await deploy(world.keys);
     reloaded.restore(decodeSnapshot(encodeSnapshot(world.backend.snapshot())));
     expect(await reloaded.now()).toBe(T0 + 30n * DAY);
   });

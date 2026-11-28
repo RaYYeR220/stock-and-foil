@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 //
 // The network backend: the same `RegistryBackend` surface, running against a deployed contract
-// through midnight-js 4.1.1. Role clients cannot tell it apart from the simulator.
+// through midnight-js 5. Role clients cannot tell it apart from the simulator.
 //
 // Two things are worth knowing. Each persona gets its own private-state id, so the witnesses of
 // a call see only that persona's secret — a financier's process never holds the seller's key.
@@ -11,8 +11,8 @@ import {
   createCircuitMaintenanceTxInterfaces,
   deployContract,
   findDeployedContract,
-} from '@midnight-ntwrk/midnight-js-contracts';
-import { CompiledContract } from '@midnight-ntwrk/midnight-js-protocol/compact-js';
+} from '@midnightntwrk/midnight-js-contracts';
+import { CompiledContract } from '@midnightntwrk/midnight-js-protocol/v9/compact-js';
 import * as RT from '@midnight-ntwrk/compact-runtime';
 import {
   Contract,
@@ -121,7 +121,7 @@ interface InitialState {
 /** Structural view of the compiled contract class, enough to subset it. */
 interface ContractShape {
   provableCircuits: Record<string, unknown>;
-  initialState(...args: unknown[]): InitialState;
+  initialState(...args: unknown[]): Promise<InitialState>;
 }
 
 type AnyContract = new (w: unknown) => ContractShape;
@@ -172,8 +172,8 @@ function subsetContract(circuits: readonly string[]): AnyContract {
       );
     }
 
-    override initialState(...args: unknown[]): InitialState {
-      const result = super.initialState(...args);
+    override async initialState(...args: unknown[]): Promise<InitialState> {
+      const result = await super.initialState(...args);
       const full = result.currentContractState;
       const trimmed = new RT.ContractState();
       trimmed.data = full.data;
@@ -210,7 +210,6 @@ export class NetworkBackend implements RegistryBackend {
       overrides: options.endpoints,
     });
     this.privateStateIdOf = options.privateStateId ?? defaultPrivateStateId;
-    this.providers.privateStateProvider.setContractAddress(options.contractAddress);
   }
 
   /**
@@ -233,10 +232,10 @@ export class NetworkBackend implements RegistryBackend {
     const resume = options.resume;
     let data: { contractAddress: string; txId?: string };
     if (resume) {
-      // The constructor and its first keys are already on chain. Scope the private-state store
-      // to that contract so the deployer's stored signing key — the maintenance authority —
-      // is the one the maintenance interface picks up.
-      options.providers.privateStateProvider.setContractAddress(resume.contractAddress);
+      // The constructor and its first keys are already on chain. Nothing has to be scoped by
+      // hand any more: a signing key lives under its own contract address in the private-state
+      // provider, so the maintenance interface reads the deployer's key — the maintenance
+      // authority — from the address it is handed below.
       data = { contractAddress: resume.contractAddress, txId: resume.deployTxId };
     } else {
       progress({ stage: 'deploy', index: 1, total });
@@ -297,8 +296,10 @@ export class NetworkBackend implements RegistryBackend {
     if (!fn) throw new Error(`circuit ${circuit} is not exported by the contract`);
 
     // The witnesses read the private state through the provider, so the per-call inputs are
-    // written immediately before the circuit runs.
-    await this.providers.privateStateProvider.set(privateStateId, { ...persona, call: inputs });
+    // written immediately before the circuit runs, into this contract's own view of the store.
+    await this.providers.privateStateProvider
+      .forContract(this.contractAddress)
+      .set(privateStateId, { ...persona, call: inputs });
     try {
       const result = await fn(...args);
       return {
@@ -337,11 +338,17 @@ export class NetworkBackend implements RegistryBackend {
 
   // ------------------------------------------------------------------------------- Network extras
 
-  /** The projected ledger as the indexer serves it. */
+  /**
+   * The projected ledger as the indexer serves it.
+   *
+   * The indexer hands back the bytes the ledger wrote plus the era that wrote them, and never a
+   * decoded state — so the state is decoded here, with this process's own runtime, which is the
+   * only one whose `ledger()` projection matches the contract we compiled against.
+   */
   async ledgerState(): Promise<Ledger> {
-    const state = await this.providers.publicDataProvider.queryContractState(this.contractAddress);
-    if (!state) throw new Error(`no contract state at ${this.contractAddress}`);
-    return ledger(state.data);
+    const read = await this.providers.publicDataProvider.queryContractState(this.contractAddress);
+    if (!read) throw new Error(`no contract state at ${this.contractAddress}`);
+    return ledger(read.contractState.deserialize({ v9: RT.ContractState }).data);
   }
 
   /** Forgets the cached per-persona contract handles, e.g. after rotating a persona's key. */

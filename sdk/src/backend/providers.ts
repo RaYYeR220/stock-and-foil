@@ -4,32 +4,32 @@
 // no `process`, no `ws`. The two pieces that differ between a CLI and a browser — where ZK
 // artifacts come from and where the private state is kept — are injected, and the Node-only
 // implementations live in `./node.ts`, which a browser bundle never imports.
-import { FetchZkConfigProvider } from '@midnight-ntwrk/midnight-js-fetch-zk-config-provider';
-import { httpClientProofProvider } from '@midnight-ntwrk/midnight-js-http-client-proof-provider';
-import { indexerPublicDataProvider } from '@midnight-ntwrk/midnight-js-indexer-public-data-provider';
-import { setNetworkId, type NetworkId } from '@midnight-ntwrk/midnight-js-network-id';
+import { FetchZkConfigProvider } from '@midnightntwrk/midnight-js-fetch-zk-config-provider';
+import { httpClientProofProvider } from '@midnightntwrk/midnight-js-http-client-proof-provider';
+import { indexerPublicDataProvider } from '@midnightntwrk/midnight-js-indexer-public-data-provider';
 import type {
   ContractAddress,
   SigningKey,
-} from '@midnight-ntwrk/midnight-js-protocol/compact-runtime';
+} from '@midnightntwrk/midnight-js-protocol/v9/compact-runtime';
+import type { TransactionId } from '@midnightntwrk/midnight-js-protocol/v9';
+import { Transaction } from '@midnightntwrk/midnight-js-protocol/v9';
 import type {
-  Binding,
-  FinalizedTransaction,
-  Proof,
-  SignatureEnabled,
-  TransactionId,
-} from '@midnight-ntwrk/midnight-js-protocol/ledger';
-import { Transaction } from '@midnight-ntwrk/midnight-js-protocol/ledger';
-import type {
+  AnyProvableCircuitId,
+  ContractPrivateStates,
+  FinalizedTx,
+  MidnightProvider,
   MidnightProviders,
+  PrivateStateExport,
   PrivateStateId,
   PrivateStateProvider,
   ProofProvider,
   PublicDataProvider,
-  UnboundTransaction,
+  SigningKeyExport,
+  UnboundTx,
   WalletProvider,
   ZKConfigProvider,
-} from '@midnight-ntwrk/midnight-js-types';
+} from '@midnightntwrk/midnight-js-types';
+import { LedgerTransaction } from '@midnightntwrk/midnight-js-types';
 import type { StockAndFoilPrivateState } from '@stockandfoil/contract';
 import { fromHex, hex, type UserAddress } from '../bytes.js';
 import { hexOnlyCodec, type AddressCodecs } from './address.js';
@@ -65,17 +65,32 @@ export {
 export const DEFAULT_PROOF_TIMEOUT_MS = 1_800_000;
 
 /**
+ * How long a transaction this SDK builds stays valid.
+ *
+ * One hour, which is what the wallet SDK's own `ttlOneHour` used to supply per call. It is a
+ * property of the provider set now (`providers.config.ttlSeconds`), so it is stated once here
+ * rather than at every call site, and the framework counts it from the moment it starts building.
+ */
+export const DEFAULT_TTL_SECONDS = 3_600;
+
+/**
+ * The ledger era this SDK's contract is compiled for, and therefore the only era its providers
+ * serve. Declared rather than inferred: midnight-js reads `supportedEras` off all three
+ * transaction providers before it starts proving, so a set that cannot carry a transaction end to
+ * end is refused before anything is paid for.
+ */
+export const SUPPORTED_ERAS = ['v9'] as const;
+
+/**
  * Everything the SDK needs from a wallet, and nothing more. A headless wallet-sdk facade (CLI)
- * and a DApp Connector wallet (browser) both reduce to these four methods, which are exactly
+ * and a DApp Connector wallet (browser) both reduce to these methods, which are exactly
  * midnight-js's `WalletProvider` and `MidnightProvider`.
  *
  * Implementers must keep one rule from the spike: a transaction that *receives* unshielded funds
  * — `payInvoice` does — has to be signed between balancing and finalizing, otherwise the node
  * rejects it. The headless adapter in `./node.ts` does this with `signRecipe`.
  */
-export interface WalletAdapter extends WalletProvider {
-  /** Submits a balanced, finalized transaction and returns its id. */
-  submitTx(tx: FinalizedTransaction): Promise<TransactionId>;
+export interface WalletAdapter extends WalletProvider, MidnightProvider {
   /** The 32-byte unshielded address to pay claims to, when the wallet can supply one. */
   userAddress?(): Promise<UserAddress>;
   /** Releases wallet resources, if any. */
@@ -94,10 +109,10 @@ export interface WalletAdapter extends WalletProvider {
 
 /** The provider bundle a `NetworkBackend` runs on. */
 export interface RegistryProviders
-  extends MidnightProviders<string, PrivateStateId, StockAndFoilPrivateState> {
+  extends MidnightProviders<AnyProvableCircuitId, PrivateStateId, StockAndFoilPrivateState> {
   privateStateProvider: PrivateStateProvider<PrivateStateId, StockAndFoilPrivateState>;
   publicDataProvider: PublicDataProvider;
-  zkConfigProvider: ZKConfigProvider<string>;
+  zkConfigProvider: ZKConfigProvider<AnyProvableCircuitId>;
   proofProvider: ProofProvider;
   walletProvider: WalletAdapter;
   midnightProvider: WalletAdapter;
@@ -119,12 +134,24 @@ export interface CreateProvidersOptions {
   proofProvider?: ProofProvider;
   /** Where per-persona private state is kept. Defaults to an in-memory store. */
   privateStateProvider?: PrivateStateProvider<PrivateStateId, StockAndFoilPrivateState>;
+  /**
+   * Where public chain data is read from. Defaults to the indexer at `endpoints.indexerHttpUrl`.
+   *
+   * Worth overriding more often than it looks, because building a transaction is no longer a
+   * purely local act: midnight-js asks this provider for the network's protocol version before
+   * it composes a deploy or a call, so that it builds against the ledger era the chain is
+   * actually on. A caller that already holds that answer — or a test that has no indexer —
+   * supplies it here instead.
+   */
+  publicDataProvider?: PublicDataProvider;
   endpoints?: Partial<NetworkEndpoints>;
   /** Blockfrost project token, required on `preprod` and `mainnet` unless `endpoints` carries one. */
   blockfrostToken?: string;
   /** Environment to read the token from when it was not passed; a Node caller passes `process.env`. */
   env?: Environment;
   proofTimeoutMs?: number;
+  /** How long a built transaction stays valid. Defaults to {@link DEFAULT_TTL_SECONDS}. */
+  ttlSeconds?: number;
   /**
    * WebSocket implementation for the indexer subscription. Browsers have one; Node does not, so
    * `createHeadlessWallet` installs `ws` globally — pass one here for any other Node caller.
@@ -133,8 +160,11 @@ export interface CreateProvidersOptions {
 }
 
 /**
- * Builds the provider bundle and pins the global network id, which the ledger uses to encode
- * addresses. Call this once per process or page.
+ * Builds the provider bundle for one network.
+ *
+ * The network id is part of the bundle rather than process-global state: midnight-js 5 reads it
+ * from `providers.config` while it builds each transaction, so two registries on two networks can
+ * be driven from one process and a Bech32m key is checked against the network it was encoded for.
  *
  * On `preprod` and `mainnet` the indexer and node URLs are Blockfrost's and carry a project
  * token; `resolveEndpoints` raises `MissingBlockfrostTokenError` here rather than letting a
@@ -146,19 +176,26 @@ export function createProviders(options: CreateProvidersOptions): RegistryProvid
     env: options.env,
     overrides: options.endpoints,
   });
-  setNetworkId(options.network as NetworkId);
-  const zkConfigProvider = options.zkConfigProvider;
+  const zkConfigProvider = options.zkConfigProvider as ZKConfigProvider<AnyProvableCircuitId>;
   return {
+    config: {
+      networkId: options.network,
+      ttlSeconds: options.ttlSeconds ?? DEFAULT_TTL_SECONDS,
+    },
     privateStateProvider: options.privateStateProvider ?? inMemoryPrivateStateProvider(),
-    publicDataProvider: indexerPublicDataProvider(
-      endpoints.indexerHttpUrl,
-      endpoints.indexerWsUrl,
-      options.webSocket as never,
-    ),
+    publicDataProvider:
+      options.publicDataProvider ??
+      indexerPublicDataProvider({
+        queryURL: endpoints.indexerHttpUrl,
+        subscriptionURL: endpoints.indexerWsUrl,
+        webSocket: options.webSocket as never,
+      }),
     zkConfigProvider,
     proofProvider:
       options.proofProvider ??
-      httpClientProofProvider(endpoints.proofServerUrl, zkConfigProvider, {
+      httpClientProofProvider({
+        url: endpoints.proofServerUrl,
+        zkConfigProvider,
         timeout: options.proofTimeoutMs ?? DEFAULT_PROOF_TIMEOUT_MS,
       }),
     walletProvider: options.wallet,
@@ -181,32 +218,45 @@ export function createProviders(options: CreateProvidersOptions): RegistryProvid
  * passes `fetch.bind(window)` for exactly this reason.
  */
 export const fetchZkConfigProvider = (baseUrl: string): ZKConfigProvider<string> =>
-  new FetchZkConfigProvider<string>(baseUrl, globalThis.fetch.bind(globalThis));
+  new FetchZkConfigProvider<string>(baseUrl, { fetchFunc: globalThis.fetch.bind(globalThis) as never });
 
 /**
  * Private state that lives only for this page or process. Enough for a browser session; the CLI
  * uses the LevelDB-backed provider from `./node.ts` so personas survive between commands.
+ *
+ * Private state is reached per contract now: `forContract(address)` hands back a view whose keys
+ * are scoped to that address, which is what `setContractAddress` used to do to the whole store.
+ * Two registries can therefore be driven from one provider without one's personas answering for
+ * the other's.
  */
 export function inMemoryPrivateStateProvider(): PrivateStateProvider<PrivateStateId, StockAndFoilPrivateState> {
   const states = new Map<string, StockAndFoilPrivateState>();
   const signingKeys = new Map<ContractAddress, SigningKey>();
-  let scope: ContractAddress | undefined;
-  const key = (id: PrivateStateId): string => `${scope ?? ''}:${id}`;
   const unsupported = (what: string): never => {
     throw new Error(`the in-memory private state provider cannot ${what}`);
   };
+  const forContract = (contractAddress: ContractAddress): ContractPrivateStates<PrivateStateId, StockAndFoilPrivateState> => {
+    const scope = contractAddress.toLowerCase();
+    const key = (id: PrivateStateId): string => `${scope}:${id}`;
+    return {
+      contractAddress: scope,
+      set: async (id, state) => {
+        states.set(key(id), state);
+      },
+      get: async (id) => states.get(key(id)) ?? null,
+      remove: async (id) => {
+        states.delete(key(id));
+      },
+      clear: async () => {
+        for (const stored of [...states.keys()]) if (stored.startsWith(`${scope}:`)) states.delete(stored);
+      },
+      exportPrivateStates: async (): Promise<PrivateStateExport> => unsupported('export private states'),
+      importPrivateStates: async () => unsupported('import private states'),
+    };
+  };
   return {
-    setContractAddress: (address) => {
-      scope = address;
-    },
-    set: async (id, state) => {
-      states.set(key(id), state);
-    },
-    get: async (id) => states.get(key(id)) ?? null,
-    remove: async (id) => {
-      states.delete(key(id));
-    },
-    clear: async () => states.clear(),
+    forContract,
+    clearAll: async () => states.clear(),
     setSigningKey: async (address, signingKey) => {
       signingKeys.set(address, signingKey);
     },
@@ -215,9 +265,7 @@ export function inMemoryPrivateStateProvider(): PrivateStateProvider<PrivateStat
       signingKeys.delete(address);
     },
     clearSigningKeys: async () => signingKeys.clear(),
-    exportPrivateStates: async () => unsupported('export private states'),
-    importPrivateStates: async () => unsupported('import private states'),
-    exportSigningKeys: async () => unsupported('export signing keys'),
+    exportSigningKeys: async (): Promise<SigningKeyExport> => unsupported('export signing keys'),
     importSigningKeys: async () => unsupported('import signing keys'),
   };
 }
@@ -226,7 +274,7 @@ export function inMemoryPrivateStateProvider(): PrivateStateProvider<PrivateStat
 // DApp Connector
 
 /**
- * The subset of `@midnight-ntwrk/dapp-connector-api` 4.0.1's `ConnectedAPI` a registry needs.
+ * The subset of `@midnightntwrk/dapp-connector-api` 4.1.0's `ConnectedAPI` a registry needs.
  * Typed structurally so the browser bundle does not depend on the connector package.
  */
 export interface DAppConnectorWallet {
@@ -284,8 +332,9 @@ export class WalletResponseError extends Error {
 
 /**
  * Wraps a connected browser wallet as a `WalletAdapter`. The connector speaks hex-serialized
- * transactions, so this converts in both directions; the wallet signs and pays fees itself,
- * which covers the `signRecipe` step the headless adapter has to do by hand.
+ * transactions and midnight-js speaks era-tagged handles, so this converts in both directions;
+ * the wallet signs and pays fees itself, which covers the `signRecipe` step the headless adapter
+ * has to do by hand.
  */
 export function dappConnectorWalletAdapter(
   wallet: DAppConnectorWallet,
@@ -296,21 +345,19 @@ export function dappConnectorWalletAdapter(
   const decodeEncryption = options.decodeEncryptionPublicKey ?? hexOnlyCodec('encryption public key');
   const payFees = options.payFees ?? true;
   return {
+    supportedEras: SUPPORTED_ERAS,
     paysDustFees: payFees,
     // Hex, both of them, because midnight-js converts the coin public key on some call sites
     // and neither key on others. See ./address.ts.
     getCoinPublicKey: () => decodeCoin(keys.coinPublicKey),
     getEncryptionPublicKey: () => decodeEncryption(keys.encryptionPublicKey),
-    async balanceTx(tx: UnboundTransaction): Promise<FinalizedTransaction> {
+    async balanceTx(tx: UnboundTx): Promise<FinalizedTx> {
       const sent = hex(tx.serialize());
       const balanced = await wallet.balanceUnsealedTransaction(sent, { payFees });
       try {
-        return Transaction.deserialize<SignatureEnabled, Proof, Binding>(
-          'signature',
-          'proof',
-          'binding',
-          fromHex(balanced.tx),
-        );
+        // A handle only accepts bytes carrying the header its era writes for that stage, so
+        // sealing the answer as `Finalized` *is* the check that the wallet bound it.
+        return LedgerTransaction.fromBytes(tx.era, 'Finalized', fromHex(balanced.tx), 'balanceTx');
       } catch (cause) {
         // The wallet is supposed to fund, sign and *bind* the transaction, which changes its
         // binding from `embedded-fr` to `pedersen-schnorr`. Getting the unbound one back means
@@ -325,9 +372,12 @@ export function dappConnectorWalletAdapter(
         );
       }
     },
-    async submitTx(tx: FinalizedTransaction): Promise<TransactionId> {
+    async submitTx(tx: FinalizedTx): Promise<TransactionId> {
       await wallet.submitTransaction(hex(tx.serialize()));
-      return tx.identifiers()[0] ?? String(tx.transactionHash());
+      // The handle carries bytes, not a transaction: the identifier a contract call is keyed by
+      // is read off the decoded transaction of the handle's own era.
+      const decoded = tx.deserialize({ v9: Transaction });
+      return decoded.identifiers()[0] ?? String(decoded.transactionHash());
     },
     async userAddress(): Promise<UserAddress> {
       const { unshieldedAddress } = await wallet.getUnshieldedAddress();

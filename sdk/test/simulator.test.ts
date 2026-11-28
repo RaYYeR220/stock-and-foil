@@ -56,7 +56,7 @@ interface World {
 
 async function setup(): Promise<World> {
   const keys = generateRegistryKeys();
-  const backend = SimulatorBackend.deploy({
+  const backend = await SimulatorBackend.deploy({
     constructorArgs: keys.constructorArgs,
     operator: keys.operator,
     now: T0,
@@ -352,7 +352,7 @@ describe('federation: one marker, many registries', () => {
   /** A second, entirely separate registry — new operator and new ceremony, same participants. */
   async function secondRegistry(): Promise<World> {
     const keys = generateRegistryKeys();
-    const backend = SimulatorBackend.deploy({
+    const backend = await SimulatorBackend.deploy({
       constructorArgs: keys.constructorArgs,
       operator: keys.operator,
       now: T0,

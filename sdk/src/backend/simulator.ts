@@ -33,6 +33,8 @@ const COIN_PUBLIC_KEY = '0'.repeat(64);
 
 type CircuitResult = RT.CircuitResults<StockAndFoilPrivateState, unknown>;
 type ContractState = RT.ChargedState | RT.ContractState;
+/** The two effect maps a settlement can move value through. */
+type UnshieldedEffect = 'unshieldedInputs' | 'unshieldedOutputs';
 
 /** A complete world: the contract state and the clock the circuits read. */
 export interface SimulatorSnapshot {
@@ -49,16 +51,19 @@ export interface SimulatorDeployOptions {
   now?: bigint;
 }
 
-type EffectKey = { raw: string } | [{ raw: string }, { address: string } | undefined];
-
-function effectTotal(result: CircuitResult, kind: string, color: Uint8Array): bigint {
-  const effects = (result.context.currentQueryContext as unknown as { effects?: Record<string, Map<EffectKey, bigint>> })
-    .effects;
+/**
+ * Value of one token colour an execution declared as moved.
+ *
+ * The maps are keyed by `TokenType`, a tagged union, and the DUST variant carries no colour at
+ * all — so the key is matched on `raw` rather than destructured, and a colour that is not there
+ * contributes nothing instead of throwing.
+ */
+function effectTotal(result: CircuitResult, kind: UnshieldedEffect, color: Uint8Array): bigint {
+  const effects = result.context.callContext.currentQueryContext.effects;
   const want = hex(color);
   let total = 0n;
-  for (const [key, value] of effects?.[kind] ?? new Map<EffectKey, bigint>()) {
-    const token = Array.isArray(key) ? key[0] : key;
-    if (token.raw === want) total += value;
+  for (const [token, value] of effects[kind]) {
+    if ('raw' in token && token.raw === want) total += value;
   }
   return total;
 }
@@ -88,10 +93,10 @@ export class SimulatorBackend implements RegistryBackend {
     this.genesis = { state, now };
   }
 
-  static deploy(options: SimulatorDeployOptions): SimulatorBackend {
+  static async deploy(options: SimulatorDeployOptions): Promise<SimulatorBackend> {
     const args = options.constructorArgs;
     const contract = new Contract(witnesses);
-    const initial = contract.initialState(
+    const initial = await contract.initialState(
       RT.createConstructorContext(options.operator, COIN_PUBLIC_KEY),
       args.operatorId,
       args.disclosurePk,
@@ -118,28 +123,30 @@ export class SimulatorBackend implements RegistryBackend {
     const started = Date.now();
     const circuits = this.contract.impureCircuits as unknown as Record<
       string,
-      ((context: RT.CircuitContext<StockAndFoilPrivateState>, ...rest: unknown[]) => CircuitResult) | undefined
+      ((context: RT.CircuitContext<StockAndFoilPrivateState>, ...rest: unknown[]) => Promise<CircuitResult>) | undefined
     >;
     const fn = circuits[circuit];
     if (!fn) throw new Error(`circuit ${circuit} is not exported by the contract`);
 
-    const context = RT.createCircuitContext<StockAndFoilPrivateState>(
-      this.contractAddress,
-      COIN_PUBLIC_KEY,
-      this.state,
-      { ...persona, call: inputs },
-      undefined,
-      undefined,
-      Number(this.clock),
-    );
+    const context = RT.createCircuitContext<StockAndFoilPrivateState>({
+      circuitId: circuit,
+      contractAddress: this.contractAddress,
+      coinPublicKeyOrZswapState: COIN_PUBLIC_KEY,
+      contractState: this.state,
+      privateState: { ...persona, call: inputs },
+      time: Number(this.clock),
+    });
     let result: CircuitResult;
     try {
-      result = fn(context, ...args);
+      // Awaited here and nowhere else: a failed assert now arrives as a rejection, and letting
+      // it escape this frame would turn every refusal into an unhandled rejection instead of a
+      // `Refusal` the caller can read.
+      result = await fn(context, ...args);
     } catch (error) {
       // The state is only adopted on success, so a refused call changes nothing.
       rethrowAsRefusal(error, circuit);
     }
-    this.state = result.context.currentQueryContext.state;
+    this.state = result.context.callContext.currentQueryContext.state;
     this.lastResult = result;
     return {
       circuit,

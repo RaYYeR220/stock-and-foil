@@ -12,18 +12,18 @@
 // methods, their return shapes, and both encodings a wallet is observed to use for keys — and
 // the tests drive the adapter the way midnight-js drives it.
 //
-// Two call sites in `@midnight-ntwrk/midnight-js-contracts` 4.1.1 decide what "correct" means
-// here, and they disagree, which is why hex is the only safe answer:
+// Two kinds of call site in `@midnightntwrk/midnight-js-contracts` 5.0.3 decide what "correct"
+// means here, and they disagree, which is why hex is the only safe answer:
 //
-//   createUnprovenDeployTx (line 997) and createUnprovenCallTx (1460/1463) wrap the coin
-//     public key in `parseCoinPublicKeyToHex(...)`, so they accept either encoding — but they
-//     pass `getEncryptionPublicKey()` straight through with no conversion at all;
-//   createUnprovenInsertVerifierKeyTx (399), …RemoveVerifierKey (471) and …ReplaceAuthority
-//     (548) pass `getCoinPublicKey()` straight through too.
+//   the deploy and the call paths wrap the coin public key in `parseCoinPublicKeyToHex(...)`, so
+//     they accept either encoding — but they pass `getEncryptionPublicKey()` straight through
+//     with no conversion at all;
+//   the three maintenance paths — insert and remove a verifier key, replace the authority —
+//     pass `getCoinPublicKey()` straight through too.
 //
-// Line 399 is our ten verifier-key maintenance transactions. An adapter that returned Bech32m
-// would have deployed and then failed at transaction 2 of 11, on mainnet, after the money was
-// spent. Hex out of the adapter satisfies both kinds of call site.
+// The first of those is our ten verifier-key maintenance transactions. An adapter that returned
+// Bech32m would have deployed and then failed at transaction 2 of 11, on mainnet, after the money
+// was spent. Hex out of the adapter satisfies both kinds of call site.
 import { existsSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -34,8 +34,8 @@ import {
   ShieldedCoinPublicKey,
   ShieldedEncryptionPublicKey,
   UnshieldedAddress,
-} from '@midnight-ntwrk/wallet-sdk-address-format';
-import { parseCoinPublicKeyToHex, parseEncPublicKeyToHex } from '@midnight-ntwrk/midnight-js-utils';
+} from '@midnightntwrk/wallet-sdk-address-format';
+import { parseCoinPublicKeyToHex, parseEncPublicKeyToHex } from '@midnightntwrk/midnight-js-utils';
 import { dappConnectorWalletAdapter, loadAddressCodecs, type DAppConnectorWallet } from '../src/index.js';
 import { hex } from '../src/bytes.js';
 
@@ -133,7 +133,7 @@ const adapterFor = async (encoding: 'bech32m' | 'hex') => {
 
 describe('the upstream quirk this all turns on', () => {
   // Pinned deliberately. `MidnightBech32m.prototype.decode(tclass, …)` resolves
-  // `tclass[Bech32mSymbol]`, and in wallet-sdk-address-format 3.1.2 the two shielded *key*
+  // `tclass[Bech32mSymbol]`, and in wallet-sdk-address-format 4.0.1 the two shielded *key*
   // classes carry only `static codec`, while the three *address* classes carry both. So the
   // obvious call throws for keys and works for addresses. If a future version attaches the
   // symbol to all five, this test fails and we can simplify.
@@ -198,7 +198,13 @@ describe.each(['bech32m', 'hex'] as const)('a 1AM wallet reporting %s keys', (en
   it('submits the transaction as hex and reports the identifier back', async () => {
     const { adapter, wallet } = await adapterFor(encoding);
     const bytes = new Uint8Array([1, 2, 3, 0xff]);
-    const stub = { serialize: () => bytes, identifiers: () => ['tx-identifier'], transactionHash: () => 'hash' };
+    // A midnight-js handle carries bytes and nothing else, so the identifier a contract call is
+    // keyed by is read off the transaction the handle decodes to — which is what this stands in
+    // for, rather than the bare ledger transaction the adapter used to be handed.
+    const stub = {
+      serialize: () => bytes,
+      deserialize: () => ({ identifiers: () => ['tx-identifier'], transactionHash: () => 'hash' }),
+    };
     const id = await adapter.submitTx(stub as never);
     expect(wallet.calls.submitted).toEqual(['010203ff']);
     expect(id).toBe('tx-identifier');
@@ -206,7 +212,8 @@ describe.each(['bech32m', 'hex'] as const)('a 1AM wallet reporting %s keys', (en
 
   it('asks the wallet to balance, and tells it who pays the fee', async () => {
     const { adapter, wallet } = await adapterFor(encoding);
-    const stub = { serialize: () => new Uint8Array([0xaa]) };
+    // `era` is what the adapter seals the answer back into, so a handle stands or falls by it.
+    const stub = { era: 'v9', serialize: () => new Uint8Array([0xaa]) };
     await adapter.balanceTx(stub as never).catch(() => undefined);
     expect(wallet.calls.balanced).toHaveLength(1);
     expect(wallet.calls.balanced[0]!.tx).toBe('aa');
@@ -215,7 +222,7 @@ describe.each(['bech32m', 'hex'] as const)('a 1AM wallet reporting %s keys', (en
 
   it('says so plainly when the wallet gives back something that is not a bound transaction', async () => {
     const { adapter } = await adapterFor(encoding);
-    const stub = { serialize: () => new Uint8Array([0xaa]) };
+    const stub = { era: 'v9', serialize: () => new Uint8Array([0xaa]) };
     // The fake echoes the bytes, which is the real failure mode: a wallet that balanced but
     // did not bind. Without this the operator sees a complaint about a serialization header
     // tag, which says nothing about what to do.
@@ -291,6 +298,11 @@ describe('when the wallet returns something the adapter cannot use', () => {
 // and the operator's hand: the proof provider throws a sentinel and the test asserts that the
 // sentinel is what comes back. Reaching it means everything before it worked.
 //
+// One thing before proving is not local any more. midnight-js 5 asks the public data provider
+// for the network's protocol version before it composes the deploy, so that the transaction is
+// built against the ledger era the chain is actually on — so a head read is stubbed below
+// rather than left to fail against an endpoint nothing is listening on.
+//
 // Skipped when the compiled proving material is absent, which is the case in CI — the keys are
 // ~124 MB and gitignored. `npm run compile` makes it run.
 describe('the staged deploy, up to the signature', () => {
@@ -323,17 +335,32 @@ describe('the staged deploy, up to the signature', () => {
       { ...codecs },
     );
 
-    const reachedProving = new Error('SENTINEL: proving would start here');
+    // Named, not a bare `Error`: redaction keeps the rejection's *class name* and throws the
+    // rest away, so a distinctive class is the only part of a sentinel that can still be
+    // recognised on the other side.
+    class ProvingReached extends Error {
+      override readonly name = 'ProvingReached';
+    }
+    const reachedProving = new ProvingReached('proving would start here');
     const providers = createProviders({
       network: NETWORK,
       wallet: adapter,
       zkConfigProvider: nodeZkConfigProvider(assets),
       // Stands in for 1AM's ProofStation, which is also where the operator's approval happens.
+      // `supportedEras` is read before anything is proved, so a provider that declares none is
+      // refused before it is ever called — the sentinel would never be reached.
       proofProvider: {
+        supportedEras: ['v9'],
         proveTx: () => Promise.reject(reachedProving),
       },
+      // The one chain read the deploy makes before it proves anything: 2_000_000 is what a 2.x
+      // node reports, and what places the operation on ledger 9. Every other method is left off
+      // deliberately — reaching one would mean the deploy read more than the era.
+      publicDataProvider: {
+        queryLatestProtocolVersion: () => Promise.resolve(2_000_000),
+      } as never,
       endpoints: {
-        // Never dialled: nothing before proving reads the chain.
+        // Never dialled: the only pre-proving read goes to the stub above.
         indexerHttpUrl: 'http://127.0.0.1:1/never',
         indexerWsUrl: 'ws://127.0.0.1:1/never',
         nodeUrl: 'ws://127.0.0.1:1/never',
@@ -342,15 +369,30 @@ describe('the staged deploy, up to the signature', () => {
     });
 
     const keys = generateRegistryKeys();
-    await expect(
-      NetworkBackend.deploy({
-        network: NETWORK,
-        providers,
-        compiledAssetsPath: assets,
-        constructorArgs: keys.constructorArgs,
-        operator: generatePersona('operator'),
-      }),
-    ).rejects.toThrow(/SENTINEL/);
+    const failure = await NetworkBackend.deploy({
+      network: NETWORK,
+      providers,
+      compiledAssetsPath: assets,
+      constructorArgs: keys.constructorArgs,
+      operator: generatePersona('operator'),
+    }).then(
+      () => undefined,
+      (error: unknown) => error,
+    );
+
+    // midnight-js 5 does not let a provider's own failure out: a proof server's text routinely
+    // quotes the transaction it was given, so the failure is rebuilt as a bare `Error` carrying
+    // the original's class name and a redacted message, with no own properties and no further
+    // cause. The sentinel's identity and its text are therefore both gone by design, and what
+    // the library puts in their place is better evidence than either: a coded error naming the
+    // provider method that rejected. `method === 'proveTx'` is the assertion this test wanted —
+    // the deploy got as far as proving and no further — stated from a structured field rather
+    // than from a string we planted.
+    expect(failure).toBeInstanceOf(Error);
+    expect(failure).toMatchObject({ code: 'MIDNIGHT_JS_C_PROVIDER_FAILED', method: 'proveTx' });
+    // And the redacted stand-in names our own rejection's class, so the provider that was asked
+    // to prove was this test's and not something else that failed on the way.
+    expect(String((failure as { cause?: unknown }).cause)).toContain('ProvingReached');
 
     // And the wallet really was consulted, in hex, on the way there.
     expect(adapter.getCoinPublicKey()).toBe(COIN_HEX);

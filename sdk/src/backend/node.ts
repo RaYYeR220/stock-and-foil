@@ -7,30 +7,37 @@
 // The wallet-sdk facade types its configuration and its wallet parts loosely, so the calls that
 // cross into it are the one place in the SDK that uses `any`; everything this module hands back
 // is fully typed.
-import { levelPrivateStateProvider } from '@midnight-ntwrk/midnight-js-level-private-state-provider';
-import { NodeZkConfigProvider } from '@midnight-ntwrk/midnight-js-node-zk-config-provider';
-import * as ledgerApi from '@midnight-ntwrk/midnight-js-protocol/ledger';
-import type { FinalizedTransaction } from '@midnight-ntwrk/midnight-js-protocol/ledger';
+//
+// One shape to hold on to while reading: the wallet and midnight-js both pass transactions as
+// opaque handles now, and they are *different* handles — midnight-js's `LedgerTransaction` and
+// the wallet's `WalletTransaction`. Neither can read the other's, and neither has to: both write
+// the same ledger bytes, so `handOver`/`takeBack` below convert through `serialize()` and the
+// stage the transaction is at.
+import { levelPrivateStateProvider } from '@midnightntwrk/midnight-js-level-private-state-provider';
+import { NodeZkConfigProvider } from '@midnightntwrk/midnight-js-node-zk-config-provider';
+import * as ledgerApi from '@midnightntwrk/midnight-js-protocol/v9';
+import type { FinalizedTransaction } from '@midnightntwrk/midnight-js-protocol/v9';
+import { LedgerTransaction } from '@midnightntwrk/midnight-js-types';
 import type {
+  FinalizedTx,
   PrivateStateId,
   PrivateStateProvider,
+  UnboundTx,
   ZKConfigProvider,
-} from '@midnight-ntwrk/midnight-js-types';
-import { ttlOneHour } from '@midnight-ntwrk/midnight-js-utils';
+} from '@midnightntwrk/midnight-js-types';
+import { ttlOneHour } from '@midnightntwrk/midnight-js-utils';
 import {
   createKeystore,
   DustAddress,
   DustWallet,
-  HDWallet,
   InMemoryTransactionHistoryStorage,
   mergeWalletEntries,
-  PublicKey,
-  Roles,
   ShieldedWallet,
   UnshieldedWallet,
   WalletEntrySchema,
   WalletFacade,
-} from '@midnight-ntwrk/wallet-sdk';
+  WalletSeeds,
+} from '@midnightntwrk/wallet-sdk';
 import type { StockAndFoilPrivateState } from '@stockandfoil/contract';
 import * as Rx from 'rxjs';
 import { WebSocket } from 'ws';
@@ -44,7 +51,7 @@ import {
   type NetworkEndpoints,
 } from './endpoints.js';
 import { SPECK_PER_DUST } from './indexer.js';
-import { type WalletAdapter } from './providers.js';
+import { SUPPORTED_ERAS, type WalletAdapter } from './providers.js';
 
 /** The wallet SDK talks to the node over a WebSocket the Node runtime does not provide. */
 export function installWebSocket(): void {
@@ -75,7 +82,7 @@ export const levelPrivateState = (
     privateStateStoreName: options.storeName ?? 'stock-and-foil',
     privateStoragePasswordProvider: () => options.password,
     accountId: options.accountId,
-  } as any);
+  });
 
 export interface HeadlessWalletOptions {
   /** 64-byte hex seed of the account that pays the fees. */
@@ -179,13 +186,6 @@ const formatUnits = (value: bigint, decimals: number): string => {
   return fraction === '' ? `${whole}` : `${whole}.${fraction}`;
 };
 
-/**
- * Starts a wallet-sdk 1.2.0 facade and exposes it as a `WalletAdapter`.
- *
- * `balanceTx` signs the recipe between balancing and finalizing. That step is not optional here:
- * `payInvoice` calls `receiveUnshielded`, and a transaction with unshielded inputs is rejected
- * unless the recipe carries the payer's signature.
- */
 /** Every message in an error's cause chain, because the SDK's own wrappers carry none. */
 function describeError(cause: unknown): string {
   const seen: string[] = [];
@@ -205,6 +205,13 @@ function hexOf(tx: { serialize: () => Uint8Array }): string {
   return `0x${Buffer.from(tx.serialize()).toString('hex')}`;
 }
 
+/**
+ * Starts a wallet-sdk 2.0.1 facade and exposes it as a `WalletAdapter`.
+ *
+ * `balanceTx` signs the recipe between balancing and finalizing. That step is not optional here:
+ * `payInvoice` calls `receiveUnshielded`, and a transaction with unshielded inputs is rejected
+ * unless the recipe carries the payer's signature.
+ */
 export async function createHeadlessWallet(options: HeadlessWalletOptions): Promise<HeadlessWallet> {
   installWebSocket();
   const endpoints = resolveEndpoints(options.network, {
@@ -216,18 +223,16 @@ export async function createHeadlessWallet(options: HeadlessWalletOptions): Prom
   const requireDust = options.requireDust ?? payDustFees;
   const requireSync = options.requireSync ?? true;
 
-  const hd = HDWallet.fromSeed(Buffer.from(options.seedHex, 'hex'));
-  if (hd.type !== 'seedOk') throw new Error('the wallet seed is not a valid 64-byte hex string');
-  const derived = hd.hdWallet
-    .selectAccount(0)
-    .selectRoles([Roles.Zswap, Roles.NightExternal, Roles.Dust])
-    .deriveKeysAt(0);
-  if (derived.type !== 'keysDerived') throw new Error('could not derive wallet keys from the seed');
-  const keys = derived.keys;
-
-  const shieldedSecretKeys = ledgerApi.ZswapSecretKeys.fromSeed(keys[Roles.Zswap]);
-  const dustSecretKey = ledgerApi.DustSecretKey.fromSeed(keys[Roles.Dust]);
-  const keystore = createKeystore(keys[Roles.NightExternal], options.network as any);
+  // One master seed walks down to the three per-wallet seeds, and seeds are what the facade is
+  // started from: a seed is the only key material that survives a protocol boundary, because
+  // each ledger version derives its own keys from it. The key objects below are this process's
+  // own, for the two public keys midnight-js asks the adapter for.
+  const seeds = WalletSeeds.fromMasterSeed(Buffer.from(options.seedHex, 'hex'));
+  const shieldedSecretKeys = ledgerApi.ZswapSecretKeys.fromSeed(seeds.shielded);
+  const dustSecretKey = ledgerApi.DustSecretKey.fromSeed(seeds.dust);
+  // `schnorr` is the scheme `WalletSeeds` derives the unshielded seed for by default, and the
+  // only one that works on both sides of the boundary.
+  const keystore = createKeystore({ kind: 'schnorr', secret: seeds.unshielded }, options.network);
 
   const wallet = await WalletFacade.init({
     configuration: {
@@ -241,14 +246,14 @@ export async function createHeadlessWallet(options: HeadlessWalletOptions): Prom
       txHistoryStorage: new InMemoryTransactionHistoryStorage(WalletEntrySchema, mergeWalletEntries),
       costParameters: { additionalFeeOverhead: 1_000n, feeBlocksMargin: 5 },
     },
-    shielded: (cfg: any) => ShieldedWallet(cfg).startWithSecretKeys(shieldedSecretKeys),
-    unshielded: (cfg: any) => UnshieldedWallet(cfg).startWithPublicKey(PublicKey.fromKeyStore(keystore)),
-    // `initialParameters()` is the ledger's *baseline* set, and using it to price a transaction
-    // is a trap — mainnet's live cost model is thousands of times cheaper, which is why
-    // `estimate` asks the chain instead (see cli/src/nodecost.ts). The DUST half is not that
-    // trap. Checked against mainnet's live parameters on 2026-10-17, via
-    // `midnightRuntimeApi.getLedgerParameters`, the dust block is **byte-identical** to the
-    // baseline:
+    shielded: (cfg: any) => ShieldedWallet(cfg),
+    unshielded: (cfg: any) => UnshieldedWallet(cfg),
+    // `dustParameters` is left out, so the wallet uses ledger 9's initial generation rates.
+    // Using the ledger's *baseline* set to price a transaction is a trap — mainnet's live cost
+    // model is thousands of times cheaper, which is why `estimate` asks the chain instead (see
+    // cli/src/nodecost.ts). The DUST half is not that trap. Checked against mainnet's live
+    // parameters on 2026-10-17, via `midnightRuntimeApi.getLedgerParameters`, the dust block is
+    // **byte-identical** to the baseline:
     //
     //   nightDustRatio 5000000000 - 5 DUST per NIGHT, as docs/MAINNET.md states
     //   generationDecayRate 8267
@@ -259,15 +264,11 @@ export async function createHeadlessWallet(options: HeadlessWalletOptions): Prom
     // subsystem. So generation, decay and cap are reasoned about correctly here, and nothing we
     // claim about DUST balances depends on the difference. Re-check with the same runtime call
     // if a network ever changes its dust parameters.
-    dust: (cfg: any) =>
-      DustWallet(cfg).startWithSecretKey(dustSecretKey, ledgerApi.LedgerParameters.initialParameters().dust),
+    dust: (cfg: any) => DustWallet(cfg),
   } as any);
-  await wallet.start(shieldedSecretKeys, dustSecretKey);
+  await wallet.start(seeds);
 
-  const complete = (progress: any): boolean =>
-    typeof progress?.isStrictlyComplete === 'function' && progress.isStrictlyComplete();
-  const isSynced = (s: any): boolean =>
-    complete(s.shielded.progress) && complete(s.unshielded.progress) && complete(s.dust.progress);
+  const isSynced = (s: any): boolean => s.isSynced === true;
 
   const startedAt = Date.now();
   const readProgress = (s: any): SyncProgress => {
@@ -313,24 +314,41 @@ export async function createHeadlessWallet(options: HeadlessWalletOptions): Prom
   const currentState = (): Promise<any> =>
     Rx.firstValueFrom(wallet.state().pipe(Rx.timeout(options.syncTimeoutMs ?? 600_000)));
 
+  /** A transaction the SDK holds, as a handle the wallet will accept at the same stage. */
+  const handOver = (tx: { serialize(): Uint8Array }, stage: 'Unbound' | 'Finalized'): any =>
+    wallet.adoptTransaction(tx.serialize(), stage);
+
+  /** The inverse: what the wallet produced, as the era-tagged handle midnight-js passes around. */
+  const takeBack = (tx: { serialize(): Uint8Array }): FinalizedTx =>
+    LedgerTransaction.fromBytes(SUPPORTED_ERAS[0], 'Finalized', tx.serialize());
+
+  /** And as the ledger object the sponsor service and the cost estimate read. */
+  const asLedgerTx = (tx: { serialize(): Uint8Array }): FinalizedTransaction =>
+    ledgerApi.Transaction.deserialize<ledgerApi.SignatureEnabled, ledgerApi.Proof, ledgerApi.Binding>(
+      'signature',
+      'proof',
+      'binding',
+      tx.serialize(),
+    );
+
   const adapter: WalletAdapter = {
+    supportedEras: SUPPORTED_ERAS,
     paysDustFees: payDustFees,
     getCoinPublicKey: () => shieldedSecretKeys.coinPublicKey,
     getEncryptionPublicKey: () => shieldedSecretKeys.encryptionPublicKey,
-    async balanceTx(tx: any, ttl: Date = ttlOneHour()) {
+    async balanceTx(tx: UnboundTx, ttl: Date = ttlOneHour()): Promise<FinalizedTx> {
       // `tokenKindsToBalance` is the whole of DUST sponsorship. Leaving DUST out produces a
       // transaction that is complete and bound but unpaid — exactly what a sponsor completes.
-      const recipe = await wallet.balanceUnboundTransaction(
-        tx,
-        { shieldedSecretKeys, dustSecretKey },
-        { ttl, tokenKindsToBalance: payDustFees ? 'all' : ['shielded', 'unshielded'] } as any,
-      );
-      const signed = await wallet.signRecipe(recipe, (data: any) => keystore.signData(data));
-      return wallet.finalizeRecipe(signed) as any;
+      const recipe = await wallet.balanceUnboundTransaction(handOver(tx, 'Unbound'), {
+        ttl,
+        tokenKindsToBalance: payDustFees ? 'all' : ['shielded', 'unshielded'],
+      });
+      const signed = await wallet.signRecipe(recipe, (data: Uint8Array) => keystore.signDataAsync(data));
+      return takeBack(await wallet.finalizeRecipe(signed));
     },
-    async submitTx(tx: any) {
+    async submitTx(tx: FinalizedTx) {
       try {
-        return (await wallet.submitTransaction(tx)) as any;
+        return await wallet.submitTransaction(handOver(tx, 'Finalized'));
       } catch (cause) {
         // On a shared public RPC the wallet's submission path is not necessarily available:
         // Blockfrost refuses the subscribing calls it watches the extrinsic with, and the SDK
@@ -343,7 +361,10 @@ export async function createHeadlessWallet(options: HeadlessWalletOptions): Prom
 `));
         process.stderr.write(`      in block ${result.block ?? '?'} as ${result.extrinsicHash}
 `);
-        return (tx.identifiers?.()?.[0] ?? String(tx.transactionHash?.() ?? result.extrinsicHash)) as any;
+        // The handle carries bytes, not a transaction, so the identifier is read off the decoded
+        // one — falling back to what the node itself called the extrinsic.
+        const decoded = asLedgerTx(tx);
+        return decoded.identifiers()[0] ?? String(decoded.transactionHash() ?? result.extrinsicHash);
       }
     },
     async userAddress() {
@@ -358,7 +379,7 @@ export async function createHeadlessWallet(options: HeadlessWalletOptions): Prom
   return {
     adapter,
     address: keystore.getBech32Address().asString(),
-    dustAddress: DustAddress.encodePublicKey(options.network as any, dustSecretKey.publicKey) as unknown as string,
+    dustAddress: DustAddress.encodePublicKey(options.network, dustSecretKey.publicKey),
     payTo,
     async balances(): Promise<WalletBalances> {
       const s = await currentState();
@@ -387,18 +408,17 @@ export async function createHeadlessWallet(options: HeadlessWalletOptions): Prom
         readAt: now.toISOString(),
       };
     },
-    calculateFee: (tx) => wallet.calculateTransactionFee(tx as any) as Promise<bigint>,
-    estimateFee: (tx) => wallet.estimateTransactionFee(tx as any, dustSecretKey) as Promise<bigint>,
+    calculateFee: (tx) => wallet.calculateTransactionFee(handOver(tx, 'Finalized')),
+    estimateFee: (tx) => wallet.estimateTransactionFee(handOver(tx, 'Finalized')),
     async addDustFees(tx: FinalizedTransaction): Promise<FinalizedTransaction> {
-      const recipe = await wallet.balanceFinalizedTransaction(
-        tx as any,
-        { shieldedSecretKeys, dustSecretKey },
-        { ttl: ttlOneHour(), tokenKindsToBalance: ['dust'] } as any,
-      );
-      const signed = await wallet.signRecipe(recipe, (data: any) => keystore.signData(data));
-      return (await wallet.finalizeRecipe(signed)) as FinalizedTransaction;
+      const recipe = await wallet.balanceFinalizedTransaction(handOver(tx, 'Finalized'), {
+        ttl: ttlOneHour(),
+        tokenKindsToBalance: ['dust'],
+      });
+      const signed = await wallet.signRecipe(recipe, (data: Uint8Array) => keystore.signDataAsync(data));
+      return asLedgerTx(await wallet.finalizeRecipe(signed));
     },
-    submit: (tx) => wallet.submitTransaction(tx as any) as Promise<string>,
+    submit: (tx) => wallet.submitTransaction(handOver(tx, 'Finalized')),
     close: () => wallet.stop(),
   };
 }

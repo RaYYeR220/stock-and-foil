@@ -11,7 +11,7 @@
 // installed packages rather than their documentation.
 //
 // 1. `MidnightBech32m.prototype.decode(tclass, networkId)` resolves `tclass[Bech32mSymbol]`.
-//    In `@midnight-ntwrk/wallet-sdk-address-format` 3.1.2 the two shielded *key* classes
+//    In `@midnightntwrk/wallet-sdk-address-format` 4.0.1 the two shielded *key* classes
 //    (`ShieldedCoinPublicKey`, `ShieldedEncryptionPublicKey`) carry only `static codec`;
 //    `UnshieldedAddress`, `ShieldedAddress` and `DustAddress` carry `static [Bech32mSymbol]`
 //    as well. So the obvious call throws for keys and works for addresses. Going through
@@ -23,7 +23,7 @@
 //    Midnight wallet we have seen reports Bech32m. Both have to work, so both are accepted and
 //    anything else is an error rather than a guess.
 //
-// 3. Hex is the only safe output. `@midnight-ntwrk/midnight-js-contracts` 4.1.1 converts the
+// 3. Hex is the only safe output. `@midnightntwrk/midnight-js-contracts` 5.0.3 converts the
 //    coin public key with `parseCoinPublicKeyToHex` when it builds a deploy or a call, but
 //    passes it through unconverted when it builds a verifier-key maintenance transaction — and
 //    passes the *encryption* key through unconverted everywhere. A staged deployment uses both
@@ -89,15 +89,16 @@ export class AddressDecodeError extends Error {
  * the published app's Sandbox, for one — should not carry them, and the `Buffer` polyfill has
  * to be in place before `wallet-sdk-address-format` is first touched.
  *
- * `networkId` is the one `setNetworkId` was called with, e.g. `mainnet`. Decoding checks it,
- * so a preview key presented to a mainnet session is an error and not a silent 32 bytes.
+ * `networkId` is the one the provider set is configured with — `providers.config.networkId`,
+ * e.g. `mainnet`. Decoding checks it, so a preview key presented to a mainnet session is an
+ * error and not a silent 32 bytes.
  */
 export async function loadAddressCodecs(networkId: string): Promise<AddressCodecs> {
   const { Buffer } = await import('buffer');
   (globalThis as { Buffer?: unknown }).Buffer ??= Buffer;
 
-  const { parseCoinPublicKeyToHex, parseEncPublicKeyToHex } = await import('@midnight-ntwrk/midnight-js-utils');
-  const { MidnightBech32m, UnshieldedAddress } = await import('@midnight-ntwrk/wallet-sdk-address-format');
+  const { parseCoinPublicKeyToHex, parseEncPublicKeyToHex } = await import('@midnightntwrk/midnight-js-utils');
+  const { MidnightBech32m, UnshieldedAddress } = await import('@midnightntwrk/wallet-sdk-address-format');
 
   const decodeKey =
     (what: string, parse: (value: string, networkId: string) => string) =>
