@@ -5,7 +5,7 @@
 // or the exact refusal code. Every command also re-checks the registry's three core invariants:
 // at most one live encumbrance per invoice, SETTLED is terminal, and proceeds leave the registry
 // exactly once and only to the modelled payee.
-import fc, { type Command } from 'fast-check';
+import fc, { type AsyncCommand } from 'fast-check';
 import { expect, it } from 'vitest';
 import {
   DAY,
@@ -98,9 +98,9 @@ const payeeTagOf = (s: Real, payee: Payee, i: number): bigint =>
 /** Outcomes the run actually exercised, so a model that predicts nothing cannot pass silently. */
 const seen = new Map<string, number>();
 
-function refusalOf(fn: () => CircuitResult): { code?: string; res?: CircuitResult } {
+async function refusalOf(fn: () => Promise<CircuitResult>): Promise<{ code?: string; res?: CircuitResult }> {
   try {
-    return { res: fn() };
+    return { res: await fn() };
   } catch (e) {
     const text = `${(e as Error)?.message ?? e} ${(e as { cause?: Error })?.cause?.message ?? ''}`;
     const m = /failed assert: ([A-Z_]+)/.exec(text);
@@ -110,10 +110,14 @@ function refusalOf(fn: () => CircuitResult): { code?: string; res?: CircuitResul
 }
 
 /** Runs a call and asserts the contract agreed with the model about success or refusal. */
-function expectOutcome(label: string, expected: string | null, fn: () => CircuitResult): CircuitResult | undefined {
+async function expectOutcome(
+  label: string,
+  expected: string | null,
+  fn: () => Promise<CircuitResult>,
+): Promise<CircuitResult | undefined> {
   const kind = `${label.split('(')[0]}:${expected ?? 'OK'}`;
   seen.set(kind, (seen.get(kind) ?? 0) + 1);
-  const { code, res } = refusalOf(fn);
+  const { code, res } = await refusalOf(fn);
   expect(code ?? null, `${label}: expected ${expected ?? 'success'}`).toBe(expected);
   return res;
 }
@@ -158,7 +162,7 @@ function checkLedger(m: Model, s: Real): void {
  * the raw index, so refusals stay just as well covered. The remapping only reads the model, so
  * replay and shrinking stay deterministic.
  */
-abstract class RegistryCommand implements Command<Model, Real> {
+abstract class RegistryCommand implements AsyncCommand<Model, Real> {
   constructor(
     readonly raw: number,
     readonly focus: boolean,
@@ -176,7 +180,7 @@ abstract class RegistryCommand implements Command<Model, Real> {
   protected label(): string {
     return `${this.raw}${this.focus ? '*' : ''}`;
   }
-  abstract run(m: Model, s: Real): void;
+  abstract run(m: Model, s: Real): Promise<void>;
   abstract toString(): string;
 }
 
@@ -184,11 +188,11 @@ class Acknowledge extends RegistryCommand {
   protected wants(inv: InvoiceModel): boolean {
     return !inv.acked;
   }
-  run(m: Model, s: Real): void {
+  async run(m: Model, s: Real): Promise<void> {
     const i = this.target(m);
     const inv = m.invoices[i]!;
     const expected = inv.acked ? 'ALREADY_ACKNOWLEDGED' : null;
-    expectOutcome(this.toString(), expected, () => s.r.debtor.acknowledge(s.invoices[i]!));
+    await expectOutcome(this.toString(), expected, () => s.r.debtor.acknowledge(s.invoices[i]!));
     if (!expected) inv.acked = true;
     checkLedger(m, s);
   }
@@ -209,7 +213,7 @@ class Offer extends RegistryCommand {
   protected wants(inv: InvoiceModel): boolean {
     return inv.acked && inv.status !== 'SETTLED';
   }
-  run(m: Model, s: Real): void {
+  async run(m: Model, s: Real): Promise<void> {
     const i = this.target(m);
     const inv = m.invoices[i]!;
     const expiry = m.time + this.days * DAY;
@@ -224,7 +228,7 @@ class Offer extends RegistryCommand {
             ? 'ALREADY_ENCUMBERED'
             : null;
     const financier = this.f === 'A' ? s.r.financierA : s.r.financierB;
-    expectOutcome(this.toString(), expected, () =>
+    await expectOutcome(this.toString(), expected, () =>
       s.r.seller.offer(s.invoices[i]!, financier.holderTag(s.nullifiers[i]!), expiry),
     );
     if (!expected) {
@@ -251,7 +255,7 @@ class Accept extends RegistryCommand {
   protected wants(inv: InvoiceModel): boolean {
     return inv.status === 'OFFERED';
   }
-  run(m: Model, s: Real): void {
+  async run(m: Model, s: Real): Promise<void> {
     const i = this.target(m);
     const inv = m.invoices[i]!;
     const f = this.asAddressee ? (inv.holder ?? 'A') : other(inv.holder ?? 'A');
@@ -264,7 +268,7 @@ class Accept extends RegistryCommand {
             ? 'OFFER_EXPIRED'
             : null;
     const financier = f === 'A' ? s.r.financierA : s.r.financierB;
-    expectOutcome(this.toString(), expected, () => financier.accept(s.nullifiers[i]!));
+    await expectOutcome(this.toString(), expected, () => financier.accept(s.nullifiers[i]!));
     if (!expected) inv.status = 'PLEDGED';
     checkLedger(m, s);
   }
@@ -291,7 +295,7 @@ class AcceptBatch extends RegistryCommand {
   protected wants(inv: InvoiceModel): boolean {
     return inv.status === 'OFFERED';
   }
-  run(m: Model, s: Real): void {
+  async run(m: Model, s: Real): Promise<void> {
     // A focused batch is what a lender actually sends: the open offers among the chosen that are
     // addressed to one holder, lead picked by `raw` so the holder rotates. Unfocused batches keep
     // the raw mask, which is where the refusals come from.
@@ -323,7 +327,7 @@ class AcceptBatch extends RegistryCommand {
     }
 
     const financier = f === 'A' ? s.r.financierA : s.r.financierB;
-    expectOutcome(this.toString(), expected, () => financier.acceptBatch(slots.map((k) => s.nullifiers[k]!)));
+    await expectOutcome(this.toString(), expected, () => financier.acceptBatch(slots.map((k) => s.nullifiers[k]!)));
     if (!expected) for (const k of slots) m.invoices[k]!.status = 'PLEDGED';
     checkLedger(m, s);
   }
@@ -343,13 +347,13 @@ class Release extends RegistryCommand {
   protected wants(inv: InvoiceModel): boolean {
     return inv.status === 'PLEDGED';
   }
-  run(m: Model, s: Real): void {
+  async run(m: Model, s: Real): Promise<void> {
     const i = this.target(m);
     const inv = m.invoices[i]!;
     const f = this.asHolder ? (inv.holder ?? 'A') : other(inv.holder ?? 'A');
     const expected = inv.status !== 'PLEDGED' ? 'NOT_PLEDGED' : inv.holder !== f ? 'NOT_HOLDER' : null;
     const financier = f === 'A' ? s.r.financierA : s.r.financierB;
-    expectOutcome(this.toString(), expected, () => financier.release(s.nullifiers[i]!));
+    await expectOutcome(this.toString(), expected, () => financier.release(s.nullifiers[i]!));
     if (!expected) inv.status = 'RELEASED';
     checkLedger(m, s);
   }
@@ -362,11 +366,11 @@ class Pay extends RegistryCommand {
   protected wants(inv: InvoiceModel): boolean {
     return inv.acked && inv.status !== 'SETTLED';
   }
-  run(m: Model, s: Real): void {
+  async run(m: Model, s: Real): Promise<void> {
     const i = this.target(m);
     const inv = m.invoices[i]!;
     const expected = !inv.acked ? 'NOT_ACKNOWLEDGED' : inv.status === 'SETTLED' ? 'ALREADY_SETTLED' : null;
-    const res = expectOutcome(this.toString(), expected, () => s.r.debtor.pay(s.invoices[i]!));
+    const res = await expectOutcome(this.toString(), expected, () => s.r.debtor.pay(s.invoices[i]!));
     if (!expected) {
       expect(received(res!)).toBe(inv.amount);
       inv.payee = inv.status === 'PLEDGED' ? inv.holder! : 'seller';
@@ -391,7 +395,7 @@ class Claim extends RegistryCommand {
   protected wants(inv: InvoiceModel): boolean {
     return inv.status === 'SETTLED';
   }
-  run(m: Model, s: Real): void {
+  async run(m: Model, s: Real): Promise<void> {
     const i = this.target(m);
     const inv = m.invoices[i]!;
     const who: Payee = this.pick === 'payee' ? (inv.payee ?? 'seller') : this.pick;
@@ -407,7 +411,7 @@ class Claim extends RegistryCommand {
     const n = s.nullifiers[i]!;
     const call = () =>
       who === 'seller' ? s.r.seller.claim(n, to) : (who === 'A' ? s.r.financierA : s.r.financierB).claim(n, to);
-    const res = expectOutcome(this.toString(), expected, call);
+    const res = await expectOutcome(this.toString(), expected, call);
     if (!expected) {
       expect(sent(res!)).toBe(inv.amount);
       expect(sentTo(res!, to)).toBe(inv.amount);
@@ -442,7 +446,7 @@ class Certify extends RegistryCommand {
   private free(inv: InvoiceModel, time: bigint): boolean {
     return !(inv.status === 'PLEDGED' || (inv.status === 'OFFERED' && time < inv.expiry));
   }
-  run(m: Model, s: Real): void {
+  async run(m: Model, s: Real): Promise<void> {
     const chosen = [0, 1, 2].filter((k) => (this.mask >> k) & 1);
     const slots = this.focus
       ? chosen.filter((k) => this.wants(m.invoices[k]!) && this.free(m.invoices[k]!, m.time))
@@ -486,7 +490,7 @@ class Certify extends RegistryCommand {
     const lenderNonce = new Uint8Array(32);
     lenderNonce[0] = m.certs & 0xff;
     m.certs += 1;
-    expectOutcome(this.toString(), expected, () =>
+    await expectOutcome(this.toString(), expected, () =>
       s.r.seller.certify(
         slots.map((k) => ({ invoice: s.invoices[k]!, holderTag: financier.holderTag(s.nullifiers[k]!) })),
         { lenderRef: new Uint8Array(32).fill(0x1d), lenderNonce, floor, validUntil },
@@ -519,10 +523,10 @@ class RegisterPeer extends RegistryCommand {
   protected wants(): boolean {
     return false;
   }
-  run(m: Model, s: Real): void {
+  async run(m: Model, s: Real): Promise<void> {
     const expected = m.peers.has(this.peer) ? 'DUPLICATE_PEER' : null;
     const address = { bytes: new Uint8Array(32).fill(this.peer) };
-    expectOutcome(this.toString(), expected, () =>
+    await expectOutcome(this.toString(), expected, () =>
       s.r.operator.registerPeer(address, new Uint8Array(32).fill(this.peer ^ 0xff), randomBytes32()),
     );
     if (!expected) m.peers.add(this.peer);
@@ -550,7 +554,7 @@ class OpenCase extends RegistryCommand {
   protected wants(): boolean {
     return false;
   }
-  run(m: Model, s: Real): void {
+  async run(m: Model, s: Real): Promise<void> {
     const known = [0, 1, 2].filter((k) => (this.mask >> k) & 1).flatMap((k) => (m.records[k] ? [m.records[k]!] : []));
     const unknown = new Uint8Array(32).fill(0xee);
     const slots = this.stray ? [...known, hex(unknown)] : known;
@@ -563,7 +567,7 @@ class OpenCase extends RegistryCommand {
         : slots.some((id) => !m.records.includes(id))
           ? 'NO_SUCH_RECORD'
           : null;
-    expectOutcome(this.toString(), expected, () =>
+    await expectOutcome(this.toString(), expected, () =>
       s.r.auditor.openCase(caseRef, slots.map((id) => fromHex(id))),
     );
     if (!expected) m.cases.set(this.ref, { slots, approvals: [false, false, false] });
@@ -585,10 +589,10 @@ class ApproveCase extends RegistryCommand {
   protected wants(): boolean {
     return false;
   }
-  run(m: Model, s: Real): void {
+  async run(m: Model, s: Real): Promise<void> {
     const open = m.cases.get(this.ref);
     const expected = !open ? 'NO_SUCH_CASE' : open.approvals[this.who] ? 'ALREADY_APPROVED' : null;
-    expectOutcome(this.toString(), expected, () =>
+    await expectOutcome(this.toString(), expected, () =>
       s.r.keyholders[this.who].approveCase(new Uint8Array(32).fill(this.ref)),
     );
     if (!expected && open) {
@@ -611,7 +615,7 @@ class AdvanceTime extends RegistryCommand {
   protected wants(): boolean {
     return false;
   }
-  run(m: Model, s: Real): void {
+  async run(m: Model, s: Real): Promise<void> {
     m.time += this.days * DAY;
     s.r.setTime(m.time);
     checkLedger(m, s);
@@ -631,7 +635,7 @@ const offerDays = fc.oneof(
   { arbitrary: fc.bigInt({ min: 2_001n, max: 4_000n }), weight: 1 },
 );
 
-const commands = [
+const commands: Array<fc.Arbitrary<fc.AsyncCommand<Model, Real>>> = [
   fc.tuple(index, focus).map(([i, k]) => new Acknowledge(i, k)),
   fc.tuple(index, focus, financier, offerDays).map(([i, k, f, d]) => new Offer(i, k, f, d)),
   fc.tuple(index, focus, fc.boolean()).map(([i, k, b]) => new Accept(i, k, b)),
@@ -708,11 +712,11 @@ const REQUIRED_COVERAGE = [
   'ApproveCase:ALREADY_APPROVED',
 ];
 
-it('random lifecycles agree with the reference model and keep the registry invariants', { timeout: 600_000 }, () => {
-  fc.assert(
-    fc.property(fc.commands(commands, { maxCommands: 48, size: 'max' }), (cmds) => {
-      fc.modelRun(() => {
-        const r = setupRegistry();
+it('random lifecycles agree with the reference model and keep the registry invariants', { timeout: 600_000 }, async () => {
+  await fc.assert(
+    fc.asyncProperty(fc.commands(commands, { maxCommands: 48, size: 'max' }), async (cmds) => {
+      await fc.asyncModelRun(async () => {
+        const r = await setupRegistry();
         const invoices = [1n, 2n, 3n].map((no, k) =>
           r.seller.issueInvoice({
             debtor: r.debtor,

@@ -1,0 +1,379 @@
+{
+  "manifest-version": "1",
+  "compiler-version": "0.36.1",
+  "compiler-commit": "7fa3a117c5e7efe9d2c51da04263e5f0b3509144",
+  "language-version": "0.28.0",
+  "runtime-version": "0.21.0",
+  "compiler": {
+    "type": "directory",
+    "contract-info.json": {
+      "type": "file",
+      "size": 44912,
+      "hash": "692eb2dedd846ef042967c4298e9593a4ed2bb822d900d2201d55118eba8a5dc"
+    }
+  },
+  "contract": {
+    "type": "directory",
+    "index.d.ts": {
+      "type": "file",
+      "size": 25353,
+      "hash": "64ecf3f37ba4a2a299d7e72ee69c116ded24de60ea5238d1121c58be6cb83d81"
+    },
+    "index.js": {
+      "type": "file",
+      "size": 511589,
+      "hash": "40a3de2fc694727c6de15ad3b4aa46dc195ad82ffe8dba1f3806a86af97144bf"
+    },
+    "index.js.map": {
+      "type": "file",
+      "size": 24135,
+      "hash": "92e121671825c5f940037054d4bbadcb1a66f4618f03e8faf3fe7c1cdcf934eb"
+    }
+  },
+  "zkir": {
+    "type": "directory",
+    "accept.bzkir": {
+      "type": "file",
+      "size": 3736,
+      "hash": "29333af2573d1f1ed369dcb30e5aa8965a88f7c2ccf11d0954dba2064a596bc2"
+    },
+    "accept.zkir": {
+      "type": "file",
+      "size": 11989,
+      "hash": "b19214183c764289027c58a23b9fa79eb2075e5e5d6b5cce5603db09fc2dcce7"
+    },
+    "acceptBatch.bzkir": {
+      "type": "file",
+      "size": 9218,
+      "hash": "9c05d0a17e4a97f102bb52d7a860e76b09ea6e3e9684429ae2b358a46a612bd0"
+    },
+    "acceptBatch.zkir": {
+      "type": "file",
+      "size": 26261,
+      "hash": "f162e3cd1b875851a52c98d04269c7b14e2430400cb97e8229928af8afea265e"
+    },
+    "acknowledge.bzkir": {
+      "type": "file",
+      "size": 3765,
+      "hash": "7e5516fd2fce2e903e131e7f42527c1f0accab94f2d5e04a577ae2a2e31fb7e4"
+    },
+    "acknowledge.zkir": {
+      "type": "file",
+      "size": 13351,
+      "hash": "497c0bfbe27307f15aec9c6e6a7661d3f85c0bd09a16cb44b6310c47b9eeba47"
+    },
+    "acknowledgeBySignature.bzkir": {
+      "type": "file",
+      "size": 6447,
+      "hash": "4eed5d04db4ab74e3c1e1ab2bcb867b1b80a3a8033c894d4cb87dbcd008ec334"
+    },
+    "acknowledgeBySignature.zkir": {
+      "type": "file",
+      "size": 23480,
+      "hash": "bc105adeea384d0a2d2122da212d560ce61300b5fde21d891c1b949f14a376b0"
+    },
+    "admitDebtor.bzkir": {
+      "type": "file",
+      "size": 890,
+      "hash": "13f2c81eba8d4a825726938d736a403f822a87e323ff12fecebb369982354a21"
+    },
+    "admitDebtor.zkir": {
+      "type": "file",
+      "size": 3371,
+      "hash": "0f60f268845c9b94462cb87e328b556cc88966c5bf1fbdfd6e744afee798a519"
+    },
+    "admitFinancier.bzkir": {
+      "type": "file",
+      "size": 890,
+      "hash": "6bf13e8577655454e9f5d093c9cf40b74646eeb076faad7ffd41c3f256289425"
+    },
+    "admitFinancier.zkir": {
+      "type": "file",
+      "size": 3371,
+      "hash": "e553a04ce1504a5c39af13283a3dc94f69066026aac5ef5d27cc071610341ba9"
+    },
+    "approveCase.bzkir": {
+      "type": "file",
+      "size": 9861,
+      "hash": "c1d43c8dc4778efa603cdbc6bad23d79f84f218912e7131cc3ce6a13a5f73cc3"
+    },
+    "approveCase.zkir": {
+      "type": "file",
+      "size": 21242,
+      "hash": "567d56a56bc3f8cc8b4f1c6a51fc5631510566ec6a7f069f372685c56345a808"
+    },
+    "approveDisclosure.bzkir": {
+      "type": "file",
+      "size": 3944,
+      "hash": "d379a1be4b181b490f209bd3a04dc539ffb687ade9f84c9fbc8815e687f42e77"
+    },
+    "approveDisclosure.zkir": {
+      "type": "file",
+      "size": 9131,
+      "hash": "2a6754f533967ed9220d5bebd25ed6f238459130e20ae045ae7b9843418499ce"
+    },
+    "certifyBorrowingBase.bzkir": {
+      "type": "file",
+      "size": 35520,
+      "hash": "eee30557f82995d003fc34c528cd62220a454ce3e0ee2e4c28bca1f5fc4a785c"
+    },
+    "certifyBorrowingBase.zkir": {
+      "type": "file",
+      "size": 101574,
+      "hash": "e2ef9500c0909521ae3350ffa30659d1eff9c7a7fdcf2bf79fd70ec9857041da"
+    },
+    "claimAsHolder.bzkir": {
+      "type": "file",
+      "size": 2327,
+      "hash": "26fa1e1a540a02dd4d2dd66ec18fc373430f6b6fe26d004c11df055fedfd4d8c"
+    },
+    "claimAsHolder.zkir": {
+      "type": "file",
+      "size": 6867,
+      "hash": "8cf9e17b0a536059c414df4997bf2963f4fd445e4b7e119894f17c632d6ae409"
+    },
+    "claimAsSeller.bzkir": {
+      "type": "file",
+      "size": 2449,
+      "hash": "9bda59e6165358bc2ee10d9622d37f3da0fd310e5b5d51b1b83c362a5f91ed86"
+    },
+    "claimAsSeller.zkir": {
+      "type": "file",
+      "size": 7279,
+      "hash": "fc07888891aa2f496c51f99411bc280e8c9bfaf81b3c9c6a45f3b522b619294e"
+    },
+    "offer.bzkir": {
+      "type": "file",
+      "size": 7855,
+      "hash": "613f5a451b872566494c525cd6a613e3a71024f1677e4a5bc42d7e14417dcf2f"
+    },
+    "offer.zkir": {
+      "type": "file",
+      "size": 23272,
+      "hash": "5188d0affe6698c68bfae59d4ae641dacf5b5bee543be1109cf3342024386064"
+    },
+    "openCase.bzkir": {
+      "type": "file",
+      "size": 2673,
+      "hash": "f1161ca8a954335efa89d971443628a51b1033169d277e4755b0842471be7d9c"
+    },
+    "openCase.zkir": {
+      "type": "file",
+      "size": 7784,
+      "hash": "7d487b1551eec153300e5f9902c731bd87485b5e1c783f70e723c53d7abaeedb"
+    },
+    "payInvoice.bzkir": {
+      "type": "file",
+      "size": 6993,
+      "hash": "384c3394f87b90ea14b360591da756e677f20f0ca536979149df36a8b34802ee"
+    },
+    "payInvoice.zkir": {
+      "type": "file",
+      "size": 21348,
+      "hash": "167a73453abff794523dda33322b907430c0fed4c7a7e879b5e77990c11a0729"
+    },
+    "registerPeer.bzkir": {
+      "type": "file",
+      "size": 1047,
+      "hash": "4bf4b2a16ad7d665efda56a0697e9f9943bfee73a43ec6ad79a31210b764db6f"
+    },
+    "registerPeer.zkir": {
+      "type": "file",
+      "size": 3846,
+      "hash": "1da3efb31977ab5fce79b43955bc2331a704fc51fdc996213e3141334265bf50"
+    },
+    "release.bzkir": {
+      "type": "file",
+      "size": 1221,
+      "hash": "ff2bcdbe29686e512369080e8ea6a73bfc75c9f31633b2bc3de5f139c77dd073"
+    },
+    "release.zkir": {
+      "type": "file",
+      "size": 3669,
+      "hash": "2a3434793087e7c1d5f8c929ad6d95ed55f6c6318f58f4a658ee1d4ecad85d4b"
+    },
+    "requestDisclosure.bzkir": {
+      "type": "file",
+      "size": 1269,
+      "hash": "23e034d984d7d326e44e1912e651c5c587e02220b7bc9d97d2179c525e9b3de1"
+    },
+    "requestDisclosure.zkir": {
+      "type": "file",
+      "size": 3599,
+      "hash": "24a55f7f423c6f1d3da9a84fa0596b2820c1e4db396f5c4f12c6649c89d6405c"
+    }
+  },
+  "keys": {
+    "type": "directory",
+    "accept.prover": {
+      "type": "file",
+      "size": 22552488,
+      "hash": "d7ca4e88db3b627f3c85e76a305ac83e339eb8471a0c177800e52eee84dd69e1"
+    },
+    "accept.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "b9b4f69ee47b94f59f0afc719530e641971a27b3464e91ebc346d8f0e208982d"
+    },
+    "acceptBatch.prover": {
+      "type": "file",
+      "size": 45102354,
+      "hash": "e3285619ebfc04e9d68bc7fdd93d0a4db6c5d9bb3770b1991a907e04e4f6ff80"
+    },
+    "acceptBatch.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "c0bb31fa56c03e58224b2d80767fb48380936c8ae390e07815304661211230e1"
+    },
+    "acknowledge.prover": {
+      "type": "file",
+      "size": 45096901,
+      "hash": "f1e00b06189f4f181df8652c2e4febe8df778f762739105d7d1a5c6b902c302d"
+    },
+    "acknowledge.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "4009d7a634fad954c7d06aee9f0d96d9e6154bd4ca83ab56af89e50e12d8a16f"
+    },
+    "acknowledgeBySignature.prover": {
+      "type": "file",
+      "size": 285225987,
+      "hash": "c6346699e4797b5a7fec73e7497d35b5d2fa67ce65654e4e1fe0d57cadb4d31d"
+    },
+    "acknowledgeBySignature.verifier": {
+      "type": "file",
+      "size": 3321,
+      "hash": "e6e2ee672fa4c4e4e9bb8f5c5dfffa7011c4ee1a63dc469b65e1e368fc7ac127"
+    },
+    "admitDebtor.prover": {
+      "type": "file",
+      "size": 11277450,
+      "hash": "196a696fc09857587420ce08e8e36d4c98ad73f63e05ee26572a14fe15ad2d5b"
+    },
+    "admitDebtor.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "062b4fb2aae908b9caea59979ae01f5a1fc27baac8d7aad6687971d7f0ba0e48"
+    },
+    "admitFinancier.prover": {
+      "type": "file",
+      "size": 11277450,
+      "hash": "f2f2f3443b0037e8972451fc756202ac6f8a46468c5840bb86e2ccd90b795a7f"
+    },
+    "admitFinancier.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "5128f3120462fa7f69bdc3fc7c9567b2194cecdc22c57eced5536218c965b542"
+    },
+    "approveCase.prover": {
+      "type": "file",
+      "size": 49297701,
+      "hash": "99041b37c8f05a14fe30e839d3bc36f5ed88535a89b0651aaa5d5c6e0ba5acc4"
+    },
+    "approveCase.verifier": {
+      "type": "file",
+      "size": 2313,
+      "hash": "db7cce8c530fd78b6b4e2f0c002ff93a66b24e8f2f5b7354d888edd3fbfad46f"
+    },
+    "approveDisclosure.prover": {
+      "type": "file",
+      "size": 12329480,
+      "hash": "3ba999143dd3c3f85cf95a42af7af3629ab648adda9e05a19fcead721f750104"
+    },
+    "approveDisclosure.verifier": {
+      "type": "file",
+      "size": 2313,
+      "hash": "2f31a072361be5c2faf18c989ab042c179ce4f80f771ede7c9bfabe9b630c507"
+    },
+    "certifyBorrowingBase.prover": {
+      "type": "file",
+      "size": 197172578,
+      "hash": "0a8cd8f5d7534f82cbb01ca4e97cc5301154ed28daf9958308b3275818387fd8"
+    },
+    "certifyBorrowingBase.verifier": {
+      "type": "file",
+      "size": 2313,
+      "hash": "9653f88adce35c50774f594c307285244ff380f75c0106187a3ab035ff9435f9"
+    },
+    "claimAsHolder.prover": {
+      "type": "file",
+      "size": 11278887,
+      "hash": "e479307dd978bf273b01c3650f3eba03a085c421b21a4642151884fb342b1f6e"
+    },
+    "claimAsHolder.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "416674c927bdd1f2b2bd60a76d63aaf5f81a6b338c6eefcd5832b705cbf3a25c"
+    },
+    "claimAsSeller.prover": {
+      "type": "file",
+      "size": 11279009,
+      "hash": "0dcf49ccdb6be4ba9b0277c4230734abe75e5cb652f5f1d2b46807f2dfeb5542"
+    },
+    "claimAsSeller.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "599cd240ae049fbd5a1a54e11d18f10c059831e714083cde66c7658049841db6"
+    },
+    "offer.prover": {
+      "type": "file",
+      "size": 49295695,
+      "hash": "2d6682e9d964f27bef2fd96080cc01d82400ed1397660f081950c86bb0b445a8"
+    },
+    "offer.verifier": {
+      "type": "file",
+      "size": 2313,
+      "hash": "1be08bf8d01f56cf047c27cca70ab3495d45a96073d2ba2ff584b2fba8231bc0"
+    },
+    "openCase.prover": {
+      "type": "file",
+      "size": 2103093,
+      "hash": "9ed03c1cccc298ae64a1f5b6b70bc0c357402707319ed750be0fb0625baf1335"
+    },
+    "openCase.verifier": {
+      "type": "file",
+      "size": 1593,
+      "hash": "1b7c11fb93b44547f9d1b95ec2decebe89e4643d9e958e6f4abb7d9a3c0849de"
+    },
+    "payInvoice.prover": {
+      "type": "file",
+      "size": 45100129,
+      "hash": "40ddb0a042eb803c06e727ced1e5d82a37d8e6b2c2c7a39cf21dfe64d5abdf71"
+    },
+    "payInvoice.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "31a554a4d83fe8557a617879d969df844591a38819a11b8a0c469f1ee120fd66"
+    },
+    "registerPeer.prover": {
+      "type": "file",
+      "size": 11277607,
+      "hash": "aba6a9f98dc63009e90d5242595f33aa8528b5697e8b8e4ce6b31123f07ab91f"
+    },
+    "registerPeer.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "f24fd5b53619ff91e6df016eae008f8b9b99aeb8d32475e5bad37dae7caddf44"
+    },
+    "release.prover": {
+      "type": "file",
+      "size": 11277781,
+      "hash": "29e08ef897f387abace9e834d40f15be6bc5fa9650396343b7c5aa89226ffa7c"
+    },
+    "release.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "8396b0d39417d685b4372258960d05a18aef0096faa9043e3725a81f458cba7c"
+    },
+    "requestDisclosure.prover": {
+      "type": "file",
+      "size": 12326805,
+      "hash": "2ac38e49e6aba4de17455a739d3aa0d4b9ba32791fcc52610035ac71634c6914"
+    },
+    "requestDisclosure.verifier": {
+      "type": "file",
+      "size": 2313,
+      "hash": "7ec9ed6449c008f08fbdebdce78816591457b9a42aecd1b0070d5e7ffb69c8db"
+    }
+  }
+}

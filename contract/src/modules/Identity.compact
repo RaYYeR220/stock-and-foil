@@ -30,6 +30,25 @@ module Identity {
     return degradeToTransient(persistentHash<Vector<2, Bytes<32>>>([pad(32, "snf:v1:seller"), sk]));
   }
 
+  /**
+   * Debtor member-tree leaf for a debtor who never joins: H("debtorkey", pk).
+   *
+   * The ordinary `debtorLeaf` identifies a debtor by a secret only they hold, which means the
+   * buyer has to be onboarded, hold a Midnight key and send a transaction. Buyer onboarding is
+   * the hardest part of adopting a registry — see bizdev/adoption-path.md, step 4. A buyer whose
+   * accounting system already signs with an ECDSA key does not need any of that: the key itself
+   * is the identity, and `acknowledgeBySignature` proves a signature under it without the buyer
+   * ever touching this chain.
+   */
+  export pure circuit debtorKeyLeaf(pk: Secp256k1Point): Bytes<32> {
+    return persistentHash<Vector<2, Bytes<32>>>([pad(32, "snf:v1:debtorkey"), keccak256<Secp256k1Point>(pk)]);
+  }
+
+  /** Debtor id carried inside invoices for a key-identified debtor. */
+  export pure circuit debtorIdOfKey(pk: Secp256k1Point): Field {
+    return degradeToTransient(debtorKeyLeaf(pk));
+  }
+
   /** Financier member-tree leaf: H("financier", finSk). */
   export pure circuit financierLeaf(sk: Bytes<32>): Bytes<32> {
     return persistentHash<Vector<2, Bytes<32>>>([pad(32, "snf:v1:financier"), sk]);
@@ -39,6 +58,17 @@ module Identity {
   export pure circuit ackNullifierOf(sk: Bytes<32>, sellerId: Field, invoiceNo: Uint<64>): Bytes<32> {
     return persistentHash<AckNullifierPreimage>(
       AckNullifierPreimage { domain: pad(32, "snf:v1:acknul"), sk: sk, sellerId: sellerId, invoiceNo: invoiceNo });
+  }
+
+  /**
+   * One acknowledgment per (debtor key, seller, invoice number), the key-identified counterpart
+   * of `ackNullifierOf`. Without it a supplier could replay one signature under a fresh salt and
+   * file a second acknowledgment for the same receivable.
+   */
+  export pure circuit ackKeyNullifierOf(pk: Secp256k1Point, sellerId: Field, invoiceNo: Uint<64>): Bytes<32> {
+    return persistentHash<AckNullifierPreimage>(
+      AckNullifierPreimage { domain: pad(32, "snf:v1:ackkeynul"), sk: keccak256<Secp256k1Point>(pk),
+                             sellerId: sellerId, invoiceNo: invoiceNo });
   }
 
   /**

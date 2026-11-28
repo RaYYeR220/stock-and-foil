@@ -37,11 +37,11 @@ module Cipher {
     return 1;
   }
 
-  export pure circuit pubKeyOf(k: Field): JubjubPoint {
+  export pure circuit pubKeyOf(k: JubjubScalar): JubjubPoint {
     return ecMulGenerator(k);
   }
 
-  export pure circuit mulPoint(P: JubjubPoint, k: Field): JubjubPoint {
+  export pure circuit mulPoint(P: JubjubPoint, k: JubjubScalar): JubjubPoint {
     return ecMul(P, k);
   }
 
@@ -51,7 +51,7 @@ module Cipher {
 
   /** The curve identity; a sealed value whose ephemeral point is the identity has no secrecy. */
   export pure circuit identityPoint(): JubjubPoint {
-    return constructJubjubPoint(0, 1);
+    return constructJubjubPoint(0 as Field, 1 as Field);
   }
 
   /** One-time pad for slot j of a record sealed under the shared point S. */

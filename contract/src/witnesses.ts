@@ -5,7 +5,7 @@
 // lying witness produces a refusal, never an invalid state transition.
 import type { WitnessContext } from '@midnight-ntwrk/compact-runtime';
 import type { Invoice, Ledger, Witnesses } from './managed/stock-and-foil/contract/index.js';
-import type { MerklePath, StockAndFoilPrivateState } from './private-state.js';
+import type { MerklePath, Secp256k1Point, Secp256k1Signature, StockAndFoilPrivateState } from './private-state.js';
 
 type Ctx = WitnessContext<Ledger, StockAndFoilPrivateState>;
 
@@ -52,6 +52,23 @@ function ephemeral(ctx: Ctx): bigint {
   return ctx.privateState.call?.ephemeral ?? randomScalar();
 }
 
+/**
+ * The debtor's own key and its signature. Both are supplied, never derived: the whole point of
+ * `acknowledgeBySignature` is that the key lives in the buyer's accounting system and this
+ * machine has only ever seen its public half.
+ */
+function requireDebtorKey(ctx: Ctx): Secp256k1Point {
+  const pk = ctx.privateState.call?.debtorKey;
+  if (!pk) throw new Error('witness debtorPublicKey: privateState.call.debtorKey is not set');
+  return pk;
+}
+
+function requireDebtorSignature(ctx: Ctx): Secp256k1Signature {
+  const sig = ctx.privateState.call?.debtorSignature;
+  if (!sig) throw new Error('witness debtorSignature: privateState.call.debtorSignature is not set');
+  return sig;
+}
+
 /** Certificate slots always come as four; unused slots carry the zero invoice. */
 function require4<T>(value: [T, T, T, T] | undefined, witness: string): [T, T, T, T] {
   if (!value) throw new Error(`witness ${witness}: privateState.call is missing the pool slots`);
@@ -63,6 +80,8 @@ export const witnesses: Witnesses<StockAndFoilPrivateState> = {
   localScalar: (ctx) => [ctx.privateState, requireScalar(ctx)],
   ephemeralScalar: (ctx) => [ctx.privateState, ephemeral(ctx)],
   callInvoice: (ctx) => [ctx.privateState, requireInvoice(ctx)],
+  debtorPublicKey: (ctx) => [ctx.privateState, requireDebtorKey(ctx)],
+  debtorSignature: (ctx) => [ctx.privateState, requireDebtorSignature(ctx)],
   debtorPathFor: (ctx, leaf) => [ctx.privateState, resolvePath(ctx, 'debtors', 10, leaf)],
   financierPathFor: (ctx, leaf) => [ctx.privateState, resolvePath(ctx, 'financiers', 10, leaf)],
   ackPathFor: (ctx, leaf) => [ctx.privateState, resolvePath(ctx, 'acks', 16, leaf)],

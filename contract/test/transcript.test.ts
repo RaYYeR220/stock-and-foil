@@ -24,6 +24,7 @@ import {
   type CircuitResult,
   ZERO32,
 } from './harness.js';
+import { type Invoice } from '../src/index.js';
 import { randomBytes32 } from '../../sdk/src/crypto/scalar.js';
 
 const LENDER_REF = new Uint8Array(32).fill(0x1d);
@@ -51,12 +52,12 @@ function expectNoInvoiceFields(res: CircuitResult, inv: Parameters<typeof privat
 }
 
 describe('registerPeer', () => {
-  it('publishes the peer address and the label commitment, never the label or its salt', () => {
-    const r = setupRegistry();
+  it('publishes the peer address and the label commitment, never the label or its salt', async () => {
+    const r = await setupRegistry();
     const peer = contractAddress(0xf1);
     const label = new Uint8Array(32).fill(0x4c);
     const salt = randomBytes32();
-    const res = r.operator.registerPeer(peer, label, salt);
+    const res = await r.operator.registerPeer(peer, label, salt);
     const values = published(res);
     // The address has to be public: it is what a lender needs in order to query the peer.
     expect(values.has(keyHex(peer.bytes))).toBe(true);
@@ -69,15 +70,15 @@ describe('registerPeer', () => {
 });
 
 describe('acknowledge', () => {
-  it('publishes the members root, the ack nullifier and the ack leaf — and no invoice field', () => {
-    const r = setupRegistry();
+  it('publishes the members root, the ack nullifier and the ack leaf — and no invoice field', async () => {
+    const r = await setupRegistry();
     const inv = r.seller.issueInvoice({
       debtor: r.debtor,
       invoiceNo: 8_123_456_789n,
       amount: 777_777_777n,
       dueDate: r.now + 90n * DAY,
     });
-    const res = r.debtor.acknowledge(inv);
+    const res = await r.debtor.acknowledge(inv);
     const values = published(res);
     // The ack nullifier is a Set key, so it is published verbatim: that is what makes one
     // acknowledgment per (debtor, seller, invoice number) enforceable, and non-repudiable.
@@ -93,13 +94,13 @@ describe('acknowledge', () => {
 });
 
 describe('offer', () => {
-  it('publishes the marker, the expiry, the holder tag and the sealed record — nothing else', () => {
-    const r = setupRegistry();
-    const inv = acknowledged(r, { invoiceNo: 8_123_456_789n, amount: 777_777_777n });
+  it('publishes the marker, the expiry, the holder tag and the sealed record — nothing else', async () => {
+    const r = await setupRegistry();
+    const inv = await acknowledged(r, { invoiceNo: 8_123_456_789n, amount: 777_777_777n });
     const n = pure.nullifierOf(inv);
     const tag = r.financierA.holderTag(n);
     const expiry = r.now + 7n * DAY;
-    const res = r.seller.offer(inv, tag, expiry);
+    const res = await r.seller.offer(inv, tag, expiry);
     const values = published(res);
 
     expect(values.has(keyHex(n))).toBe(true);
@@ -111,11 +112,11 @@ describe('offer', () => {
     expectNoInvoiceFields(res, inv);
   });
 
-  it('publishes the sealed ciphertext, which is the invoice under a one-time pad', () => {
-    const r = setupRegistry();
-    const inv = acknowledged(r);
+  it('publishes the sealed ciphertext, which is the invoice under a one-time pad', async () => {
+    const r = await setupRegistry();
+    const inv = await acknowledged(r);
     const n = pure.nullifierOf(inv);
-    const res = r.seller.offer(inv, r.financierA.holderTag(n), r.now + 7n * DAY);
+    const res = await r.seller.offer(inv, r.financierA.holderTag(n), r.now + 7n * DAY);
     const record = r.ledger().records.lookup(r.ledger().pledges.lookup(n).recordId);
     const values = published(res);
     for (const c of record.ct) expect(values.has(leHex(c))).toBe(true);
@@ -127,21 +128,21 @@ describe('offer', () => {
 });
 
 describe('accept, release and settle', () => {
-  it('accept publishes only the marker it took up', () => {
-    const r = setupRegistry();
-    const { inv, n } = offered(r);
-    const res = r.financierA.accept(n);
+  it('accept publishes only the marker it took up', async () => {
+    const r = await setupRegistry();
+    const { inv, n } = await offered(r);
+    const res = await r.financierA.accept(n);
     expect(published(res).has(keyHex(n))).toBe(true);
     expectNoInvoiceFields(res, inv);
     // Membership is proved against a root: the financier's own leaf never appears.
     expect(published(res).has(keyHex(r.financierA.leaf))).toBe(false);
   });
 
-  it('acceptBatch publishes only the markers it took up, and nothing of an unused slot', () => {
-    const r = setupRegistry();
-    const taken = offered(r, r.financierA, { invoiceNo: 7_777_111_222n, amount: 321_321_321n });
-    const parked = offered(r, r.financierA, { invoiceNo: 7_777_333_444n, amount: 456_456_456n });
-    const res = r.financierA.acceptBatchRaw([taken.n, parked.n, ZERO32, ZERO32], [true, false, false, false]);
+  it('acceptBatch publishes only the markers it took up, and nothing of an unused slot', async () => {
+    const r = await setupRegistry();
+    const taken = await offered(r, r.financierA, { invoiceNo: 7_777_111_222n, amount: 321_321_321n });
+    const parked = await offered(r, r.financierA, { invoiceNo: 7_777_333_444n, amount: 456_456_456n });
+    const res = await r.financierA.acceptBatchRaw([taken.n, parked.n, ZERO32, ZERO32], [true, false, false, false]);
     const values = published(res);
     expect(values.has(keyHex(taken.n))).toBe(true);
     // An unused slot performs no ledger operation, so its marker is not in the transcript even
@@ -152,10 +153,10 @@ describe('accept, release and settle', () => {
     expect(values.has(keyHex(r.financierA.leaf))).toBe(false);
   });
 
-  it('payInvoice publishes the amount, because settlement is unshielded', () => {
-    const r = setupRegistry();
-    const inv = acknowledged(r, { amount: 777_777_777n });
-    const res = r.debtor.pay(inv);
+  it('payInvoice publishes the amount, because settlement is unshielded', async () => {
+    const r = await setupRegistry();
+    const inv = await acknowledged(r, { amount: 777_777_777n });
+    const res = await r.debtor.pay(inv);
     const values = published(res);
     expect(values.has(leHex(inv.amount))).toBe(true);
     expect(values.has(keyHex(pure.nullifierOf(inv)))).toBe(true);
@@ -166,13 +167,13 @@ describe('accept, release and settle', () => {
     }
   });
 
-  it('a claim publishes the payout address and the amount against a public marker', () => {
-    const r = setupRegistry();
-    const inv = acknowledged(r, { amount: 4_242_424n });
+  it('a claim publishes the payout address and the amount against a public marker', async () => {
+    const r = await setupRegistry();
+    const inv = await acknowledged(r, { amount: 4_242_424n });
     const n = pure.nullifierOf(inv);
-    r.debtor.pay(inv);
+    await r.debtor.pay(inv);
     const to = userAddress(0x5e);
-    const res = r.seller.claim(n, to);
+    const res = await r.seller.claim(n, to);
     const values = published(res);
     expect(values.has(keyHex(n))).toBe(true);
     expect(values.has(leHex(inv.amount))).toBe(true);
@@ -181,16 +182,17 @@ describe('accept, release and settle', () => {
 });
 
 describe('certifyBorrowingBase', () => {
-  it('publishes the floor, the locked markers and the borrower commitment — not the line items', () => {
-    const r = setupRegistry();
+  it('publishes the floor, the locked markers and the borrower commitment — not the line items', async () => {
+    const r = await setupRegistry();
     // Distinctive values, so that finding one in the transcript means something.
-    const invoices = [7_001_002_003n, 7_004_005_006n].map((no, k) =>
-      acknowledged(r, { invoiceNo: no, amount: 123_456_789n * BigInt(k + 1) }),
-    );
+    const invoices: Invoice[] = [];
+    for (const [k, no] of [7_001_002_003n, 7_004_005_006n].entries()) {
+      invoices.push(await acknowledged(r, { invoiceNo: no, amount: 123_456_789n * BigInt(k + 1) }));
+    }
     const nonce = randomBytes32();
     const floor = 370_370_367n;
     const validUntil = r.now + 30n * DAY;
-    const res = r.seller.certify(
+    const res = await r.seller.certify(
       invoices.map((invoice) => ({ invoice, holderTag: r.financierA.holderTag(pure.nullifierOf(invoice)) })),
       { lenderRef: LENDER_REF, lenderNonce: nonce, floor, validUntil },
     );
@@ -209,12 +211,12 @@ describe('certifyBorrowingBase', () => {
     for (const inv of invoices) expectNoInvoiceFields(res, inv);
   });
 
-  it('an unused slot leaves no trace at all, even when a real invoice is parked in it', () => {
-    const r = setupRegistry();
-    const used = acknowledged(r, { invoiceNo: 7_111_222_333n, amount: 100_000n });
-    const parked = acknowledged(r, { invoiceNo: 7_444_555_666n, amount: 987_654_321n });
+  it('an unused slot leaves no trace at all, even when a real invoice is parked in it', async () => {
+    const r = await setupRegistry();
+    const used = await acknowledged(r, { invoiceNo: 7_111_222_333n, amount: 100_000n });
+    const parked = await acknowledged(r, { invoiceNo: 7_444_555_666n, amount: 987_654_321n });
     const nonce = randomBytes32();
-    const res = r.seller.certify([{ invoice: used, holderTag: r.financierA.holderTag(pure.nullifierOf(used)) }], {
+    const res = await r.seller.certify([{ invoice: used, holderTag: r.financierA.holderTag(pure.nullifierOf(used)) }], {
       lenderRef: LENDER_REF,
       lenderNonce: nonce,
       floor: 0n,
@@ -230,11 +232,11 @@ describe('certifyBorrowingBase', () => {
 });
 
 describe('disclosure', () => {
-  it('a request publishes the record id and the case reference, and nothing about the invoice', () => {
-    const r = setupRegistry();
-    const { inv, n } = offered(r);
+  it('a request publishes the record id and the case reference, and nothing about the invoice', async () => {
+    const r = await setupRegistry();
+    const { inv, n } = await offered(r);
     const recordId = r.ledger().pledges.lookup(n).recordId;
-    const res = r.auditor.request(recordId, CASE_REF);
+    const res = await r.auditor.request(recordId, CASE_REF);
     const values = published(res);
     expect(values.has(keyHex(recordId))).toBe(true);
     expect(values.has(keyHex(CASE_REF))).toBe(true);
@@ -242,14 +244,14 @@ describe('disclosure', () => {
     expectNoInvoiceFields(res, inv);
   });
 
-  it('a case publishes its reference, its size and the records it covers — nothing of the invoices', () => {
-    const r = setupRegistry();
-    const first = offered(r, r.financierA, { invoiceNo: 6_111_222_333n, amount: 111_222_333n });
-    const second = offered(r, r.financierA, { invoiceNo: 6_444_555_666n, amount: 444_555_666n });
-    const parked = offered(r, r.financierA, { invoiceNo: 6_777_888_999n, amount: 777_888_999n });
+  it('a case publishes its reference, its size and the records it covers — nothing of the invoices', async () => {
+    const r = await setupRegistry();
+    const first = await offered(r, r.financierA, { invoiceNo: 6_111_222_333n, amount: 111_222_333n });
+    const second = await offered(r, r.financierA, { invoiceNo: 6_444_555_666n, amount: 444_555_666n });
+    const parked = await offered(r, r.financierA, { invoiceNo: 6_777_888_999n, amount: 777_888_999n });
     const L = r.ledger();
     const ids = [first, second, parked].map((o) => L.pledges.lookup(o.n).recordId);
-    const res = r.auditor.openCaseRaw(CASE_A, [ids[0]!, ids[1]!, ids[2]!, ZERO32], [true, true, false, false]);
+    const res = await r.auditor.openCaseRaw(CASE_A, [ids[0]!, ids[1]!, ids[2]!, ZERO32], [true, true, false, false]);
     const values = published(res);
 
     expect(values.has(keyHex(CASE_A))).toBe(true);
@@ -262,14 +264,14 @@ describe('disclosure', () => {
     for (const o of [first, second, parked]) expectNoInvoiceFields(res, o.inv);
   });
 
-  it('a case approval publishes one sealed share per record, never the share or any D', () => {
-    const r = setupRegistry();
-    const first = offered(r, r.financierA, { invoiceNo: 1n });
-    const second = offered(r, r.financierA, { invoiceNo: 2n });
+  it('a case approval publishes one sealed share per record, never the share or any D', async () => {
+    const r = await setupRegistry();
+    const first = await offered(r, r.financierA, { invoiceNo: 1n });
+    const second = await offered(r, r.financierA, { invoiceNo: 2n });
     const L = r.ledger();
     const ids = [first, second].map((o) => L.pledges.lookup(o.n).recordId);
-    r.auditor.openCase(CASE_A, ids);
-    const res = r.keyholders[2].approveCase(CASE_A);
+    await r.auditor.openCase(CASE_A, ids);
+    const res = await r.keyholders[2].approveCase(CASE_A);
     const values = published(res);
 
     expect(values.has(keyHex(pure.caseShareKeyOf(CASE_A, 2n, 0n)))).toBe(true);
@@ -282,13 +284,13 @@ describe('disclosure', () => {
     }
   });
 
-  it('an approval publishes the keyholder slot and a sealed share, never the share itself', () => {
-    const r = setupRegistry();
-    const { n } = offered(r);
+  it('an approval publishes the keyholder slot and a sealed share, never the share itself', async () => {
+    const r = await setupRegistry();
+    const { n } = await offered(r);
     const recordId = r.ledger().pledges.lookup(n).recordId;
-    r.auditor.request(recordId, CASE_REF);
+    await r.auditor.request(recordId, CASE_REF);
     const requestId = pure.requestIdOf(recordId, CASE_REF);
-    const res = r.keyholders[1].approve(requestId);
+    const res = await r.keyholders[1].approve(requestId);
     const values = published(res);
     expect(values.has(keyHex(pure.shareKeyOf(requestId, 1n)))).toBe(true);
     // The Shamir share and the point D = s·E it proves are never in the clear.

@@ -12,6 +12,8 @@ import {
   type CallInputs,
   type Invoice,
   type Ledger,
+  type Secp256k1Point,
+  type Secp256k1Signature,
   type StockAndFoilPrivateState,
 } from '../src/index.js';
 import {
@@ -39,9 +41,16 @@ export const hex = (b: Uint8Array): string => Array.from(b, (x) => x.toString(16
 /** Unshielded token color used by tests: the native token (all-zero raw type). */
 export const NATIVE_COLOR = new Uint8Array(32);
 
-export function refusalOf(fn: () => unknown): string | undefined {
+/**
+ * The refusal code `fn` produced, or `undefined` if it was allowed through.
+ *
+ * Circuit execution is asynchronous, so a refused call *rejects* rather than throwing into the
+ * caller's frame: without the `await` the assert escapes as an unhandled rejection and the test
+ * sees a call that quietly did nothing.
+ */
+export async function refusalOf(fn: () => unknown): Promise<string | undefined> {
   try {
-    fn();
+    await fn();
   } catch (e) {
     const text = `${(e as Error)?.message ?? e} ${(e as { cause?: Error })?.cause?.message ?? ''}`;
     const m = /failed assert: ([A-Z_]+)/.exec(text);
@@ -52,8 +61,8 @@ export function refusalOf(fn: () => unknown): string | undefined {
 }
 
 /** Asserts that `fn` is refused by a circuit assert carrying exactly `code`. */
-export function expectRefusal(fn: () => unknown, code: string): void {
-  expect(refusalOf(fn)).toBe(code);
+export async function expectRefusal(fn: () => unknown, code: string): Promise<void> {
+  expect(await refusalOf(fn)).toBe(code);
 }
 
 /** Deterministic stand-in for a wallet address; settlement only ever moves unshielded funds. */
@@ -73,7 +82,8 @@ type Token = { raw: string };
 type Recipient = { address: string };
 
 function effectsOf(res: CircuitResult): Record<string, Map<unknown, bigint>> {
-  return (res.context.currentQueryContext as unknown as { effects: Record<string, Map<unknown, bigint>> }).effects;
+  const query = res.context.callContext.currentQueryContext;
+  return (query as unknown as { effects: Record<string, Map<unknown, bigint>> }).effects;
 }
 
 function sumEffects(res: CircuitResult, kind: string, color: Bytes, address?: Bytes): bigint {
@@ -135,7 +145,11 @@ export function transcriptValues(res: CircuitResult): string[] {
     }
     Object.values(record).forEach(walk);
   };
-  walk((res.proofData as unknown as { publicTranscript: unknown[] }).publicTranscript ?? []);
+  // The trace carries one proof-data entry per call the transaction made, in depth-first order;
+  // a simulator call has no sub-calls, so this is the root circuit's own transcript.
+  for (const call of res.context.callProofDataTrace) {
+    walk((call as unknown as { publicTranscript: unknown[] }).publicTranscript ?? []);
+  }
   return out;
 }
 
@@ -228,10 +242,10 @@ export class Harness {
     this.now = now;
   }
 
-  static deploy(p: DeployParams): Harness {
+  static async deploy(p: DeployParams): Promise<Harness> {
     const contract = new Contract(witnesses);
     const ps: StockAndFoilPrivateState = { role: 'operator', secretKey: p.operatorSk };
-    const init = contract.initialState(
+    const init = await contract.initialState(
       RT.createConstructorContext(ps, COIN_PK),
       pure.operatorIdOf(p.operatorSk),
       p.disclosurePk,
@@ -251,13 +265,25 @@ export class Harness {
   }
 
   /** Runs an impure circuit as `persona`; state advances only when the circuit succeeds. */
-  call(persona: StockAndFoilPrivateState, circuit: string, args: unknown[], inputs?: CallInputs): CircuitResult {
+  async call(
+    persona: StockAndFoilPrivateState,
+    circuit: string,
+    args: unknown[],
+    inputs?: CallInputs,
+  ): Promise<CircuitResult> {
     const ps: StockAndFoilPrivateState = { ...persona, call: inputs };
-    const ctx = RT.createCircuitContext(this.address, COIN_PK, this.state, ps, undefined, undefined, Number(this.now));
-    const fn = (this.contract.impureCircuits as Record<string, (...a: unknown[]) => CircuitResult>)[circuit];
+    const ctx = RT.createCircuitContext({
+      circuitId: circuit,
+      contractAddress: this.address,
+      coinPublicKeyOrZswapState: COIN_PK,
+      contractState: this.state,
+      privateState: ps,
+      time: Number(this.now),
+    });
+    const fn = (this.contract.impureCircuits as Record<string, (...a: unknown[]) => Promise<CircuitResult>>)[circuit];
     if (!fn) throw new Error(`circuit ${circuit} is not exported by the contract`);
-    const res = fn(ctx, ...args);
-    this.state = res.context.currentQueryContext.state;
+    const res = await fn(ctx, ...args);
+    this.state = res.context.callContext.currentQueryContext.state;
     this.last = res;
     return res;
   }
@@ -287,7 +313,7 @@ export abstract class Persona {
   get sk(): Bytes {
     return this.ps.secretKey;
   }
-  protected call(circuit: string, args: unknown[], inputs?: CallInputs): CircuitResult {
+  protected call(circuit: string, args: unknown[], inputs?: CallInputs): Promise<CircuitResult> {
     return this.r.h.call(this.ps, circuit, args, inputs);
   }
 }
@@ -332,6 +358,18 @@ export class Seller extends Persona {
       dueDate: o.dueDate,
       salt: o.salt ?? randomField(),
     };
+  }
+  /**
+   * Files the buyer's acknowledgment from a signature its own system produced. The seller does
+   * this, not the buyer: the buyer is never on this chain at all.
+   */
+  acknowledgeBySignature(
+    invoice: Invoice,
+    debtorKey: Secp256k1Point,
+    debtorSignature: Secp256k1Signature,
+    inputs: CallInputs = {},
+  ) {
+    return this.call('acknowledgeBySignature', [], { invoice, debtorKey, debtorSignature, ...inputs });
   }
   offer(invoice: Invoice, holderTag: bigint, expiry: bigint, inputs: CallInputs = {}) {
     return this.call('offer', [holderTag, expiry], { invoice, ephemeral: randomScalar(), ...inputs });
@@ -437,12 +475,12 @@ export interface Registry {
 }
 
 /** Deploys a fresh registry with generated keys; nobody is admitted yet. */
-export function deployRegistry(o: { now?: bigint; settlementColor?: Bytes } = {}): Registry {
+export async function deployRegistry(o: { now?: bigint; settlementColor?: Bytes } = {}): Promise<Registry> {
   const operatorSk = randomBytes32();
   const disclosureSk = randomScalar();
   const shares = splitSecret(disclosureSk, 2, 3);
   const auditorSk = randomScalar();
-  const h = Harness.deploy({
+  const h = await Harness.deploy({
     operatorSk,
     disclosurePk: pure.pubKeyOf(disclosureSk),
     keyholderPks: [pure.pubKeyOf(shares[0]!.value), pure.pubKeyOf(shares[1]!.value), pure.pubKeyOf(shares[2]!.value)],
@@ -470,10 +508,10 @@ export function deployRegistry(o: { now?: bigint; settlementColor?: Bytes } = {}
 }
 
 /** Seller issues an invoice to `debtor` (default: r.debtor) and the debtor acknowledges it. */
-export function acknowledged(
+export async function acknowledged(
   r: Registry,
   o: { debtor?: Debtor; seller?: Seller; invoiceNo?: bigint; amount?: bigint; due?: bigint } = {},
-): Invoice {
+): Promise<Invoice> {
   const seller = o.seller ?? r.seller;
   const debtor = o.debtor ?? r.debtor;
   const inv = seller.issueInvoice({
@@ -482,15 +520,15 @@ export function acknowledged(
     amount: o.amount ?? 230_000n,
     dueDate: r.now + (o.due ?? 90n * DAY),
   });
-  debtor.acknowledge(inv);
+  await debtor.acknowledge(inv);
   return inv;
 }
 
 /** Acknowledged invoice offered to `financier` (default: A) with a 7-day expiry. */
-export function offered(r: Registry, financier?: Financier, o: Parameters<typeof acknowledged>[1] = {}) {
-  const inv = acknowledged(r, o);
+export async function offered(r: Registry, financier?: Financier, o: Parameters<typeof acknowledged>[1] = {}) {
+  const inv = await acknowledged(r, o);
   const n = pure.nullifierOf(inv);
-  (o?.seller ?? r.seller).offer(inv, (financier ?? r.financierA).holderTag(n), r.now + 7n * DAY);
+  await (o?.seller ?? r.seller).offer(inv, (financier ?? r.financierA).holderTag(n), r.now + 7n * DAY);
   return { inv, n };
 }
 
@@ -504,13 +542,16 @@ export interface Pool {
 }
 
 /** Acknowledges three invoices and locks them to one lender as a single borrowing-base pool. */
-export function borrowingBase(
+export async function borrowingBase(
   r: Registry,
   o: { financier?: Financier; floor?: bigint; validUntil?: bigint; amounts?: bigint[] } = {},
-): Pool {
+): Promise<Pool> {
   const financier = o.financier ?? r.financierA;
   const amounts = o.amounts ?? [100_000n, 200_000n, 300_000n];
-  const invoices = amounts.map((amount, k) => acknowledged(r, { invoiceNo: BigInt(k + 1), amount }));
+  const invoices: Invoice[] = [];
+  for (const [k, amount] of amounts.entries()) {
+    invoices.push(await acknowledged(r, { invoiceNo: BigInt(k + 1), amount }));
+  }
   const nullifiers = invoices.map((inv) => pure.nullifierOf(inv));
   const pool: Pool = {
     invoices,
@@ -520,7 +561,7 @@ export function borrowingBase(
     floor: o.floor ?? 500_000n,
     validUntil: o.validUntil ?? r.now + 30n * DAY,
   };
-  r.seller.certify(
+  await r.seller.certify(
     invoices.map((invoice, k) => ({ invoice, holderTag: financier.holderTag(nullifiers[k]!) })),
     pool,
   );
@@ -528,11 +569,11 @@ export function borrowingBase(
 }
 
 /** Deploys a registry and admits debtor, debtor2, financier A and financier B. */
-export function setupRegistry(o: { now?: bigint; settlementColor?: Bytes } = {}): Registry {
-  const r = deployRegistry(o);
-  r.operator.admitDebtor(r.debtor.leaf);
-  r.operator.admitDebtor(r.debtor2.leaf);
-  r.operator.admitFinancier(r.financierA.leaf);
-  r.operator.admitFinancier(r.financierB.leaf);
+export async function setupRegistry(o: { now?: bigint; settlementColor?: Bytes } = {}): Promise<Registry> {
+  const r = await deployRegistry(o);
+  await r.operator.admitDebtor(r.debtor.leaf);
+  await r.operator.admitDebtor(r.debtor2.leaf);
+  await r.operator.admitFinancier(r.financierA.leaf);
+  await r.operator.admitFinancier(r.financierB.leaf);
   return r;
 }

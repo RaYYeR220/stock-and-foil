@@ -18,10 +18,27 @@ module Invoice {
   }
 
   struct FingerprintPreimage { domain: Bytes<32>; inv: Invoice; }
+  struct AckStatement { domain: Bytes<32>; sellerId: Field; invoiceNo: Uint<64>; amount: Uint<64>; dueDate: Uint<64>; }
 
   /** F = H("invoice", Invoice). Compute once per invoice inside a circuit: SHA-256 dominates cost. */
   export pure circuit fingerprint(inv: Invoice): Bytes<32> {
     return persistentHash<FingerprintPreimage>(FingerprintPreimage { domain: pad(32, "snf:v1:invoice"), inv: inv });
+  }
+
+  /**
+   * The acknowledgment statement a debtor's own system signs, hashed the way Ethereum-style
+   * signers hash: `keccak256` over buyer-visible invoice terms under a project domain.
+   *
+   * `secp256k1EcdsaVerify` takes its message hash unconstrained, so a circuit that did not
+   * recompute this from the invoice it is filing would prove nothing at all. The salt is
+   * deliberately absent: it is the seller's secret and the buyer cannot know it, and replay under
+   * a fresh salt is refused by `ackKeyNullifierOf` instead. `sellerId` is the registry reference
+   * printed on the invoice, so the buyer signs bytes it was handed rather than deriving anything.
+   */
+  export pure circuit ackMessageOf(inv: Invoice): Bytes<32> {
+    return keccak256<AckStatement>(
+      AckStatement { domain: pad(32, "snf:v1:ackmsg"), sellerId: inv.sellerId,
+                     invoiceNo: inv.invoiceNo, amount: inv.amount, dueDate: inv.dueDate });
   }
 
   /** A = H("ack", F). */

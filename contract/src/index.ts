@@ -18,5 +18,7 @@ export {
   type CallInputs,
   type MerklePath,
   type Role,
+  type Secp256k1Point,
+  type Secp256k1Signature,
   type StockAndFoilPrivateState,
 } from './private-state.js';

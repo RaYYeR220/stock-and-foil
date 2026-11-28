@@ -30,6 +30,27 @@ export interface CallInputs {
   ephemeral?: bigint;
   /** Fresh Jubjub scalars, one per pool slot record; generated when absent. */
   ephemerals?: [bigint, bigint, bigint, bigint];
+  /** Debtor's own secp256k1 public key, for `acknowledgeBySignature`. Affine coordinates. */
+  debtorKey?: Secp256k1Point;
+  /** The debtor system's ECDSA signature over `ackMessageOf(invoice)`. */
+  debtorSignature?: Secp256k1Signature;
+}
+
+/**
+ * A secp256k1 public key in affine form, exactly as the runtime takes it. `identity` marks the
+ * point at infinity, which built-in operations treat as such and ignore x and y for; a real key
+ * always carries `false`, and `secp256k1EcdsaVerify` rejects the identity outright.
+ */
+export interface Secp256k1Point {
+  x: bigint;
+  y: bigint;
+  identity: boolean;
+}
+
+/** An ECDSA signature over secp256k1, exactly as the circuit takes it. */
+export interface Secp256k1Signature {
+  r: bigint;
+  s: bigint;
 }
 
 export interface StockAndFoilPrivateState {

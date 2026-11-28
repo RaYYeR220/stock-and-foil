@@ -1,7 +1,8 @@
 {
-  "compiler-version": "0.31.1",
-  "language-version": "0.23.0",
-  "runtime-version": "0.16.0",
+  "compiler-version": "0.36.1",
+  "compiler-commit": "7fa3a117c5e7efe9d2c51da04263e5f0b3509144",
+  "language-version": "0.28.0",
+  "runtime-version": "0.21.0",
   "circuits": [
     {
       "name": "operatorIdOf",
@@ -74,6 +75,39 @@
       }
     },
     {
+      "name": "debtorKeyLeaf",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "pk",
+          "type": {
+            "type-name": "Secp256k1Point"
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "debtorIdOfKey",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "pk",
+          "type": {
+            "type-name": "Secp256k1Point"
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Field"
+      }
+    },
+    {
       "name": "financierLeaf",
       "pure": true,
       "proof": false,
@@ -101,6 +135,36 @@
           "type": {
             "type-name": "Bytes",
             "length": 32
+          }
+        },
+        {
+          "name": "sellerId",
+          "type": {
+            "type-name": "Field"
+          }
+        },
+        {
+          "name": "invoiceNo",
+          "type": {
+            "type-name": "Uint",
+            "maxval": 18446744073709551615
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "ackKeyNullifierOf",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "pk",
+          "type": {
+            "type-name": "Secp256k1Point"
           }
         },
         {
@@ -171,6 +235,65 @@
     },
     {
       "name": "fingerprint",
+      "pure": true,
+      "proof": false,
+      "arguments": [
+        {
+          "name": "inv",
+          "type": {
+            "type-name": "Struct",
+            "name": "Invoice",
+            "elements": [
+              {
+                "name": "debtorId",
+                "type": {
+                  "type-name": "Field"
+                }
+              },
+              {
+                "name": "sellerId",
+                "type": {
+                  "type-name": "Field"
+                }
+              },
+              {
+                "name": "invoiceNo",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 18446744073709551615
+                }
+              },
+              {
+                "name": "amount",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 18446744073709551615
+                }
+              },
+              {
+                "name": "dueDate",
+                "type": {
+                  "type-name": "Uint",
+                  "maxval": 18446744073709551615
+                }
+              },
+              {
+                "name": "salt",
+                "type": {
+                  "type-name": "Field"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "result-type": {
+        "type-name": "Bytes",
+        "length": 32
+      }
+    },
+    {
+      "name": "ackMessageOf",
       "pure": true,
       "proof": false,
       "arguments": [
@@ -432,17 +555,12 @@
         {
           "name": "k",
           "type": {
-            "type-name": "Field"
+            "type-name": "JubjubScalar"
           }
         }
       ],
       "result-type": {
-        "type-name": "Alias",
-        "name": "JubjubPoint",
-        "type": {
-          "type-name": "Opaque",
-          "tsType": "JubjubPoint"
-        }
+        "type-name": "JubjubPoint"
       }
     },
     {
@@ -453,28 +571,18 @@
         {
           "name": "P",
           "type": {
-            "type-name": "Alias",
-            "name": "JubjubPoint",
-            "type": {
-              "type-name": "Opaque",
-              "tsType": "JubjubPoint"
-            }
+            "type-name": "JubjubPoint"
           }
         },
         {
           "name": "k",
           "type": {
-            "type-name": "Field"
+            "type-name": "JubjubScalar"
           }
         }
       ],
       "result-type": {
-        "type-name": "Alias",
-        "name": "JubjubPoint",
-        "type": {
-          "type-name": "Opaque",
-          "tsType": "JubjubPoint"
-        }
+        "type-name": "JubjubPoint"
       }
     },
     {
@@ -485,33 +593,18 @@
         {
           "name": "P",
           "type": {
-            "type-name": "Alias",
-            "name": "JubjubPoint",
-            "type": {
-              "type-name": "Opaque",
-              "tsType": "JubjubPoint"
-            }
+            "type-name": "JubjubPoint"
           }
         },
         {
           "name": "Q",
           "type": {
-            "type-name": "Alias",
-            "name": "JubjubPoint",
-            "type": {
-              "type-name": "Opaque",
-              "tsType": "JubjubPoint"
-            }
+            "type-name": "JubjubPoint"
           }
         }
       ],
       "result-type": {
-        "type-name": "Alias",
-        "name": "JubjubPoint",
-        "type": {
-          "type-name": "Opaque",
-          "tsType": "JubjubPoint"
-        }
+        "type-name": "JubjubPoint"
       }
     },
     {
@@ -521,12 +614,7 @@
       "arguments": [
       ],
       "result-type": {
-        "type-name": "Alias",
-        "name": "JubjubPoint",
-        "type": {
-          "type-name": "Opaque",
-          "tsType": "JubjubPoint"
-        }
+        "type-name": "JubjubPoint"
       }
     },
     {
@@ -537,12 +625,7 @@
         {
           "name": "S",
           "type": {
-            "type-name": "Alias",
-            "name": "JubjubPoint",
-            "type": {
-              "type-name": "Opaque",
-              "tsType": "JubjubPoint"
-            }
+            "type-name": "JubjubPoint"
           }
         },
         {
@@ -571,12 +654,7 @@
         {
           "name": "E",
           "type": {
-            "type-name": "Alias",
-            "name": "JubjubPoint",
-            "type": {
-              "type-name": "Opaque",
-              "tsType": "JubjubPoint"
-            }
+            "type-name": "JubjubPoint"
           }
         }
       ],
@@ -897,6 +975,18 @@
     },
     {
       "name": "acknowledge",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "acknowledgeBySignature",
       "pure": false,
       "proof": true,
       "arguments": [
@@ -1259,7 +1349,7 @@
       "arguments": [
       ],
       "result type": {
-        "type-name": "Field"
+        "type-name": "JubjubScalar"
       }
     },
     {
@@ -1267,7 +1357,7 @@
       "arguments": [
       ],
       "result type": {
-        "type-name": "Field"
+        "type-name": "JubjubScalar"
       }
     },
     {
@@ -1315,6 +1405,37 @@
             "name": "salt",
             "type": {
               "type-name": "Field"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "name": "debtorPublicKey",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Secp256k1Point"
+      }
+    },
+    {
+      "name": "debtorSignature",
+      "arguments": [
+      ],
+      "result type": {
+        "type-name": "Struct",
+        "name": "Secp256k1EcdsaSignature",
+        "elements": [
+          {
+            "name": "r",
+            "type": {
+              "type-name": "Secp256k1Scalar"
+            }
+          },
+          {
+            "name": "s",
+            "type": {
+              "type-name": "Secp256k1Scalar"
             }
           }
         ]
@@ -1583,7 +1704,7 @@
         "type-name": "Vector",
         "length": 4,
         "type": {
-          "type-name": "Field"
+          "type-name": "JubjubScalar"
         }
       }
     }
@@ -1613,12 +1734,7 @@
       "exported": true,
       "storage": "Cell",
       "type": {
-        "type-name": "Alias",
-        "name": "JubjubPoint",
-        "type": {
-          "type-name": "Opaque",
-          "tsType": "JubjubPoint"
-        }
+        "type-name": "JubjubPoint"
       }
     },
     {
@@ -1633,12 +1749,7 @@
         "type-name": "Vector",
         "length": 3,
         "type": {
-          "type-name": "Alias",
-          "name": "JubjubPoint",
-          "type": {
-            "type-name": "Opaque",
-            "tsType": "JubjubPoint"
-          }
+          "type-name": "JubjubPoint"
         }
       }
     },
@@ -1664,12 +1775,7 @@
       "exported": true,
       "storage": "Cell",
       "type": {
-        "type-name": "Alias",
-        "name": "JubjubPoint",
-        "type": {
-          "type-name": "Opaque",
-          "tsType": "JubjubPoint"
-        }
+        "type-name": "JubjubPoint"
       }
     },
     {
@@ -1837,12 +1943,7 @@
           {
             "name": "E",
             "type": {
-              "type-name": "Alias",
-              "name": "JubjubPoint",
-              "type": {
-                "type-name": "Opaque",
-                "tsType": "JubjubPoint"
-              }
+              "type-name": "JubjubPoint"
             }
           },
           {
@@ -1992,12 +2093,7 @@
           {
             "name": "E2",
             "type": {
-              "type-name": "Alias",
-              "name": "JubjubPoint",
-              "type": {
-                "type-name": "Opaque",
-                "tsType": "JubjubPoint"
-              }
+              "type-name": "JubjubPoint"
             }
           },
           {

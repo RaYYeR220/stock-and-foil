@@ -22,6 +22,7 @@ export { Certificate, certIdOf, borrowerCommitOf, poolCount, poolTotal, poolDist
 export { fingerprint, ackLeafFromFingerprint, nullifierFromFingerprint, ackLeafOf, nullifierOf, packFields };
 export { CipherRecord, CipherShare };
 export { cipherVersion, pubKeyOf, mulPoint, addPoints, identityPoint, maskOf, recordIdOf, requestIdOf, shareKeyOf };
+export { debtorKeyLeaf, debtorIdOfKey, ackKeyNullifierOf, ackMessageOf };
 export { caseShareKeyOf };
 
 // ------------------------------------------------------------------------------------------
@@ -89,20 +90,22 @@ export ledger cases: Map<Bytes<32>, DisclosureCase>;
 // Witnesses (untrusted inputs; every property is re-checked by asserts)
 
 witness localSecretKey(): Bytes<32>;
-witness localScalar(): Field;
-witness ephemeralScalar(): Field;
+witness localScalar(): JubjubScalar;
+witness ephemeralScalar(): JubjubScalar;
 witness callInvoice(): Invoice;
+witness debtorPublicKey(): Secp256k1Point;
+witness debtorSignature(): Secp256k1EcdsaSignature;
 witness debtorPathFor(leaf: Bytes<32>): MerkleTreePath<10, Bytes<32>>;
 witness financierPathFor(leaf: Bytes<32>): MerkleTreePath<10, Bytes<32>>;
 witness ackPathFor(leaf: Bytes<32>): MerkleTreePath<16, Bytes<32>>;
 witness certInvoices(): Vector<4, Invoice>;
 witness certUsed(): Vector<4, Boolean>;
 witness certHolderTags(): Vector<4, Field>;
-witness certEphemerals(): Vector<4, Field>;
+witness certEphemerals(): Vector<4, JubjubScalar>;
 
 /** ℓ − 1, ℓ = the Jubjub subgroup order: `ecMul(P, negOne())` is −P, which needs no field inverse. */
-pure circuit negOne(): Field {
-  return 6554484396890773809930967563523245729705921265872317281365359162392183254198 as Field;
+pure circuit negOne(): JubjubScalar {
+  return (6554484396890773809930967563523245729705921265872317281365359162392183254198 as Field) as JubjubScalar;
 }
 
 /**
@@ -124,8 +127,8 @@ constructor(opId: Bytes<32>, dPk: JubjubPoint, kPks: Vector<3, JubjubPoint>, aPk
   // Feldman consistency in point form. With f(x) = sk + a·x and pk_i = f(i)·G,
   // 2·pk_1 − pk_2 = sk·G and 3·pk_1 − pk_3 = 2·sk·G; together they pin all three shares to one
   // line through the disclosure key, so any two of them really do reconstruct it.
-  assert(addPoints(mulPoint(kPks[0], 2), mulPoint(kPks[1], negOne())) == dPk, "BAD_KEY_SHARING");
-  assert(addPoints(mulPoint(kPks[0], 3), mulPoint(kPks[2], negOne())) == mulPoint(dPk, 2), "BAD_KEY_SHARING");
+  assert(addPoints(mulPoint(kPks[0], 2 as JubjubScalar), mulPoint(kPks[1], negOne())) == dPk, "BAD_KEY_SHARING");
+  assert(addPoints(mulPoint(kPks[0], 3 as JubjubScalar), mulPoint(kPks[2], negOne())) == mulPoint(dPk, 2 as JubjubScalar), "BAD_KEY_SHARING");
 
   operatorId = disclose(opId);
   disclosurePk = disclose(dPk);
@@ -194,6 +197,37 @@ export circuit acknowledge(): [] {
   acks.insert(disclose(ackLeafOf(inv)));
 }
 
+/**
+ * The same acknowledgment, filed by the seller, from a signature the buyer's own system produced.
+ *
+ * The buyer never joins this registry: no Midnight key, no wallet, no transaction, no onboarding.
+ * Its accounting system signs the invoice terms with the ECDSA key it already uses, the seller
+ * hands that signature in, and the proof shows the signature is valid under a key the operator
+ * admitted � without publishing the key, the signature or any invoice field.
+ *
+ * Three bindings make it mean something, and dropping any one of them would make it vacuous:
+ *   1. the key is in the debtor tree, so an arbitrary keypair cannot acknowledge;
+ *   2. `debtorIdOfKey(pk) == inv.debtorId`, so the signature belongs to the buyer this invoice
+ *      names rather than to some other admitted buyer;
+ *   3. the message hash is recomputed here from the invoice being filed. `secp256k1EcdsaVerify`
+ *      takes `msgHash` unconstrained, so passing a witnessed hash would prove only that the buyer
+ *      once signed something.
+ */
+export circuit acknowledgeBySignature(): [] {
+  const pk = debtorPublicKey();
+  const leaf = debtorKeyLeaf(pk);
+  const path = debtorPathFor(leaf);
+  assert(path.leaf == leaf, "NOT_REGISTERED_DEBTOR");
+  assert(debtors.checkRoot(disclose(merkleTreePathRoot<10, Bytes<32>>(path))), "NOT_REGISTERED_DEBTOR");
+  const inv = callInvoice();
+  assert(degradeToTransient(leaf) == inv.debtorId, "NOT_YOUR_INVOICE");
+  assert(secp256k1EcdsaVerify(ackMessageOf(inv), debtorSignature(), pk), "BAD_ACK_SIGNATURE");
+  const ackNul = disclose(ackKeyNullifierOf(pk, inv.sellerId, inv.invoiceNo));
+  assert(!ackNullifiers.member(ackNul), "ALREADY_ACKNOWLEDGED");
+  ackNullifiers.insert(ackNul);
+  acks.insert(disclose(ackLeafOf(inv)));
+}
+
 // ------------------------------------------------------------------------------------------
 // Pledges
 
@@ -222,15 +256,15 @@ circuit assertFree(n: Bytes<32>): [] {
 }
 
 /** Seals the invoice and the holder tag to the registry disclosure key and stores the record. */
-circuit sealRecord(n: Bytes<32>, inv: Invoice, holderTag: Field, e: Field): Bytes<32> {
+circuit sealRecord(n: Bytes<32>, inv: Invoice, holderTag: Field, e: JubjubScalar): Bytes<32> {
   const E = ecMulGenerator(e);
   assert(E != identityPoint(), "BAD_EPHEMERAL");
   const S = ecMul(disclosurePk, e);
-  const ct = [inv.debtorId + maskOf(S, 0),
-              inv.sellerId + maskOf(S, 1),
-              packFields(inv.invoiceNo, inv.amount, inv.dueDate) + maskOf(S, 2),
-              inv.salt + maskOf(S, 3),
-              holderTag + maskOf(S, 4)];
+  const ct = [inv.debtorId + maskOf(S, 0 as Field),
+              inv.sellerId + maskOf(S, 1 as Field),
+              packFields(inv.invoiceNo, inv.amount, inv.dueDate) + maskOf(S, 2 as Field),
+              inv.salt + maskOf(S, 3 as Field),
+              holderTag + maskOf(S, 4 as Field)];
   const recordId = recordIdOf(n, disclose(E));
   records.insert(recordId, CipherRecord { version: cipherVersion(), E: disclose(E), ct: disclose(ct) });
   return recordId;
@@ -250,7 +284,7 @@ export circuit offer(holderTag: Field, expiry: Uint<64>): [] {
                                   holderTag: disclose(holderTag),
                                   expiry: disclose(expiry),
                                   recordId: recordId,
-                                  payeeTag: 0,
+                                  payeeTag: 0 as Field,
                                   amount: 0,
                                   claimed: false });
 }
@@ -342,7 +376,7 @@ circuit checkSlot(inv: Invoice, used: Boolean, me: Field, validUntil: Uint<64>):
 }
 
 /** Pass 2: turns one checked slot into an offer addressed to the lender, and reports its nullifier. */
-circuit lockSlot(inv: Invoice, used: Boolean, slot: PoolSlot, tag: Field, e: Field, validUntil: Uint<64>): Bytes<32> {
+circuit lockSlot(inv: Invoice, used: Boolean, slot: PoolSlot, tag: Field, e: JubjubScalar, validUntil: Uint<64>): Bytes<32> {
   const u = disclose(used);
   // Unused slots must carry the zero invoice: their nullifier is computed, never published.
   const k = disclose(slot.n);
@@ -352,7 +386,7 @@ circuit lockSlot(inv: Invoice, used: Boolean, slot: PoolSlot, tag: Field, e: Fie
                                     holderTag: disclose(tag),
                                     expiry: disclose(validUntil),
                                     recordId: sealRecord(k, inv, tag, e),
-                                    payeeTag: 0,
+                                    payeeTag: 0 as Field,
                                     amount: 0,
                                     claimed: false });
   }
@@ -424,7 +458,7 @@ export circuit payInvoice(): [] {
   } else {
     receiveUnshielded(settlementColor, amount);
     pledges.insert(n, PledgeState { status: PledgeStatus.SETTLED,
-                                    holderTag: 0,
+                                    holderTag: 0 as Field,
                                     expiry: 0,
                                     recordId: pad(32, ""),
                                     payeeTag: sellerPayee,
@@ -497,7 +531,7 @@ export circuit approveDisclosure(requestId: Bytes<32>, index: Uint<8>): [] {
   assert(E2 != identityPoint(), "BAD_EPHEMERAL");
   const S2 = ecMul(auditorPk, e2);
   const D = ecMul(records.lookup(req.recordId).E, s);
-  const ct = [jubjubPointX(D) + maskOf(S2, 0), jubjubPointY(D) + maskOf(S2, 1)];
+  const ct = [jubjubPointX(D) + maskOf(S2, 0 as Field), jubjubPointY(D) + maskOf(S2, 1 as Field)];
   shares.insert(shareKeyOf(rid, i), CipherShare { version: cipherVersion(), E2: disclose(E2), ct: disclose(ct) });
   requests.insert(rid, DisclosureRequest { ...req,
                                            approvals: [done[0] || i == 0, done[1] || i == 1, done[2] || i == 2] });
@@ -558,7 +592,7 @@ export circuit openCase(caseRef: Bytes<32>,
  * an observer with no key which slots name the same record. Slot j uses 2j and 2j+1.
  */
 circuit sealCaseShare(key: Bytes<32>, i: Uint<8>, slot: Uint<8>, rid: Bytes<32>,
-                      s: Field, E2: JubjubPoint, S2: JubjubPoint): [] {
+                      s: JubjubScalar, E2: JubjubPoint, S2: JubjubPoint): [] {
   if (rid != pad(32, "")) {
     const D = ecMul(records.lookup(rid).E, s);
     const j = (slot as Field) * 2;
