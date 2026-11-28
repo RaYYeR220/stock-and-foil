@@ -263,14 +263,14 @@ blockquote.said cite{display:block;font-family:var(--mono);font-size:12.5px;font
 <div id="deck">
 
 <!-- ═══ 01 · title ═══════════════════════════════════════════════ -->
-<section class="slide" data-rh="" data-rh2="Midnight Buildathon · Wave 2 · 19 October 2026">
+<section class="slide" data-rh="" data-rh2="Midnight Buildathon · Wave 3 · 30 November 2026">
   <div class="sheet">
     <div style="display:flex;align-items:flex-start;gap:40px">
       <div style="flex:1">
         <p class="hero-mark">
           <svg width="26" height="26" viewBox="0 0 16 16" aria-hidden="true"><path d="M1 3h14v4.2l-2 .9-2-.9-2 .9-2-.9-2 .9-2-.9L1 7.2z" fill="#FF48B0"/><path d="M1 9.4l2 .9 2-.9 2 .9 2-.9 2 .9 2-.9 2 .9V13H1z" fill="#0000FE"/></svg>
           Stock &amp; Foil</p>
-        <p class="lbl" style="margin:10px 0 26px 37px">Private collateral registry for receivables finance · built on Midnight</p>
+        <p class="lbl" style="margin:10px 0 26px 37px">Private collateral registry for supply-chain finance · built on Midnight</p>
         <h1 class="claim" style="font-size:104px">Every invoice can<br>be pledged once.</h1>
         <p class="method" style="font-size:41px">Prove it without revealing it.</p>
       </div>
@@ -1377,6 +1377,66 @@ noted by name. No wallet.</i></pre>
     </div>
   </div>
 </section>
+
+<!-- ═══ 18 · who, and the ask ═══════════════════════════════════ -->
+<section class="slide" id="s18" data-rh="18 · who is building this, and the ask">
+  <div class="sheet">
+    <div class="opener" style="display:grid;grid-template-columns:calc(7*var(--col) + 6*40px) 1fr;gap:60px;align-items:end;margin-bottom:16px">
+      <div>
+        <h2 class="title" data-ghost="One builder.&#10;Three asks.">One builder.<br>Three asks.</h2>
+        <p class="dek" style="margin-top:12px">Everything in this deck was built by one person. That is a fact about the project, not a pitch — and it is why the asks below are the shape they are.</p>
+      </div>
+      <p class="src" style="padding-bottom:6px">The pilot is written out in full, with what it costs<br>and what it does not touch, at <b style="font-family:var(--mono);font-size:13.5px">bizdev/pilot-pack.md</b>.</p>
+    </div>
+    <hr class="dotrule">
+    <div class="grid g3 stretch" style="gap:26px">
+      <article class="card" style="display:flex;flex-direction:column;padding:21px 23px">
+        <p class="n" style="font-family:var(--mono);font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:11px">Ask one<i style="flex:1;height:2px;background:var(--pink);mix-blend-mode:multiply"></i>a desk</p>
+        <h3 style="font-size:22px">One lender, four weeks</h3>
+        <p class="body" style="font-size:16.5px;margin-top:8px">A factor, specialty receivables lender, insurer or platform runs its own registry instance against its own synthetic or anonymised invoices. It costs nothing and takes about four hours of one person's time across four weeks. We want the week-three answer: <i>what did it refuse that you would have funded?</i></p>
+        <p class="src" style="margin-top:auto;padding-top:14px">the findings document is theirs to publish, including if it says no</p>
+      </article>
+
+      <article class="card" style="display:flex;flex-direction:column;padding:21px 23px">
+        <p class="n" style="font-family:var(--mono);font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:11px">Ask two<i style="flex:1;height:2px;background:var(--pink);mix-blend-mode:multiply"></i>a person</p>
+        <h3 style="font-size:22px">Someone who has run a credit book</h3>
+        <p class="body" style="font-size:16.5px;margin-top:8px">The gap in this project is not engineering. It is that nobody on it has sat in a credit committee and declined a facility. An introduction to one practitioner — head of credit or risk at a mid-market receivables lender — is worth more to this than another four circuits.</p>
+        <p class="src" style="margin-top:auto;padding-top:14px">the one thing code cannot produce</p>
+      </article>
+
+      <article class="card" style="display:flex;flex-direction:column;padding:21px 23px">
+        <p class="n" style="font-family:var(--mono);font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:11px">Ask three<i style="flex:1;height:2px;background:var(--pink);mix-blend-mode:multiply"></i>a gate</p>
+        <h3 style="font-size:22px">An independent review of the contract</h3>
+        <p class="body" style="font-size:16.5px;margin-top:8px">No regulated lender will pay for an unaudited registry that holds its collateral position, and no amount of outreach substitutes for that. We audited ourselves and published thirteen findings; that is not the same thing. This is the gate between a project and a business.</p>
+        <p class="src" style="margin-top:auto;padding-top:14px">docs/THREAT-MODEL.md · our own audit, four fixed, nine documented</p>
+      </article>
+    </div>
+
+    <div class="fill" style="display:grid;grid-template-columns:calc(7*var(--col) + 6*40px) 1fr;gap:40px;margin-top:20px;align-items:start">
+      <div class="card" style="height:100%;display:flex;flex-direction:column;padding:21px 23px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <h3 style="font-size:22px">The team, stated plainly</h3>
+          <span class="lbl">solo · no funding · no users yet</span>
+        </div>
+        <p class="body" style="font-size:16.5px;margin-top:9px"><b>Yehor</b> — contract, SDK, CLI, sponsorship service, web app, threat model, and the three waves of this deck. Seventeen circuits, two independently operated registries, and every refusal reproducible from a test.</p>
+        <p class="note" style="margin-top:auto;padding-top:12px;border-top:1px solid var(--hair);font-size:17px"><b>What we are not asking for:</b> nobody has to join a consortium, sign a data-sharing agreement, or send us their book. A marker is a function of the invoice alone, so asking another registry is a read of public state. That was the point of Wave 2 and it is still the point.</p>
+      </div>
+      <div style="display:flex;flex-direction:column">
+        <article class="card">
+          <h3 style="font-size:22px">To start a pilot</h3>
+          <dl class="data" style="margin-top:12px">
+            <dt>Read first, 5 minutes</dt><dd>JUDGES.md</dd>
+            <dt>The pilot, in full</dt><dd>bizdev/pilot-pack.md</dd>
+            <dt>Run your own registry</dt><dd>one command, README</dd>
+            <dt>The code, Apache-2.0</dt><dd>github.com/RaYYeR220/stock-and-foil</dd>
+          </dl>
+        </article>
+        <p style="font-family:var(--display);font-weight:800;font-stretch:80%;font-size:27px;color:var(--ink);letter-spacing:-.02em;line-height:1.12;margin-top:auto;padding-top:16px">Nobody has to join.<br>That is the whole design.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
 
 </div>
 </div>
