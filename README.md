@@ -15,8 +15,8 @@ already split cannot be split again.
 |---|---|
 | Live app, no wallet needed | **https://stock-and-foil.vercel.app** |
 | Walkthrough video | https://youtu.be/aHc4QGMr4ck |
-| Deployed contract (Midnight preview) | `74fe0bf972edc0c6c1edcec7fd41dfa09c52b1920511a29c416b3245918a0fad` |
-| A second, independent registry (Harbour) | `2d8f8f23b311b9596354b92c4ac01805a8921cc9bd54daa950e49877890cccbd` |
+| Deployed contract (Midnight preview) | `6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418` |
+| A second, independent registry (Harbour) | `6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b` |
 | Ask both about one receivable, live in your browser | https://stock-and-foil.vercel.app/#check |
 | Every transaction, with explorer links | [PROOF.md](./PROOF.md) · `npm run verify:onchain` |
 | Review it in five minutes | [JUDGES.md](./JUDGES.md) |

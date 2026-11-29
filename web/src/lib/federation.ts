@@ -118,8 +118,8 @@ export const PREVIEW_REGISTRIES: readonly RegistryPeer[] = [
     operator: 'this project',
     network: 'preview',
     kind: 'own',
-    contractAddress: '74fe0bf972edc0c6c1edcec7fd41dfa09c52b1920511a29c416b3245918a0fad',
-    explorerUrl: explorerContract('74fe0bf972edc0c6c1edcec7fd41dfa09c52b1920511a29c416b3245918a0fad'),
+    contractAddress: '6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418',
+    explorerUrl: explorerContract('6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418'),
   },
   {
     id: 'b',
@@ -127,8 +127,8 @@ export const PREVIEW_REGISTRIES: readonly RegistryPeer[] = [
     operator: 'a second operator, its own ceremony',
     network: 'preview',
     kind: 'peer',
-    contractAddress: '2d8f8f23b311b9596354b92c4ac01805a8921cc9bd54daa950e49877890cccbd',
-    explorerUrl: explorerContract('2d8f8f23b311b9596354b92c4ac01805a8921cc9bd54daa950e49877890cccbd'),
+    contractAddress: '6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b',
+    explorerUrl: explorerContract('6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b'),
   },
 ];
 
