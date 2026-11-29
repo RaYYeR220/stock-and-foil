@@ -1,0 +1,211 @@
+{
+  "project": "Stock & Foil",
+  "kind": "cross-registry-encumbrance-check",
+  "network": "preview",
+  "compactVersion": "0.31.1",
+  "at": "2026-11-29T04:34:27.843Z",
+  "explorer": {
+    "tx": "https://preview.midnightexplorer.com/transactions/{txHash}",
+    "contract": "https://preview.midnightexplorer.com/contracts/{address}",
+    "block": "https://preview.midnightexplorer.com/blocks/{height}",
+    "subscanBlock": "https://midnight-preview.subscan.io/block/{height}"
+  },
+  "claim": "Two independent registries, two ceremonies, two operators. The same receivable has the same pledge marker in both, because a marker is a function of the invoice and its parties alone. Asked before the second registry had ever seen the receivable, its own book answered FREE and only the peer answered ENCUMBERED, so the cross-registry question is what carried the information. The second registry then accepted the same receivable, because its ledger cannot see across and no contract can; the transaction showing that is recorded here. What stops the double pledge is the lender's check, which returns one bit per registry and nothing else.",
+  "registries": [
+    {
+      "role": "A",
+      "name": "Stock & Foil",
+      "scope": "preview",
+      "contractAddress": "6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418",
+      "operatorId": "074c53b1a7c84ea3de85c3ff1fd5c71504373cca4ed5b7dfd177d295686ecbd3"
+    },
+    {
+      "role": "B",
+      "name": "Harbour",
+      "scope": "preview-b",
+      "contractAddress": "6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b",
+      "operatorId": "b5b15e025c665787b3b09a0fe7fd6c0238e04942562e9b137217eab96462cb51"
+    }
+  ],
+  "marker": {
+    "nullifier": "43e125bfb1c6fa6135222d0d97b6517d6d5de13b0bd8ca6fab2e4c5920dd45fb",
+    "invoiceNo": "2001",
+    "computedInA": "43e125bfb1c6fa6135222d0d97b6517d6d5de13b0bd8ca6fab2e4c5920dd45fb",
+    "computedInB": "43e125bfb1c6fa6135222d0d97b6517d6d5de13b0bd8ca6fab2e4c5920dd45fb",
+    "identical": true
+  },
+  "steps": [
+    {
+      "id": "register-peer-a",
+      "label": "Stock & Foil declares Harbour a peer",
+      "circuit": "registerPeer",
+      "registry": "A (Stock & Foil)",
+      "persona": "operator A",
+      "refused": "DUPLICATE_PEER",
+      "note": "already declared by an earlier run",
+      "durationMs": 1149
+    },
+    {
+      "id": "register-peer-b",
+      "label": "Harbour declares Stock & Foil a peer",
+      "circuit": "registerPeer",
+      "registry": "B (Harbour)",
+      "persona": "operator B",
+      "txId": "003fe25c586b039b51429b208e91ba00adcc0a927da6bb7b4374a1d89127fc2883",
+      "blockHeight": 318331,
+      "note": "declared on both sides, so a lender that finds either registry finds the other",
+      "durationMs": 27702,
+      "txHash": "93377192b2a8070aa7a98e0e86edb16ba5dd48d161b7f8f7a9b26825d3ad78da"
+    },
+    {
+      "id": "admit-debtor-b",
+      "label": "Harbour admits the same debtor after its own KYB",
+      "circuit": "admitDebtor",
+      "registry": "B (Harbour)",
+      "persona": "operator B",
+      "txId": "009612fa2c347a67c3e0335719ed660bae4a809b35121823e61b5021170eb6e01d",
+      "blockHeight": 318336,
+      "note": "the same real-world debtor, admitted independently by a second operator",
+      "durationMs": 29255,
+      "txHash": "09937574473541d0c070caeea12feae0f920a56ee3784ad728443980f4220dec"
+    },
+    {
+      "id": "admit-lender-b",
+      "label": "Harbour admits a lender that banks only with it",
+      "circuit": "admitFinancier",
+      "registry": "B (Harbour)",
+      "persona": "operator B",
+      "txId": "00abc801ac363a492a492bdbaca7ade7878ba2e90d2d4fe3d30b15124f7e58569a",
+      "blockHeight": 318341,
+      "durationMs": 31266,
+      "txHash": "827235627154fdbd6fb7ba2461d31bce4edbd30dd12af94458ddd7750c93dad6"
+    },
+    {
+      "id": "check-across-before-anything",
+      "label": "The Harbour lender is offered the receivable and asks every registry it knows",
+      "circuit": "checkEncumbranceAcross (off chain)",
+      "registry": "B (Harbour)",
+      "persona": "lender",
+      "note": "here (Harbour) FREE \u2014 its own book has never seen this receivable; 6c42fa7d26...: ENCUMBERED. encumberedAnywhere=true, complete=true. Only the peer could answer, and the lender declines on one bit: encumbered. Not the holder, not the amount, not since when.",
+      "durationMs": 557
+    },
+    {
+      "id": "acknowledge-b",
+      "label": "The debtor acknowledges invoice #2001 in Harbour too",
+      "circuit": "acknowledge",
+      "registry": "B (Harbour)",
+      "persona": "debtor",
+      "txId": "00ac403c2aec4e6a26be575f9e90fe2516fc4074700698a544b890880d346c29d2",
+      "blockHeight": 318351,
+      "note": "same invoice, same parties, same salt \u2014 so the same fingerprint and the same marker",
+      "durationMs": 59025,
+      "txHash": "d7826723099a67f2a4642169b8f4f5744ec3e41b37b6f55f4f0cd8281a229b61"
+    },
+    {
+      "id": "offer-b",
+      "label": "The seller offers the already-pledged receivable in Harbour",
+      "circuit": "offer",
+      "registry": "B (Harbour)",
+      "persona": "seller",
+      "txId": "007c4ffda43669e5dae219b59a2f591016f563c72c64eb36b84367bee4cade3a9a",
+      "blockHeight": 318359,
+      "note": "ACCEPTED, and that is the finding: Harbour's ledger has never heard of the pledge in Stock & Foil, so its contract cannot refuse this. Nothing inside a single registry can. What catches it is the next step.",
+      "durationMs": 47917,
+      "txHash": "5b5e565aa9e9172e5302d94f2494173be4713898f68e30901d5dd0f675eaf3ea"
+    },
+    {
+      "id": "double-pledge-within-b",
+      "label": "A second offer of the same receivable inside Harbour is refused",
+      "circuit": "offer",
+      "registry": "B (Harbour)",
+      "persona": "seller",
+      "refused": "ALREADY_ENCUMBERED",
+      "note": "This receivable is already pledged to a financier.",
+      "durationMs": 428
+    },
+    {
+      "id": "check-across-after-b-took-it",
+      "label": "The same question once Harbour has taken the offer too",
+      "circuit": "checkEncumbranceAcross (off chain)",
+      "registry": "B (Harbour)",
+      "persona": "lender",
+      "note": "here (Harbour) ENCUMBERED; 6c42fa7d26...: ENCUMBERED. Both books now show it, which is the state a second lender would walk into \u2014 and exactly the double pledge the check above would have prevented.",
+      "durationMs": 394
+    },
+    {
+      "id": "check-across-free",
+      "label": "The same check on a receivable nobody has pledged",
+      "circuit": "checkEncumbranceAcross (off chain)",
+      "registry": "B (Harbour)",
+      "persona": "lender",
+      "note": "marker a1e8607652bb9a6be4... is FREE in both registries, encumberedAnywhere=false. The check says no when the answer is no.",
+      "durationMs": 263
+    }
+  ],
+  "verdicts": [
+    {
+      "subject": "Invoice #2001, pledged in Stock & Foil \u2014 asked before Harbour had seen it",
+      "nullifier": "43e125bfb1c6fa6135222d0d97b6517d6d5de13b0bd8ca6fab2e4c5920dd45fb",
+      "here": {
+        "contractAddress": "6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b",
+        "encumbrance": "FREE",
+        "unreachable": false
+      },
+      "peers": [
+        {
+          "contractAddress": "6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418",
+          "encumbrance": "ENCUMBERED",
+          "unreachable": false
+        }
+      ],
+      "encumberedAnywhere": true,
+      "complete": true
+    },
+    {
+      "subject": "Invoice #2001, asked again once Harbour had taken it too",
+      "nullifier": "43e125bfb1c6fa6135222d0d97b6517d6d5de13b0bd8ca6fab2e4c5920dd45fb",
+      "here": {
+        "contractAddress": "6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b",
+        "encumbrance": "ENCUMBERED",
+        "unreachable": false
+      },
+      "peers": [
+        {
+          "contractAddress": "6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418",
+          "encumbrance": "ENCUMBERED",
+          "unreachable": false
+        }
+      ],
+      "encumberedAnywhere": true,
+      "complete": true
+    },
+    {
+      "subject": "Invoice #772001, pledged nowhere",
+      "nullifier": "a1e8607652bb9a6be43ceede530430a53d8922faade8ecac0787317e98a4fe42",
+      "here": {
+        "contractAddress": "6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b",
+        "encumbrance": "FREE",
+        "unreachable": false
+      },
+      "peers": [
+        {
+          "contractAddress": "6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418",
+          "encumbrance": "FREE",
+          "unreachable": false
+        }
+      ],
+      "encumberedAnywhere": false,
+      "complete": true
+    }
+  ],
+  "deploymentAnchors": {
+    "a": {
+      "identifier": "004d6bb290d3b1685abe7d78cd5b2fd47f4354603045d65c0c02c8512bc58b2969",
+      "txHash": "b53518df001ff93ae9179866d4e0ebd38aa2d8a51de7c90ce01a6369d3a990c3"
+    },
+    "b": {
+      "identifier": "007bb33b67f7768dc30a1edce17da2378deb97144c2871654b01652a0cc627fc8e",
+      "txHash": "1067d97fe1a9fea09bbbe83a71175e6d3613ab101a3fdca9b846cfb5a94a64fc"
+    }
+  }
+}

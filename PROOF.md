@@ -13,10 +13,12 @@ proves nothing to a stranger.
 | `preview` | public Midnight testnet | **two** registries deployed; full scenario and a zero-DUST sponsored transaction on the first, a cross-registry check across both, verified |
 | `undeployed` | local devnet (node, indexer, proof server in Docker) | deployed, full scenario, verified |
 | `preprod` | public Midnight testnet | **not deployed** - see [Preprod](#preprod-not-deployed) |
-| `mainnet` | Midnight mainnet | **not deployed** - three attempts, nothing spent, nothing on chain; see [Mainnet](#mainnet-attempted-not-deployed) |
+| `mainnet` | Midnight mainnet | **not deployed** — three attempts in Wave 2, nothing spent, nothing on chain; and in Wave 3 a wallet sync that did not finish. See [Mainnet](#mainnet-attempted-not-deployed) |
 
-Compact toolchain `0.31.1`, compact-runtime `0.16.0`, midnight-js `4.1.1`, ledger-v8 `8.1.3`,
-proof server `8.1.3`. Nothing here has been audited by anyone but us.
+Compact toolchain `0.36.1` (language `0.28`), compact-runtime `0.21.0`, midnight-js `5.0.3`,
+ledger-v9 `1.0.2`, proof server `9.0.2` — **ledger 9**, which mainnet hard-forked to on
+6 November 2026 and preview was relaunched on the day after, taking every ledger-8 contract with
+it. Nothing here has been audited by anyone but us.
 
 ## Preview: the deployed registry
 
@@ -24,11 +26,11 @@ proof server `8.1.3`. Nothing here has been audited by anyone but us.
 
 | | |
 |---|---|
-| Contract address | [`74fe0bf972edc0c6c1edcec7fd41dfa09c52b1920511a29c416b3245918a0fad`](https://preview.midnightexplorer.com/contracts/74fe0bf972edc0c6c1edcec7fd41dfa09c52b1920511a29c416b3245918a0fad) |
-| Deployed at | 2026-10-16 10:24:50 UTC |
+| Contract address | [`6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418`](https://preview.midnightexplorer.com/contracts/6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418) |
+| Deployed at | 2026-11-29 02:52:14 UTC |
 | Deployment record | [`cli/deployments/preview.json`](./cli/deployments/preview.json) |
-| Evidence | [`cli/evidence/preview-2026-10-16T11-21-09Z.json`](./cli/evidence/preview-2026-10-16T11-21-09Z.json) |
-| Scenario window | 2026-10-16 10:40:51 UTC - 2026-10-16 11:21:09 UTC, blocks 1321121 - 1321369 |
+| Evidence | [`cli/evidence/preview-2026-11-29T04-16-39Z.json`](./cli/evidence/preview-2026-11-29T04-16-39Z.json) |
+| Scenario window | 2026-11-29 03:35:56 UTC - 2026-11-29 04:16:39 UTC, blocks 317782 - 318181 |
 | Compact toolchain | 0.31.1 |
 | Disclosure threshold | 2 of 3 keyholders |
 
@@ -51,32 +53,31 @@ hash>` renders the same empty page for a real hash as for thirty-two zero bytes:
 *ledger* transaction hash is not the Substrate extrinsic hash Subscan keys on, so there is no
 honest per-transaction Subscan link for this chain.
 
-### Deployment: 11 transactions
+### Deployment: 10 transactions
 
 A Midnight block caps the bytes one transaction may write, and this contract's verifier keys
 do not fit under it, so the deployment is staged: the deploy transaction carries the
-constructor and the first six keys, and 10 `VerifierKeyInsert` maintenance transactions
+constructor and the first six keys, and 9 `VerifierKeyInsert` maintenance transactions
 carry the rest. They are signed by the deployer's maintenance authority, whose key lives in
 the private-state store under `cli/.secrets/` and never leaves this machine.
 
 | # | Stage | Transaction | Block | Time (UTC) |
 |---|---|---|---|---|
-| 1 | `deploy` - constructor + first verifier keys | [`c61e4a58e6f7...`](https://preview.midnightexplorer.com/transactions/c61e4a58e6f76cbe637816c0b471c0a6cb2e488749ad7351da6200230c3e286d) | 1320927 | 2026-10-16 10:21:36 UTC |
-| 2 | `VerifierKeyInsert` - `acceptBatch` | [`c7cd79f03fab...`](https://preview.midnightexplorer.com/transactions/c7cd79f03fabf75a9e518c041fbd8cb61dcc81befeff76e9fda87afc047b6516) | 1320930 | 2026-10-16 10:21:54 UTC |
-| 3 | `VerifierKeyInsert` - `release` | [`9d0acdbe126c...`](https://preview.midnightexplorer.com/transactions/9d0acdbe126c901a7baec460fcae21983771f5395e5b45fcc1b473ca429c82ed) | 1320933 | 2026-10-16 10:22:12 UTC |
-| 4 | `VerifierKeyInsert` - `certifyBorrowingBase` | [`9657d5113adc...`](https://preview.midnightexplorer.com/transactions/9657d5113adc76adebeb40f76e6efb501979db1bc62a7a4e608bf5ceccefb5a8) | 1320936 | 2026-10-16 10:22:30 UTC |
-| 5 | `VerifierKeyInsert` - `payInvoice` | [`bdc92188c1a6...`](https://preview.midnightexplorer.com/transactions/bdc92188c1a6f6570c7dcaa09fb0c9e960802658e2e57fd822828d36f23caf50) | 1320939 | 2026-10-16 10:22:48 UTC |
-| 6 | `VerifierKeyInsert` - `claimAsHolder` | [`e1ef579e0681...`](https://preview.midnightexplorer.com/transactions/e1ef579e06816539c4362700ec3a877762cf80d4b10675af9321719ba81a752f) | 1320942 | 2026-10-16 10:23:06 UTC |
-| 7 | `VerifierKeyInsert` - `claimAsSeller` | [`13b7b72b3f6d...`](https://preview.midnightexplorer.com/transactions/13b7b72b3f6d9de14fcfb8e39ce47897a285b3d08e8ee69ab1f0a11014abb6a5) | 1320945 | 2026-10-16 10:23:24 UTC |
-| 8 | `VerifierKeyInsert` - `requestDisclosure` | [`3ece211d960c...`](https://preview.midnightexplorer.com/transactions/3ece211d960cb1a89614c02f742771cea05701f56440c6da1ea421f9cc8a79bc) | 1320948 | 2026-10-16 10:23:42 UTC |
-| 9 | `VerifierKeyInsert` - `approveDisclosure` | [`859ecd9148ce...`](https://preview.midnightexplorer.com/transactions/859ecd9148ce552b8d05c029013f159e05bcff1a5319efed643c2d9b253e4966) | 1320951 | 2026-10-16 10:24:00 UTC |
-| 10 | `VerifierKeyInsert` - `openCase` | [`55439bcaa441...`](https://preview.midnightexplorer.com/transactions/55439bcaa44119a476cc27a2f020954799165588a659769f7fba50ead6c5aa72) | 1320954 | 2026-10-16 10:24:18 UTC |
-| 11 | `VerifierKeyInsert` - `approveCase` | [`5e0d1e383627...`](https://preview.midnightexplorer.com/transactions/5e0d1e383627a2f6745281b4fd4c1ae8c21db42d55e8b82c43c9020bde2e6d36) | 1320957 | 2026-10-16 10:24:36 UTC |
+| 1 | `deploy` - constructor + first verifier keys | [`b53518df001f...`](https://preview.midnightexplorer.com/transactions/b53518df001ff93ae9179866d4e0ebd38aa2d8a51de7c90ce01a6369d3a990c3) | 317309 | 2026-11-29 02:48:54 UTC |
+| 2 | `VerifierKeyInsert` - `certifyBorrowingBase` | [`f81082b6632e...`](https://preview.midnightexplorer.com/transactions/f81082b6632e459b1d13cdd5805adb98f44901d67ee41bbdd8dbf054f8a1d27b) | 317313 | 2026-11-29 02:49:18 UTC |
+| 3 | `VerifierKeyInsert` - `payInvoice` | [`9f563bcb4aaf...`](https://preview.midnightexplorer.com/transactions/9f563bcb4aaf7bf9ad30d8e60c7503ffcafe2cdb7c31f43d27b7302145a788ee) | 317316 | 2026-11-29 02:49:36 UTC |
+| 4 | `VerifierKeyInsert` - `settleInvoice` | [`80a12abc5008...`](https://preview.midnightexplorer.com/transactions/80a12abc50085d8f049ebdc89e9533169fd82a343b6f5eb83232f3792e550234) | 317320 | 2026-11-29 02:50:00 UTC |
+| 5 | `VerifierKeyInsert` - `claimAsHolder` | [`9265f63237ed...`](https://preview.midnightexplorer.com/transactions/9265f63237ed7129bbeaf569b61f03ccf6b044f181922d3075a7224e9f9f1e11) | 317324 | 2026-11-29 02:50:24 UTC |
+| 6 | `VerifierKeyInsert` - `claimAsSeller` | [`bd19d0c8a828...`](https://preview.midnightexplorer.com/transactions/bd19d0c8a828de59eea0201f4ec67139e4ccd7685d24beed7ddcf8fca33cdcfd) | 317327 | 2026-11-29 02:50:42 UTC |
+| 7 | `VerifierKeyInsert` - `requestDisclosure` | [`916ba6ba3485...`](https://preview.midnightexplorer.com/transactions/916ba6ba3485909d48f2ca7a9a172a563b6508ca06147d3d928fc3e79e2d2508) | 317330 | 2026-11-29 02:51:00 UTC |
+| 8 | `VerifierKeyInsert` - `approveDisclosure` | [`5b0153539010...`](https://preview.midnightexplorer.com/transactions/5b0153539010b0805b78dd2f505d6c70c799734474e9295293bc8810408e73da) | 317333 | 2026-11-29 02:51:18 UTC |
+| 9 | `VerifierKeyInsert` - `openCase` | [`22a240b3b841...`](https://preview.midnightexplorer.com/transactions/22a240b3b8419bdd4226f376ba845e25ea71801cd911bec8b2993cd3f62295a3) | 317336 | 2026-11-29 02:51:36 UTC |
+| 10 | `VerifierKeyInsert` - `approveCase` | [`7de54eacbe09...`](https://preview.midnightexplorer.com/transactions/7de54eacbe09112f854aa2ac199dd114e1d8958f44f0fd488c7b98694bc06e10) | 317340 | 2026-11-29 02:52:00 UTC |
 
-### The scenario: 24 transactions
+### The scenario: 29 transactions
 
-The First Brands replay, end to end. 33 steps: 24 transactions,
-5 refusals that submitted nothing, and 4 checks a party runs off chain
+The First Brands replay, end to end. 39 steps: 29 transactions,
+6 refusals that submitted nothing, and 4 checks a party runs off chain
 against public state. One funded wallet paid every fee; the personas are private-state
 identities, not wallets, each proving knowledge of a secret whose hash is on the ledger.
 
@@ -85,46 +86,52 @@ accepted, including proving on a local proof server.
 
 | # | Step | Circuit | Persona | Transaction | Block | Time (UTC) | Proof + submit |
 |---|---|---|---|---|---|---|---|
-| 1 | Operator admits the debtor after off-chain KYB | `admitDebtor` | operator | [`4aacefd21e8d...`](https://preview.midnightexplorer.com/transactions/4aacefd21e8d992124c71d949d06f8002c2ab9a01842709d1713b8aeec7ad4a5) | 1321121 | 10:41:00Z | 24.1s |
-| 2 | Operator admits financier A | `admitFinancier` | operator | [`564b4d266330...`](https://preview.midnightexplorer.com/transactions/564b4d2663306044fb85c89588e6c93d01b3d3e6e86682dfc1f471328cd326d4) | 1321125 | 10:41:24Z | 23.5s |
-| 3 | Operator admits financier B | `admitFinancier` | operator | [`ebc0f3c93656...`](https://preview.midnightexplorer.com/transactions/ebc0f3c9365604419715a0f5c11637f137ccd3c043a35dccf2b91bba845ae084) | 1321129 | 10:41:48Z | 22.8s |
-| 4 | Debtor acknowledges invoice #1001 for $2,300.00 | `acknowledge` | debtor | [`d6a23eadd0dd...`](https://preview.midnightexplorer.com/transactions/d6a23eadd0ddb0a7db00cc608a9a6fa39aa7425f94fb186c6dafd78aad396f9b) | 1321133 | 10:42:12Z | 24.4s |
-| 5 | Seller offers #1001 to financier A | `offer` | seller | [`2ab3b82de05e...`](https://preview.midnightexplorer.com/transactions/2ab3b82de05e5f7a30faccb8206fb19236dc824fba516d8a1819ead7bd52b953) | 1321137 | 10:42:36Z | 24.7s |
-| 6 | Financier A accepts: the receivable is pledged | `accept` | financierA | [`48200f4bf1df...`](https://preview.midnightexplorer.com/transactions/48200f4bf1dffd4df7cf96904a99c52d0c1f71bc0c17e79b4edf70dfbe200eb1) | 1321141 | 10:43:00Z | 23.4s |
-| 7 | Financier A releases the pledge | `release` | financierA | [`1b0e7a0645b1...`](https://preview.midnightexplorer.com/transactions/1b0e7a0645b168cce0f6a8533df216ce1f8a66dba9d0a8e4a226bea8ea77e32e) | 1321145 | 10:43:24Z | 22.6s |
-| 8 | Seller re-offers #1001, now legitimately, to financier B | `offer` | seller | [`edd5070cf958...`](https://preview.midnightexplorer.com/transactions/edd5070cf9583a7f2f98e4351c4b9b8eaa473e958abfe4ac25ede8a6761d2bf9) | 1321149 | 10:43:48Z | 23.9s |
-| 9 | Financier B accepts and funds the receivable | `accept` | financierB | [`d5a40c15fcc4...`](https://preview.midnightexplorer.com/transactions/d5a40c15fcc420633c5e9fef48615cbe6074cd98050c413176447a29a6ce12ab) | 1321153 | 10:44:12Z | 23.6s |
-| 10 | Debtor pays $2,300.00 into the registry | `payInvoice` | debtor | [`aa380726c136...`](https://preview.midnightexplorer.com/transactions/aa380726c136dafb941d03d31cb9bea506f660935d54775d84213b004f02033c) | 1321157 | 10:44:36Z | 24.4s |
-| 11 | Financier B claims the proceeds; the seller cannot divert them | `claimAsHolder` | financierB | [`7bf8fc4e818b...`](https://preview.midnightexplorer.com/transactions/7bf8fc4e818b0046a5f1965c967fa417467f1e8930586d4708dd24a838e99a5a) | 1321161 | 10:45:00Z | 24.0s |
-| 12 | Debtor acknowledges invoice #2001 for $1,000.00 | `acknowledge` | debtor | [`d34844114b60...`](https://preview.midnightexplorer.com/transactions/d34844114b6087c57047945b658f692e3ea13c33def7c1d8025c90ba1dfc06ba) | 1321165 | 10:45:24Z | 24.1s |
-| 13 | Debtor acknowledges invoice #2002 for $2,000.00 | `acknowledge` | debtor | [`ff5939e6a641...`](https://preview.midnightexplorer.com/transactions/ff5939e6a6415dc605aa2ff49d0c62041cdf88668c3cdad2e842e2d6149c073a) | 1321169 | 10:45:48Z | 23.3s |
-| 14 | Debtor acknowledges invoice #2003 for $3,000.00 | `acknowledge` | debtor | [`e101e3ee3d82...`](https://preview.midnightexplorer.com/transactions/e101e3ee3d82e14f7ad4f4e9936bdf829d1ec67b13682be161f8d34f37d58d4c) | 1321173 | 10:46:12Z | 24.2s |
-| 15 | Debtor acknowledges invoice #2004 for $4,000.00 | `acknowledge` | debtor | [`24dc2ff29818...`](https://preview.midnightexplorer.com/transactions/24dc2ff298187272de9afe4dc8eba195f02fdfa4ff612a384d0ad8c7bbd43342) | 1321177 | 10:46:36Z | 23.6s |
-| 16 | Borrowing base: 4 invoices locked to one lender over a $8,000.00 floor | `certifyBorrowingBase` | seller | [`f01f494cafbb...`](https://preview.midnightexplorer.com/transactions/f01f494cafbb6fb48396a28f3046cd65c42e685dd674548c543b7ed7e56c5576) | 1321183 | 10:47:12Z | 36.3s |
-| 17 | The lender checks the certificate really locks its pool to it, and only to it | `checkCertificate (off chain)` | financierA | none | - | 10:47:27Z | 0.2s |
-| 18 | The pool lender takes up the first certified invoice | `accept` | financierA | [`ac539d954c83...`](https://preview.midnightexplorer.com/transactions/ac539d954c83ffd1df1df87ddc48b61e0119edbd24c9efde5af0a259f54ae046) | 1321187 | 10:47:36Z | 23.2s |
-| 19 | The pool lender takes the remaining three certified invoices in one atomic batch | `acceptBatch` | financierA | [`d882efbac697...`](https://preview.midnightexplorer.com/transactions/d882efbac697551bb6c45295701068bd97da26485cb94c4f52ae102cd87cdf9d) | 1321191 | 10:48:00Z | 23.9s |
-| 20 | Auditor requests disclosure of invoice #1001's sealed record | `requestDisclosure` | auditor | [`26f619477bd5...`](https://preview.midnightexplorer.com/transactions/26f619477bd5ee581a247804a5dc621777e19605bd8b2f13d0c2fdba36d0cf0e) | 1321195 | 10:48:24Z | 24.8s |
-| 21 | Keyholder 1 approves the disclosure on the ledger | `approveDisclosure` | keyholder1 | [`ea7a56330d9f...`](https://preview.midnightexplorer.com/transactions/ea7a56330d9fa70d001db2159bd96c5515d2eb9d9c2158b6c0f296c17171db41) | 1321199 | 10:48:48Z | 22.9s |
-| 22 | Keyholder 3 approves: the 2-of-3 threshold is met | `approveDisclosure` | keyholder3 | [`d87482f691cd...`](https://preview.midnightexplorer.com/transactions/d87482f691cd06365fdb10e262b6b8b45e5b84543eb3ce4dc51027bbd6531b7d) | 1321203 | 10:49:12Z | 24.4s |
-| 23 | Auditor opens the record and it proves itself against the ledger | `verifyDisclosure (off chain)` | auditor | none | - | 10:49:27Z | 0.3s |
-| 24 | Auditor opens an insolvency case over four receivables at once | `openCase` | auditor | [`459c80c6ddba...`](https://preview.midnightexplorer.com/transactions/459c80c6ddba7ffa0f59a0e98481cd42e00472e67a5384b3d0bca26453e6d926) | 1321361 | 11:05:00Z | 22.2s |
-| 25 | Keyholder 1 approves the whole case in one signature | `approveCase` | keyholder1 | [`d6d0c28b45c0...`](https://preview.midnightexplorer.com/transactions/d6d0c28b45c098ebf20fa34aa4be0d1bc2f3d3d421942fe38e420186596213ba) | 1321365 | 11:05:24Z | 23.8s |
-| 26 | Keyholder 3 approves: two of three, for all four records the case names | `approveCase` | keyholder3 | [`10af7b2b4b4f...`](https://preview.midnightexplorer.com/transactions/10af7b2b4b4fbfd18b3caa5e640d86dd4e80aad6ef309e90ba4a5949003243d6) | 1321369 | 11:05:48Z | 24.1s |
-| 27 | Auditor opens every record of the case, and each one proves itself | `openWholeCase (off chain)` | auditor | none | - | 11:06:03Z | 0.5s |
-| 28 | A lender asks every registry it knows of whether the receivable is already pledged | `checkEncumbranceAcross (off chain)` | financierA | none | - | 11:06:03Z | 0.1s |
+| 1 | Operator admits the debtor after off-chain KYB | `admitDebtor` | operator | [`bac3c4a7b022...`](https://preview.midnightexplorer.com/transactions/bac3c4a7b022b7b8efddc4ab148dac17f1cabaaa6155e92a4bd9f710e2b3aca1) | 317782 | 03:36:18Z | 36.2s |
+| 2 | Operator admits financier A | `admitFinancier` | operator | [`f0ffbe836352...`](https://preview.midnightexplorer.com/transactions/f0ffbe8363521379b8308b446a77a637cc46c96ea1ecb98f3256f03cb1b86e1d) | 317786 | 03:36:42Z | 22.5s |
+| 3 | Operator admits financier B | `admitFinancier` | operator | [`780c4421894e...`](https://preview.midnightexplorer.com/transactions/780c4421894e77cce9ec3d2c9543162034a4e8a17f44d53c4ef0ced139601a5f) | 317789 | 03:37:00Z | 18.7s |
+| 4 | Debtor acknowledges invoice #1001 for $2,300.00 | `acknowledge` | debtor | [`7264d21df267...`](https://preview.midnightexplorer.com/transactions/7264d21df2676526948a7978add01360f34ebbabc0467786a61426740551131a) | 317798 | 03:37:54Z | 53.5s |
+| 5 | Operator admits a buyer by public key alone, which is all it will ever have | `admitDebtor` | operator | [`445f6bfec9ff...`](https://preview.midnightexplorer.com/transactions/445f6bfec9ff6a1cd4a46f9aa72d55d1d48c17bdd95a634f54b5c5574480303d) | 317802 | 03:38:18Z | 24.9s |
+| 6 | A buyer that never joined acknowledges #3001 for $610.00 | `acknowledgeBySignature` | seller | [`3e8c79002d65...`](https://preview.midnightexplorer.com/transactions/3e8c79002d65e3f972b857609b6c80c13e0e9790b7d4380e3f4dd16efeb7d34a) | 317850 | 03:43:06Z | 286.4s |
+| 7 | #3001 settles through the registry, with no debtor to prove it | `settleInvoice` | seller | [`e704ce4208ae...`](https://preview.midnightexplorer.com/transactions/e704ce4208aebb434fdb4991ccadc46c3deba7e5d8088ad5f6627478eae66f00) | 317856 | 03:43:42Z | 36.0s |
+| 8 | Nobody financed #3001, so the seller takes its proceeds | `claimAsSeller` | seller | [`4ad8b54dc107...`](https://preview.midnightexplorer.com/transactions/4ad8b54dc1073ccc5bee66e909133ffa4e564fa2f3a3542b2b41fead100606de) | 318181 | 04:16:24Z | 37.1s |
+| 9 | Seller offers #1001 to financier A | `offer` | seller | [`1ade64880986...`](https://preview.midnightexplorer.com/transactions/1ade648809868de961807adfaced9c7a40d225a37e6acd414d85481d6c645608) | 317864 | 03:44:30Z | 48.1s |
+| 10 | Financier A accepts: the receivable is pledged | `accept` | financierA | [`ea3d7d2ea467...`](https://preview.midnightexplorer.com/transactions/ea3d7d2ea4677ddf417f05506301f10852e0b376322bc14d8a0212e08c94543e) | 317871 | 03:45:12Z | 62.1s |
+| 11 | Financier A releases the pledge | `release` | financierA | [`099ccf8c3339...`](https://preview.midnightexplorer.com/transactions/099ccf8c333947ca1b997ffd1cfc9a968503ee93795fb70d7b42e27a14c65349) | 317879 | 03:46:00Z | 27.8s |
+| 12 | Seller re-offers #1001, now legitimately, to financier B | `offer` | seller | [`b7c9cd3d6d35...`](https://preview.midnightexplorer.com/transactions/b7c9cd3d6d350761909f55d6427340b87d169ee0d28efcef585fb0f177ece35c) | 317888 | 03:46:54Z | 52.5s |
+| 13 | Financier B accepts and funds the receivable | `accept` | financierB | [`bc8640d38402...`](https://preview.midnightexplorer.com/transactions/bc8640d3840271e309b1f945335a821b76a9eafc6064de579f04fdb90679c972) | 317893 | 03:47:24Z | 30.5s |
+| 14 | Debtor pays $2,300.00 into the registry | `payInvoice` | debtor | [`d328185cdfd1...`](https://preview.midnightexplorer.com/transactions/d328185cdfd173ca5a1e10b955e29c2d4db9ef2369ada02ffafa85e136ef6353) | 317902 | 03:48:18Z | 55.6s |
+| 15 | Financier B claims the proceeds; the seller cannot divert them | `claimAsHolder` | financierB | [`d4530ac68a21...`](https://preview.midnightexplorer.com/transactions/d4530ac68a219fdf84c231876b8ee181f800a7607644558a4c07c5aa3070a230) | 317907 | 03:48:48Z | 28.0s |
+| 16 | Debtor acknowledges invoice #2001 for $1,000.00 | `acknowledge` | debtor | [`42b635a4bc40...`](https://preview.midnightexplorer.com/transactions/42b635a4bc409f212ebb97969eb8b6d46f87b32d9eaab41efdf1efb185febcc5) | 317917 | 03:49:48Z | 60.3s |
+| 17 | Debtor acknowledges invoice #2002 for $2,000.00 | `acknowledge` | debtor | [`8526359a9383...`](https://preview.midnightexplorer.com/transactions/8526359a9383ae636e0117348b26ad8932e4f4f78da461a0a78924deab187a80) | 317924 | 03:50:30Z | 41.6s |
+| 18 | Debtor acknowledges invoice #2003 for $3,000.00 | `acknowledge` | debtor | [`e9f7fe22adb2...`](https://preview.midnightexplorer.com/transactions/e9f7fe22adb2a82fd3c241a3ff9103383e1ede7dd86663156120fdd07c020e32) | 317931 | 03:51:12Z | 41.4s |
+| 19 | Debtor acknowledges invoice #2004 for $4,000.00 | `acknowledge` | debtor | [`30b9a94e45e6...`](https://preview.midnightexplorer.com/transactions/30b9a94e45e6e35f01a7386f201d8a4ef81a97f2f970dc7b7915eb4931971ab2) | 317936 | 03:51:42Z | 30.7s |
+| 20 | Borrowing base: 4 invoices locked to one lender over a $8,000.00 floor | `certifyBorrowingBase` | seller | [`13a4e5abdb95...`](https://preview.midnightexplorer.com/transactions/13a4e5abdb95a6b400f011ff9de4a3c411e1701487455d27b852ffc70a7196ea) | 317966 | 03:54:42Z | 178.7s |
+| 21 | The lender checks the certificate really locks its pool to it, and only to it | `checkCertificate (off chain)` | financierA | none | - | 03:54:55Z | 0.3s |
+| 22 | The pool lender takes up the first certified invoice | `accept` | financierA | [`2346fd6d439e...`](https://preview.midnightexplorer.com/transactions/2346fd6d439eb2a7ba1cc8ea2a2fe84a627d931b9d30260991b843fa3b65efbf) | 317970 | 03:55:06Z | 25.8s |
+| 23 | The pool lender takes the remaining three certified invoices in one atomic batch | `acceptBatch` | financierA | [`9069ef908fdb...`](https://preview.midnightexplorer.com/transactions/9069ef908fdbac25bb968ab5651a014f2167e4879a2bfa705e5d88e12413277a) | 317976 | 03:55:42Z | 35.0s |
+| 24 | Auditor requests disclosure of invoice #1001's sealed record | `requestDisclosure` | auditor | [`8e91b62ee463...`](https://preview.midnightexplorer.com/transactions/8e91b62ee4633db6683b3e6c0a7e65cc0ec0da3a7f62f73f278a3d937831d807) | 317980 | 03:56:06Z | 22.8s |
+| 25 | Keyholder 1 approves the disclosure on the ledger | `approveDisclosure` | keyholder1 | [`bad7a4173fb0...`](https://preview.midnightexplorer.com/transactions/bad7a4173fb08d26cfbdacb744fb58b0bd19a1d3a1fa4f3bcb72369ba7e569d4) | 317985 | 03:56:36Z | 30.6s |
+| 26 | Keyholder 3 approves: the 2-of-3 threshold is met | `approveDisclosure` | keyholder3 | [`8e912d8af52e...`](https://preview.midnightexplorer.com/transactions/8e912d8af52ec5852952b1d2df0f0ad0ed01f21d9e47dbf70452832c0b122e9b) | 317989 | 03:57:00Z | 24.8s |
+| 27 | Auditor opens the record and it proves itself against the ledger | `verifyDisclosure (off chain)` | auditor | none | - | 03:57:15Z | 0.4s |
+| 28 | Auditor opens an insolvency case over four receivables at once | `openCase` | auditor | [`2e042dfe13c4...`](https://preview.midnightexplorer.com/transactions/2e042dfe13c474630bdd14f7eacf6f810a9fa2831a40efad153e275fb9c4d998) | 317993 | 03:57:24Z | 23.1s |
+| 29 | Keyholder 1 approves the whole case in one signature | `approveCase` | keyholder1 | [`b863a7f823f6...`](https://preview.midnightexplorer.com/transactions/b863a7f823f6017a29fe0a3748e5310347b0f601b7bf175cfe6558a7f7d78607) | 317999 | 03:58:00Z | 36.0s |
+| 30 | Keyholder 3 approves: two of three, for all four records the case names | `approveCase` | keyholder3 | [`c26f5bb6de2c...`](https://preview.midnightexplorer.com/transactions/c26f5bb6de2c0b7742257fb75c1013c5f15ec7d0beaddf421ee84037bf4b61b3) | 318004 | 03:58:30Z | 28.6s |
+| 31 | Auditor opens every record of the case, and each one proves itself | `openWholeCase (off chain)` | auditor | none | - | 03:58:44Z | 0.5s |
+| 32 | Operator declares 6b6b80197f... as a peer registry | `registerPeer` | operator | [`7cf01dc3ce0c...`](https://preview.midnightexplorer.com/transactions/7cf01dc3ce0cd095e15a872de774e67c87e4a567ed623654b6b42fd3f8d94169) | 318008 | 03:58:54Z | 23.4s |
+| 33 | A lender asks every registry it knows of whether the receivable is already pledged | `checkEncumbranceAcross (off chain)` | financierA | none | - | 03:59:07Z | 0.3s |
 
-Final public state after the run: 1 debtors, 2 financiers, 5 acks, 5 ackNullifiers, 5 pledges, 6 records, 1 certificates, 1 requests, 10 shares, 2 cases. 1 pledge(s) `SETTLED` with `claimed = true`, amount(s) 230000. The whole run cost **24 SPECK** (0.000000 DUST), read back from the indexer per transaction rather than asserted.
+Final public state after the run: 2 debtors, 2 financiers, 6 acks, 6 ackNullifiers, 6 pledges, 6 records, 1 certificates, 1 requests, 10 shares, 1 peers, 1 cases. 2 pledge(s) `SETTLED` with `claimed = true`, amount(s) 61000, 230000. The whole run cost **10775973766296019 SPECK** (10.775973 DUST), read back from the indexer per transaction rather than asserted.
 
 ### Refusals: what was attempted, and what reached the chain
 
 Each of these ran the real circuit against the real ledger state. The contract asserts while
 the transaction is being *built*, so there is nothing to submit, nothing to mine and nothing
-to revert. **None of these 5 has a transaction id, on any explorer, because none exists.**
+to revert. **None of these 6 has a transaction id, on any explorer, because none exists.**
 `verify` re-checks that claim against the chain.
 
 | Refusal code | What was attempted | Circuit | Transaction submitted |
 |---|---|---|---|
+| `BAD_ACK_SIGNATURE` | Fraud 0, a real signature over the wrong invoice: #3001 re-priced tenfold | `acknowledgeBySignature` | none |
 | `NOT_ACKNOWLEDGED` | Fraud 1, forged: an invoice the debtor never owed | `offer` | none |
 | `NOT_ACKNOWLEDGED` | Fraud 2, inflated: #1001 re-priced tenfold to $23,000.00 | `offer` | none |
 | `ALREADY_ENCUMBERED` | Fraud 3, double pledge: #1001 offered to financier B while A holds it | `offer` | none |
@@ -136,28 +143,28 @@ to revert. **None of these 5 has a transaction id, on any explorer, because none
 Neither of these submits anything. They read public state and reach a conclusion the reader
 can reach the same way.
 
-- **The lender checks the certificate really locks its pool to it, and only to it** (`checkCertificate (off chain)`, financierA): certificate 603ee2e2d913d76a74 floor $8,000.00, 4 slots, all live and addressed to the lender that asked for it; the same certificate checked by another financier reports ok=false (0 of 4 slots addressed to it)
+- **The lender checks the certificate really locks its pool to it, and only to it** (`checkCertificate (off chain)`, financierA): certificate 25f615482d56d5b8ed floor $8,000.00, 4 slots, all live and addressed to the lender that asked for it; the same certificate checked by another financier reports ok=false (0 of 4 slots addressed to it)
 
-- **Auditor opens the record and it proves itself against the ledger** (`verifyDisclosure (off chain)`, auditor): shares 1 + 3 recombined; invoice #1001 $2,300.00 recomputes nullifier 4fee305491cd2ceaf54a9187752f9233c15180c7e573b8db5698fdfaab0aae2a
+- **Auditor opens the record and it proves itself against the ledger** (`verifyDisclosure (off chain)`, auditor): shares 1 + 3 recombined; invoice #1001 $2,300.00 recomputes nullifier 65fc2720be42c196ce9498badfa2958b88cba919a39aefcfb04c6e3189542937
 
 - **Auditor opens every record of the case, and each one proves itself** (`openWholeCase (off chain)`, auditor): 4 records opened from one pair of approvals; invoices #1001, #2001, #2002, #2003, each recomputing its own on-ledger marker
 
-- **A lender asks every registry it knows of whether the receivable is already pledged** (`checkEncumbranceAcross (off chain)`, financierA): marker 4fee305491cd2ceaf5... is SETTLED in this registry; no peer was declared, so nothing else was asked
+- **A lender asks every registry it knows of whether the receivable is already pledged** (`checkEncumbranceAcross (off chain)`, financierA): marker 65fc2720be42c196ce... is SETTLED in this registry and 6b6b80197f...: FREE. Answer complete: every registry answered
 
 ### The disclosure, opened and self-proving
 
 | | |
 |---|---|
-| Request id | `47ab75fc0c735d50a31a7519a549bbe09aff5128904197675e8a91fd7515ae67` |
-| Record id | `24912c93cf26f7bc69fe36488cbecc83081ed3f1415eb11b56f58d0ea1f71def` |
-| Case reference | `7b1168f151413495db3a8fd132d8770ea39db099d53d2e2fc745792d8d16964e` |
+| Request id | `158bcfacb128fc6006dc07f1c4cf06ee2d02ffdd5b8ef33badf78b1d20359461` |
+| Record id | `d001393040e03e008c92801d690f29460baef41964f4c2e003a9f2458b60d588` |
+| Case reference | `3c1a58084a5cc2ce6553e5492983c80cd7c26692072e12fb557ea3a97ab273b5` |
 | Approvals on the ledger | `[true,false,true]` |
 | Shamir indices recombined | 1 + 3 |
-| Opened invoice | #1001, 230000 minor units, due 1799923236 |
-| Fingerprint | `5d177c81d468857698647e3732f5d73c7c2fc860244f6824c46fb66739e96222` |
-| Acknowledgment leaf | `839453975b1b136798c08d04206acfa9d8c8d76f3d743df92dafd9121f175cb7` |
-| Nullifier recomputed from the plaintext | `4fee305491cd2ceaf54a9187752f9233c15180c7e573b8db5698fdfaab0aae2a` |
-| Nullifier the pledge is keyed by on chain | `4fee305491cd2ceaf54a9187752f9233c15180c7e573b8db5698fdfaab0aae2a` |
+| Opened invoice | #1001, 230000 minor units, due 1803699342 |
+| Fingerprint | `e8c241ba94036981dc0c147939e627504f330e89353e01753e3a2a2677d337fe` |
+| Acknowledgment leaf | `deae99b9fd0a058f9e51cad26802c15bbf85acc30bdae5e7b1a1c70a03d1bcb1` |
+| Nullifier recomputed from the plaintext | `65fc2720be42c196ce9498badfa2958b88cba919a39aefcfb04c6e3189542937` |
+| Nullifier the pledge is keyed by on chain | `65fc2720be42c196ce9498badfa2958b88cba919a39aefcfb04c6e3189542937` |
 
 The two nullifiers are equal, which is the point: the auditor did not receive an invoice and
 take somebody's word for it - the plaintext it recovered rehashes to the exact public marker
@@ -212,8 +219,8 @@ agreeing to anything.
 
 | Role | Registry | Contract | Operator id |
 |---|---|---|---|
-| A | Stock & Foil (`preview`) | [`74fe0bf972edc0c6c1edcec7fd41dfa09c52b1920511a29c416b3245918a0fad`](https://preview.midnightexplorer.com/contracts/74fe0bf972edc0c6c1edcec7fd41dfa09c52b1920511a29c416b3245918a0fad) | `79f27d5f98c12637...` |
-| B | Harbour (`preview-b`) | [`2d8f8f23b311b9596354b92c4ac01805a8921cc9bd54daa950e49877890cccbd`](https://preview.midnightexplorer.com/contracts/2d8f8f23b311b9596354b92c4ac01805a8921cc9bd54daa950e49877890cccbd) | `54f28d2d58b2cd59...` |
+| A | Stock & Foil (`preview`) | [`6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418`](https://preview.midnightexplorer.com/contracts/6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418) | `074c53b1a7c84ea3...` |
+| B | Harbour (`preview-b`) | [`6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b`](https://preview.midnightexplorer.com/contracts/6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b) | `b5b15e025c665787...` |
 
 Two separate ceremonies, two operators, two sets of keyholders, two deployments. Neither can
 read the other's private state, and neither was told anything about the other's book.
@@ -222,9 +229,9 @@ read the other's private state, and neither was told anything about the other's 
 
 | | |
 |---|---|
-| Invoice | #2002 |
-| Marker on A's ledger | `f563d3877ef55c73c2c2f23e36260d4b552218890b9b86a66c0f1dd5f1b069ca` |
-| Marker on B's ledger | `f563d3877ef55c73c2c2f23e36260d4b552218890b9b86a66c0f1dd5f1b069ca` |
+| Invoice | #2001 |
+| Marker on A's ledger | `43e125bfb1c6fa6135222d0d97b6517d6d5de13b0bd8ca6fab2e4c5920dd45fb` |
+| Marker on B's ledger | `43e125bfb1c6fa6135222d0d97b6517d6d5de13b0bd8ca6fab2e4c5920dd45fb` |
 | Identical | **yes** |
 
 These are the keys the two ledgers actually store the entry under, read back from each
@@ -237,64 +244,64 @@ invoice and the same parties. That is the whole mechanism; everything below foll
 | # | Step | Registry | Circuit | Transaction | Block |
 |---|---|---|---|---|---|
 | 1 | Stock & Foil declares Harbour a peer | A (Stock & Foil) | `registerPeer` | refused `DUPLICATE_PEER`, none submitted | - |
-| 2 | Harbour declares Stock & Foil a peer | B (Harbour) | `registerPeer` | refused `DUPLICATE_PEER`, none submitted | - |
-| 3 | Harbour admits the same debtor after its own KYB | B (Harbour) | `admitDebtor` | [`925a1256bc46...`](https://preview.midnightexplorer.com/transactions/925a1256bc462c4da176f679da7eb12cf37b149946b36d7c16da23b799637f41) | 1322264 |
-| 4 | Harbour admits a lender that banks only with it | B (Harbour) | `admitFinancier` | [`ee5941d2e3f4...`](https://preview.midnightexplorer.com/transactions/ee5941d2e3f42a7b55860a38576ba79e4953acfca13f13f67ead096c95604ae6) | 1322267 |
+| 2 | Harbour declares Stock & Foil a peer | B (Harbour) | `registerPeer` | [`93377192b2a8...`](https://preview.midnightexplorer.com/transactions/93377192b2a8070aa7a98e0e86edb16ba5dd48d161b7f8f7a9b26825d3ad78da) | 318331 |
+| 3 | Harbour admits the same debtor after its own KYB | B (Harbour) | `admitDebtor` | [`099375744735...`](https://preview.midnightexplorer.com/transactions/09937574473541d0c070caeea12feae0f920a56ee3784ad728443980f4220dec) | 318336 |
+| 4 | Harbour admits a lender that banks only with it | B (Harbour) | `admitFinancier` | [`827235627154...`](https://preview.midnightexplorer.com/transactions/827235627154fdbd6fb7ba2461d31bce4edbd30dd12af94458ddd7750c93dad6) | 318341 |
 | 5 | The Harbour lender is offered the receivable and asks every registry it knows | B (Harbour) | `checkEncumbranceAcross (off chain)` | none (off chain) | - |
-| 6 | The debtor acknowledges invoice #2002 in Harbour too | B (Harbour) | `acknowledge` | [`fbe5f7f95f3e...`](https://preview.midnightexplorer.com/transactions/fbe5f7f95f3e582d6352784330b0f5e84d5267841b3f563571d5d1591f658d6a) | 1322271 |
-| 7 | The seller offers the already-pledged receivable in Harbour | B (Harbour) | `offer` | [`de94a8f076d1...`](https://preview.midnightexplorer.com/transactions/de94a8f076d158c35c93cb9626b2859e4d4a844699b5d9536f3facb3bc89bf0d) | 1322275 |
+| 6 | The debtor acknowledges invoice #2001 in Harbour too | B (Harbour) | `acknowledge` | [`d7826723099a...`](https://preview.midnightexplorer.com/transactions/d7826723099a67f2a4642169b8f4f5744ec3e41b37b6f55f4f0cd8281a229b61) | 318351 |
+| 7 | The seller offers the already-pledged receivable in Harbour | B (Harbour) | `offer` | [`5b5e565aa9e9...`](https://preview.midnightexplorer.com/transactions/5b5e565aa9e9172e5302d94f2494173be4713898f68e30901d5dd0f675eaf3ea) | 318359 |
 | 8 | A second offer of the same receivable inside Harbour is refused | B (Harbour) | `offer` | refused `ALREADY_ENCUMBERED`, none submitted | - |
 | 9 | The same question once Harbour has taken the offer too | B (Harbour) | `checkEncumbranceAcross (off chain)` | none (off chain) | - |
 | 10 | The same check on a receivable nobody has pledged | B (Harbour) | `checkEncumbranceAcross (off chain)` | none (off chain) | - |
 
 - **Stock & Foil declares Harbour a peer** — already declared by an earlier run
 
-- **Harbour declares Stock & Foil a peer** — already declared by an earlier run
+- **Harbour declares Stock & Foil a peer** — declared on both sides, so a lender that finds either registry finds the other
 
 - **Harbour admits the same debtor after its own KYB** — the same real-world debtor, admitted independently by a second operator
 
-- **The Harbour lender is offered the receivable and asks every registry it knows** — here (Harbour) FREE — its own book has never seen this receivable; 74fe0bf972...: ENCUMBERED. encumberedAnywhere=true, complete=true. Only the peer could answer, and the lender declines on one bit: encumbered. Not the holder, not the amount, not since when.
+- **The Harbour lender is offered the receivable and asks every registry it knows** — here (Harbour) FREE — its own book has never seen this receivable; 6c42fa7d26...: ENCUMBERED. encumberedAnywhere=true, complete=true. Only the peer could answer, and the lender declines on one bit: encumbered. Not the holder, not the amount, not since when.
 
-- **The debtor acknowledges invoice #2002 in Harbour too** — same invoice, same parties, same salt — so the same fingerprint and the same marker
+- **The debtor acknowledges invoice #2001 in Harbour too** — same invoice, same parties, same salt — so the same fingerprint and the same marker
 
 - **The seller offers the already-pledged receivable in Harbour** — ACCEPTED, and that is the finding: Harbour's ledger has never heard of the pledge in Stock & Foil, so its contract cannot refuse this. Nothing inside a single registry can. What catches it is the next step.
 
 - **A second offer of the same receivable inside Harbour is refused** — This receivable is already pledged to a financier.
 
-- **The same question once Harbour has taken the offer too** — here (Harbour) ENCUMBERED; 74fe0bf972...: ENCUMBERED. Both books now show it, which is the state a second lender would walk into — and exactly the double pledge the check above would have prevented.
+- **The same question once Harbour has taken the offer too** — here (Harbour) ENCUMBERED; 6c42fa7d26...: ENCUMBERED. Both books now show it, which is the state a second lender would walk into — and exactly the double pledge the check above would have prevented.
 
-- **The same check on a receivable nobody has pledged** — marker bfc2fda848f76b7069... is FREE in both registries, encumberedAnywhere=false. The check says no when the answer is no.
+- **The same check on a receivable nobody has pledged** — marker a1e8607652bb9a6be4... is FREE in both registries, encumberedAnywhere=false. The check says no when the answer is no.
 
 ### The answers a lender gets
 
-**Invoice #2002, pledged in Stock & Foil — asked before Harbour had seen it** — marker `f563d3877ef55c73c2c2f23e36260d4b552218890b9b86a66c0f1dd5f1b069ca`
+**Invoice #2001, pledged in Stock & Foil — asked before Harbour had seen it** — marker `43e125bfb1c6fa6135222d0d97b6517d6d5de13b0bd8ca6fab2e4c5920dd45fb`
 
 | Registry | Answer | |
 |---|---|---|
-| **B** Harbour (`2d8f8f23b311b959...`) | FREE | the lender's own registry |
-| **A** Stock & Foil (`74fe0bf972edc0c6...`) | ENCUMBERED | a declared peer |
+| **B** Harbour (`6b6b80197fae9770...`) | FREE | the lender's own registry |
+| **A** Stock & Foil (`6c42fa7d268dd901...`) | ENCUMBERED | a declared peer |
 
 Verdict: **ENCUMBERED somewhere**, answer complete (every registry answered).
 
-**Invoice #2002, asked again once Harbour had taken it too** — marker `f563d3877ef55c73c2c2f23e36260d4b552218890b9b86a66c0f1dd5f1b069ca`
+**Invoice #2001, asked again once Harbour had taken it too** — marker `43e125bfb1c6fa6135222d0d97b6517d6d5de13b0bd8ca6fab2e4c5920dd45fb`
 
 | Registry | Answer | |
 |---|---|---|
-| **B** Harbour (`2d8f8f23b311b959...`) | ENCUMBERED | the lender's own registry |
-| **A** Stock & Foil (`74fe0bf972edc0c6...`) | ENCUMBERED | a declared peer |
+| **B** Harbour (`6b6b80197fae9770...`) | ENCUMBERED | the lender's own registry |
+| **A** Stock & Foil (`6c42fa7d268dd901...`) | ENCUMBERED | a declared peer |
 
 Verdict: **ENCUMBERED somewhere**, answer complete (every registry answered).
 
-**Invoice #772002, pledged nowhere** — marker `bfc2fda848f76b7069dff5d73f378c75a4b727c879b1ffdaa8f0f162bf1ab044`
+**Invoice #772001, pledged nowhere** — marker `a1e8607652bb9a6be43ceede530430a53d8922faade8ecac0787317e98a4fe42`
 
 | Registry | Answer | |
 |---|---|---|
-| **B** Harbour (`2d8f8f23b311b959...`) | FREE | the lender's own registry |
-| **A** Stock & Foil (`74fe0bf972edc0c6...`) | FREE | a declared peer |
+| **B** Harbour (`6b6b80197fae9770...`) | FREE | the lender's own registry |
+| **A** Stock & Foil (`6c42fa7d268dd901...`) | FREE | a declared peer |
 
 Verdict: **FREE everywhere asked**, answer complete (every registry answered).
 
-Evidence: [`cli/evidence/federation-preview-2026-10-16T12-36-40Z.json`](./cli/evidence/federation-preview-2026-10-16T12-36-40Z.json).
+Evidence: [`cli/evidence/federation-preview-2026-11-29T04-34-27Z.json`](./cli/evidence/federation-preview-2026-11-29T04-34-27Z.json).
 
 <!-- END GENERATED preview-federation -->
 
@@ -308,13 +315,13 @@ transaction hashes.
 
 | | |
 |---|---|
-| Contract address | [`2d8f8f23b311b9596354b92c4ac01805a8921cc9bd54daa950e49877890cccbd`](https://preview.midnightexplorer.com/contracts/2d8f8f23b311b9596354b92c4ac01805a8921cc9bd54daa950e49877890cccbd) |
+| Contract address | [`6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b`](https://preview.midnightexplorer.com/contracts/6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b) |
 | Deployed at | 2026-10-16 12:03:26 UTC |
 | Deploy transaction | [`c61851ae250e...`](https://preview.midnightexplorer.com/transactions/c61851ae250e68523dc675eb620351a3fd24749c151ab25fb29926d9d853797a) |
 | Verifier-key transactions | 10 |
 | Ceremony | its own, in `cli/.secrets/preview-b-keys.json` — a different operator, a different disclosure key and a different three keyholders from Registry A |
 
-It runs the same sixteen-circuit build from the same compiled artifacts. That is the point: a
+It runs the same eighteen-circuit build from the same compiled artifacts. That is the point: a
 rival consortium running the same software, not a second copy of our book.
 
 ## Local devnet: the same run, with the deployment repeated
@@ -359,6 +366,21 @@ The commands are unchanged: `ceremony`, `deploy`, `scenario` and `verify` all ta
 `--blockfrost-token`.
 
 ## Mainnet: attempted, not deployed
+
+**Wave 3 status first, because the chain moved underneath this section.** Mainnet hard-forked from
+ledger 8 to ledger 9 on 6 November 2026, so the three attempts described below were made against a
+chain that no longer runs the code they were built for. Two things changed that matter here: the
+toolchain split is gone, and a fee bug that rejected a transaction paying with *exactly one DUST
+spend* — which is what ours did — was fixed on 17 November
+([ledger#838](https://github.com/midnightntwrk/midnight-ledger/issues/838)). That is consistent
+with what we measured and is **not proof of it**: we never captured a rejection reason, because
+the channel that would have carried one is the channel Blockfrost refuses.
+
+We did not get to retry inside this wave. Syncing a mainnet wallet through Blockfrost did not
+finish in either attempt — once the shielded half completed in about forty minutes and the DUST
+half stopped at 6% of 2.79M blocks; the second run was at 1% after thirty-two minutes. Both runs
+shared a machine with the preview deployment and a proof server, so that is **not** a measurement
+of Blockfrost; it is the reason the window closed. Everything below stands as the Wave 2 record.
 
 Mainnet contract deployment has been permissionless since 2026-09-28; the request process was
 retired by [MIP PR #375](https://github.com/midnightntwrk/midnight-improvement-proposals/pull/375),
@@ -474,22 +496,22 @@ browser-wallet route stops, is [`docs/MAINNET.md`](./docs/MAINNET.md) (§3b).
 
 | Suite | Files | Tests | Notes |
 |---|---|---|---|
-| `contract/test/*` | 7 | **139** | lifecycle, one scenario per refusal code, fast-check model test, 2-of-3 disclosure with negative controls, deploy-time ceremony validation, public-transcript assertions, documented-limit reproductions |
+| `contract/test/*` | 8 | **154** | lifecycle, one scenario per refusal code, fast-check model test, 2-of-3 disclosure with negative controls, deploy-time ceremony validation, public-transcript assertions, documented-limit reproductions |
 | `sdk/test/*` (default) | 10 | **162** | scalar field and secret sharing, key material, record codec, the whole scenario through the role clients on the simulator, certificate audit checks, sandbox snapshot codec, the network table and its Blockfrost tokens, the indexer client, the sponsorship client, the wallet-connector adapter against a fake 1AM wallet |
 | `sponsor/test/*` | 5 | **87** | the allowlist and the rate limit, the service end to end against a fake wallet, the budget under twenty parallel requests, the rate-limit bucket against a spoofed `X-Forwarded-For`, what the service is allowed to log, and the HTTP surface over a real socket |
-| **Total, `npm test`** | **22** | **388** | no Docker, no node, no proof server |
+| **Total, `npm test`** | **23** | **403** | no Docker, no node, no proof server |
 | `sdk/test/network.devnet.test.ts` | 1 | 4 | opt-in (`DEVNET=1`): staged deploy and a real lifecycle with real proofs against a local node; 276.6 s |
 
 ## Reproduce
 
 Everything below needs Node >= 22. The scenario additionally needs a proof server
-(`docker run -p 6300:6300 midnightntwrk/proof-server:8.1.3`) and a funded wallet. The proof
+(`docker run -p 6300:6300 midnightntwrk/proof-server:9.0.2 --verbose`) and a funded wallet. The proof
 server runs locally on every network, including mainnet, because it sees witness data in the
 clear.
 
 ```bash
 npm install
-npm test                               # 388 tests, no Docker needed
+npm test                               # 403 tests, no Docker needed
 npm run -w contract compile            # rebuild circuits and proving keys (needs Docker)
 ```
 
@@ -531,8 +553,8 @@ a failure is the chain holding *more* than the evidence saw. That surplus is lis
 and where another evidence file in this repository explains it, by name.
 
 `--exact` restores strict equality for regression runs against a devnet nothing else touches.
-Run against preview today it reports exactly the four surplus entries below as failures, which
-is the correct answer to a different question.
+Today there is nothing for it to report: the cross-registry run that followed the scenario touched
+the *other* registry, so this one holds exactly what its evidence recorded and nothing more.
 
 ```bash
 npm run verify:onchain                         # same as: npm run -w cli verify -- --network preview
@@ -542,42 +564,39 @@ Its output today, with the absolute paths shortened to fit the page:
 
 ```
 === verifying preview ===
-  contract  74fe0bf972edc0c6c1edcec7fd41dfa09c52b1920511a29c416b3245918a0fad
-  evidence  cli/evidence/preview-2026-10-16T11-21-09Z.json
+  contract  6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418
+  evidence  C:\Users\egori\Desktop\projects\midnight-buildathon\stock-and-foil\cli\evidence\preview-2026-11-29T04-16-39Z.json
   indexer   https://indexer.preview.midnight.network/api/v4/graphql
-  recorded  33 steps, 24 transactions, 5 refusals
+  recorded  39 steps, 29 transactions, 6 refusals
   mode      monotonic — everything recorded must still hold; later activity is reported, not failed
 
 === checks ===
-  ok   contractAddress                            74fe0bf972edc0c6c1ed…
+  ok   contractAddress                            6c42fa7d268dd9012eee…
   ok   network                                    preview
-  ok   config.disclosurePk                        {"x":"365724648556055276975297050201806719900438080425687697353106334257
-  ok   config.auditorPk                           {"x":"128863235325853341205761880580203676656546555923829387434838977552
-  ok   config.keyholderPks                        [{"x":"16399305735512160948718228855070862199308278067720241121342997533
+  ok   config.disclosurePk                        {"x":"441435896397844008357257254867554890095275441429972044662086256151
+  ok   config.auditorPk                           {"x":"277068088089086966086736061960929499229458085188641913587657345791
+  ok   config.keyholderPks                        [{"x":"42623438127586390195464165060172020428489844063993153396323954713
   ok   config.settlementColor                     00000000000000000000…
-  ok   config.operatorId                          79f27d5f98c126378f1a…
+  ok   config.operatorId                          074c53b1a7c84ea3de85…
   ok   config.threshold                           2
-  ok   counts.debtors                             1
+  ok   counts.debtors                             2
   ok   counts.financiers                          2
-  ok   counts.pledges                             5
+  ok   counts.acks                                6
+  ok   counts.ackNullifiers                       6
+  ok   counts.pledges                             6
   ok   counts.records                             6
   ok   counts.certificates                        1
   ok   counts.requests                            1
   ok   counts.shares                              10
-  ok   counts.cases                               2
-  ok   claim: refused steps submitted nothing     5 refusals, none carrying a transaction id
-  ok   claim: settled proceeds were claimed exactly once 1 settled pledge(s) from this run, amounts 230000
-  ok   claim: a borrowing-base certificate locks its pool floor 800000, 4 slot(s), valid until 1794739236
+  ok   counts.peers                               1
+  ok   counts.cases                               1
+  ok   claim: refused steps submitted nothing     6 refusals, none carrying a transaction id
+  ok   claim: settled proceeds were claimed exactly once 2 settled pledge(s) from this run, amounts 61000, 230000
+  ok   claim: a borrowing-base certificate locks its pool floor 800000, 4 slot(s), valid until 1798515342
   ok   claim: disclosure carried at least the threshold of approvals approvals [true,false,true]
-  ok   claim: the opened record recomputed the on-ledger nullifier 4fee305491cd2ceaf54a9187752f9233c15180c7e573b8db5698fdfaab0aae2a == 4fee305491cd2ceaf54a9187752f9233c15180c7e573b8db5698fdfaab0aae2a
+  ok   claim: the opened record recomputed the on-ledger nullifier 65fc2720be42c196ce9498badfa2958b88cba919a39aefcfb04c6e3189542937 == 65fc2720be42c196ce9498badfa2958b88cba919a39aefcfb04c6e3189542937
 
-=== newer than this evidence (not failures) ===
-  +    counts.acks                                5 recorded, 6 on chain (+1 newer than this evidence) — cli/evidence/sponsored-preview-2026-10-16T11-34-09Z.json (acknowledge)
-  +    counts.ackNullifiers                       5 recorded, 6 on chain (+1 newer than this evidence) — cli/evidence/sponsored-preview-2026-10-16T11-34-09Z.json (acknowledge)
-  +    counts.peers                               0 recorded, 1 on chain (+1 newer than this evidence) — cli/evidence/federation-preview-2026-10-16T12-36-40Z.json (registerPeer)
-  +    peer[2d8f8f23…ccbd]                        on chain, recorded by cli/evidence/federation-preview-2026-10-16T12-36-40Z.json, cli/deployments/preview-b.json
-
-  119 checks passed, 4 informational; everything the evidence records is still on chain and unchanged.
+  127 checks passed; everything the evidence records is still on chain and unchanged.
 ```
 
 The four informational lines are the point of the monotonic rule: the acknowledgment came
@@ -597,7 +616,7 @@ npm run -w cli verify -- --network preview --instance b --deployment-only
 
 ```
 === verifying preview-b (deployment only) ===
-  contract  2d8f8f23b311b9596354b92c4ac01805a8921cc9bd54daa950e49877890cccbd
+  contract  6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b
   indexer   https://indexer.preview.midnight.network/api/v4/graphql
   mode      deployment-only — this registry has no scenario evidence, so what is checked
             is that the contract exists and holds the configuration its ceremony sealed
