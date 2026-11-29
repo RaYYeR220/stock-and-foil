@@ -1310,39 +1310,39 @@ noted by name. No wallet.</i></pre>
 </section>
 
 <!-- ═══ 17 · what changed ═══════════════════════════════════════ -->
-<section class="slide" id="s17" data-rh="17 · what changed in Wave 2">
+<section class="slide" id="s17" data-rh="17 · what changed in Wave 3">
   <div class="sheet">
     <div class="opener" style="display:grid;grid-template-columns:calc(7*var(--col) + 6*40px) 1fr;gap:60px;align-items:end;margin-bottom:16px">
       <div>
         <h2 class="title" data-ghost="What you told us,&#10;and what we did.">What you told us,<br>and what we did.</h2>
-        <p class="dek" style="margin-top:12px">Three notes came back from Wave 1. Two are answered here; the third we tried, and this is how far it got.</p>
+        <p class="dek" style="margin-top:12px">Three notes came back from Wave 2. Two are answered here; the third is the one engineering cannot produce, and this is exactly where it stands.</p>
       </div>
-      <p class="src" style="padding-bottom:6px">Every change since the Wave 1 submission, item by item,<br>with what it is and why, is at <b style="font-family:var(--mono);font-size:13.5px">/whats-new</b> on the site —<br>ten of them, this one included.</p>
+      <p class="src" style="padding-bottom:6px">Every change since the Wave 2 submission, item by item,<br>with what it is and why, is at <b style="font-family:var(--mono);font-size:13.5px">/whats-new</b> on the site.</p>
     </div>
     <hr class="dotrule">
     <div class="grid g3 stretch" style="gap:26px">
       <article class="card" style="display:flex;flex-direction:column;padding:21px 23px">
         <p class="n" style="font-family:var(--mono);font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:11px">Communication<i style="flex:1;height:2px;background:var(--pink);mix-blend-mode:multiply"></i>answered</p>
-        <blockquote class="said"><i>“The presentation would be even better if it made it clearer who stands to benefit from using this.”</i></blockquote>
-        <h3 style="font-size:22px;margin-top:16px">Four named seats, first thing</h3>
-        <p class="body" style="font-size:16.5px;margin-top:8px">The credit officer at a factoring company, the supplier's CFO, the buyer's accounts-payable team and the insolvency practitioner — each with what they are stuck with today, what the registry hands them and the document they stop sending.</p>
-        <p class="src" style="margin-top:auto;padding-top:14px">slide 03 · four workspaces in /app · the site's /#who</p>
+        <blockquote class="said"><i>“Add a team and ask to the deck, and show a real lender or factoring platform willing to test the product.”</i></blockquote>
+        <h3 style="font-size:22px;margin-top:16px">One builder, and an ask in three lines</h3>
+        <p class="body" style="font-size:16.5px;margin-top:8px">The deck now ends on who built this and what we actually want: one lender for a four-week pilot on their own synthetic invoices, an introduction to somebody who has sat in a credit committee and declined a facility, and the independent contract review that is the gate before any regulated lender can pay for this.</p>
+        <p class="src" style="margin-top:auto;padding-top:14px">slide 18 · bizdev/pilot-pack.md</p>
       </article>
 
       <article class="card" style="display:flex;flex-direction:column;padding:21px 23px">
         <p class="n" style="font-family:var(--mono);font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:11px">Product<i style="flex:1;height:2px;background:var(--pink);mix-blend-mode:multiply"></i>answered</p>
-        <blockquote class="said"><i>“The catch is scale: it only works once many competing financiers join the same registry, a consortium sale that's hard for a startup.”</i></blockquote>
-        <h3 style="font-size:22px;margin-top:16px">Two registries, and a check across them</h3>
-        <p class="body" style="font-size:16.5px;margin-top:8px">Two deployments on preview, two operators, two ceremonies, each declaring the other a peer on chain. A lender asked both about one receivable <i>before</i> the second had seen it: its own book said FREE, the peer said ENCUMBERED, and it declined on that bit. It runs live in the reviewer's browser.</p>
-        <p class="src" style="margin-top:auto;padding-top:14px">slide 07 · the site's /#check · the gap it leaves, slide 16</p>
+        <blockquote class="said"><i>“Today lenders manage it with UCC and PPSA lien searches, invoice verification and debtor notification.”</i></blockquote>
+        <h3 style="font-size:22px;margin-top:16px">Measured against all three, including where they win</h3>
+        <p class="body" style="font-size:16.5px;margin-top:8px">A lien search is a <i>notice</i> filing indexed by debtor, and UCC §9-504 lets the collateral be described as “all assets”, so it cannot say that invoice 4471 is pledged. Verification catches a forged or inflated invoice when the buyer answers honestly, and double-pledging never. Notification protects the proceeds and is unavailable in confidential discounting, which is where the volume is. And the row the other way: a lien registration creates legal <i>priority</i>; we create evidence, so a lender using this still files.</p>
+        <p class="src" style="margin-top:auto;padding-top:14px">docs/BASELINE.md · npm run -w cli baseline</p>
       </article>
 
       <article class="card flag" style="display:flex;flex-direction:column;padding:21px 23px">
         <p class="n" style="font-family:var(--mono);font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:11px">Business Development<i style="flex:1;height:2px;background:var(--pink);mix-blend-mode:multiply"></i>attempted, not landed</p>
-        <blockquote class="said"><i>“Since you'll soon be able to freely deploy contracts to the mainnet, please be sure to deploy your product there.”</i></blockquote>
-        <h3 style="font-size:22px;margin-top:16px">Not on mainnet. Here is exactly why</h3>
-        <p class="body" style="font-size:16.5px;margin-top:8px">Three attempts, through a wallet that pays the DUST fee from its own pool, ours being on Cardano with no route there. Each was proved, balanced and taken by the node, then marked <i>Invalid</i> 75 seconds later. Nothing landed, nothing was spent. The node prices all eleven at <b>0.002008 DUST</b> against the <b>1.000000</b> held, so fees are out, and so are block limits and every static cause. The sponsor's DUST input moved under us.</p>
-        <p class="src" style="margin-top:auto;padding-top:14px">docs/MAINNET.md §3b · the measurements and the exclusions</p>
+        <blockquote class="said"><i>“Show a real lender or factoring platform willing to test the product.”</i></blockquote>
+        <h3 style="font-size:22px;margin-top:16px">No design partner yet. This is where it stands</h3>
+        <p class="body" style="font-size:16.5px;margin-top:8px">We have none, and we will not dress an intention up as one. What exists: a researched list where every address was read off the organisation's own site, three written approaches, and a four-week pilot that costs a lender nothing and about four hours of one person's time. This is the one thing in the project engineering cannot produce — it needs a credit or risk lead to say yes.</p>
+        <p class="src" style="margin-top:auto;padding-top:14px">bizdev/targets.md · bizdev/outreach-email.md · bizdev/pilot-pack.md</p>
       </article>
     </div>
 
@@ -1350,17 +1350,17 @@ noted by name. No wallet.</i></pre>
       <div class="card" style="height:100%;display:flex;flex-direction:column;padding:21px 23px">
         <div style="display:flex;justify-content:space-between;align-items:baseline">
           <h3 style="font-size:22px">Also new this wave</h3>
-          <span class="lbl">none of it was in the Wave 1 submission</span>
+          <span class="lbl">none of it was in the Wave 2 submission</span>
         </div>
         <ul class="dots grid g2" style="margin-top:9px;gap:6px 34px">
-          <li><span><b>Four circuits, 12 → 16.</b> registerPeer, acceptBatch, openCase, approveCase.</span></li>
-          <li><span><b>Fee sponsorship:</b> a wallet with 0 DUST transacted.</span></li>
-          <li><span><b>Tests 177 → 388,</b> and CI on every push.</span></li>
-          <li><span><b>A second ceremony and deployment,</b> 11 txs each.</span></li>
-          <li><span><b>Screens rebuilt to read in one still frame.</b></span></li>
-          <li><span><b>A business model, adoption path and outreach list.</b></span></li>
+          <li><span><b>The whole stack on ledger 9.</b> Not optional: mainnet hard-forked on 6 November and preview relaunched as a new chain the day after, taking our contracts with it.</span></li>
+          <li><span><b>The buyer never joins.</b> Its own ECDSA key, verified in-circuit.</span></li>
+          <li><span><b>Two circuits, 16 → 18,</b> and the ledger now records which settlements the debtor actually proved.</span></li>
+          <li><span><b>Tests 388 → 403.</b></span></li>
+          <li><span><b>A measured comparison with today's controls,</b> including where they beat us.</span></li>
+          <li><span><b>Compact 0.36.1, midnight-js 5, wallet SDK 2, proof server 9.</b></span></li>
         </ul>
-        <p class="note" style="margin-top:auto;padding-top:12px;border-top:1px solid var(--hair);font-size:17px"><b>Next, in order:</b> mainnet, on a steadier sponsor or DUST of our own · an external audit, the gate before any lender pays · one pilot · then an operator who is not us.</p>
+        <p class="note" style="margin-top:auto;padding-top:12px;border-top:1px solid var(--hair);font-size:17px"><b>Next, in order:</b> one pilot on a real book · an independent review of the contract, the gate before any lender pays · distributed key generation, removing the dealer the ceremony still trusts · an adapter for one real e-invoicing format.</p>
       </div>
       <div style="display:flex;flex-direction:column">
         <article class="card">
