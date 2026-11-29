@@ -44,10 +44,10 @@ import {
   type ChainNetwork,
 } from '@stockandfoil/sdk';
 import { createHeadlessWallet } from '@stockandfoil/sdk/node';
-import { LedgerParameters } from '@midnight-ntwrk/ledger-v8';
+import { LedgerParameters } from '@midnightntwrk/ledger-v9';
 import { NodeUnreachable, openNodePricer } from './nodecost.js';
-import { Transaction } from '@midnight-ntwrk/midnight-js-protocol/ledger';
-import type { Binding, FinalizedTransaction, Proof, SignatureEnabled } from '@midnight-ntwrk/midnight-js-protocol/ledger';
+import { Transaction } from '@midnightntwrk/midnight-js-protocol/v9';
+import type { Binding, FinalizedTransaction, Proof, SignatureEnabled } from '@midnightntwrk/midnight-js-protocol/v9';
 import {
   CHAIN_NETWORKS,
   cliEndpoints,

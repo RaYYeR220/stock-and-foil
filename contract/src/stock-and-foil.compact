@@ -214,15 +214,22 @@ export circuit acknowledge(): [] {
  *      once signed something.
  */
 export circuit acknowledgeBySignature(): [] {
+  // The seller files, and has to prove it is the seller this invoice names. The signed statement
+  // deliberately omits the salt, which the buyer cannot know, so whoever holds the signature
+  // could otherwise file the acknowledgment under a salt of their own choosing. That would land a
+  // leaf the real seller cannot reproduce while consuming the one nullifier available for this
+  // receivable, and the seller could never pledge it again. Binding the filer closes that.
+  const sellerSk = localSecretKey();
+  const inv = callInvoice();
+  assert(sellerIdOf(sellerSk) == inv.sellerId, "NOT_INVOICE_OWNER");
   const pk = debtorPublicKey();
   const leaf = debtorKeyLeaf(pk);
   const path = debtorPathFor(leaf);
   assert(path.leaf == leaf, "NOT_REGISTERED_DEBTOR");
   assert(debtors.checkRoot(disclose(merkleTreePathRoot<10, Bytes<32>>(path))), "NOT_REGISTERED_DEBTOR");
-  const inv = callInvoice();
   assert(degradeToTransient(leaf) == inv.debtorId, "NOT_YOUR_INVOICE");
   assert(secp256k1EcdsaVerify(ackMessageOf(inv), debtorSignature(), pk), "BAD_ACK_SIGNATURE");
-  const ackNul = disclose(ackKeyNullifierOf(pk, inv.sellerId, inv.invoiceNo));
+  const ackNul = disclose(ackKeyNullifierOf(sellerSk, pk, inv.invoiceNo));
   assert(!ackNullifiers.member(ackNul), "ALREADY_ACKNOWLEDGED");
   ackNullifiers.insert(ackNul);
   acks.insert(disclose(ackLeafOf(inv)));
@@ -441,6 +448,29 @@ export circuit payInvoice(): [] {
   const sk = localSecretKey();
   const inv = callInvoice();
   assert(debtorIdOf(sk) == inv.debtorId, "NOT_YOUR_INVOICE");
+  settle(inv);
+}
+
+/**
+ * Settles a receivable without asking who is paying.
+ *
+ * `payInvoice` binds the payer to the debtor the invoice names, which a debtor identified only by
+ * an ECDSA key can never satisfy: it holds no secret in this system, so an invoice acknowledged
+ * through `acknowledgeBySignature` would have been pledgeable and never settleable. Rather than
+ * add a second signature circuit for the money path, this one drops the question. It is also how
+ * the trade actually works — a paying agent, a collection account or the buyer's bank settles,
+ * not the buyer in person.
+ *
+ * Dropping the check gives nothing away, because the invoice *is* the capability: every field of
+ * it, salt included, is needed to reach the acknowledgment leaf, so only a party the seller or the
+ * debtor already handed the invoice to can call this at all. Money still leaves only through the
+ * payee tag, which is unchanged.
+ */
+export circuit settleInvoice(): [] {
+  settle(callInvoice());
+}
+
+circuit settle(inv: Invoice): [] {
   const n = acknowledgedNullifier(inv);
   const amount = disclose(inv.amount);
   const sellerPayee = disclose(sellerPayeeTagOf(inv.sellerId, n));

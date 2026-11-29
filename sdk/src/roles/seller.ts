@@ -5,7 +5,7 @@
 // borrowing-base certificate, and claims proceeds nobody financed.
 import { pureCircuits } from '@stockandfoil/contract';
 import { randomField, randomScalar } from '../crypto/scalar.js';
-import type { CallInputs, Invoice, TxReceipt } from '../types.js';
+import type { CallInputs, Invoice, Secp256k1Point, Secp256k1Signature, TxReceipt } from '../types.js';
 import type { UserAddress } from '../bytes.js';
 import { RoleClient } from './base.js';
 
@@ -71,6 +71,17 @@ export class SellerClient extends RoleClient {
   }
 
   /**
+   * Issues an invoice drawn on a buyer that will never join: its identity is derived from the
+   * public key its accounting system signs with, rather than from a secret it would have to hold.
+   */
+  issueInvoiceTo(
+    debtorKey: Secp256k1Point,
+    o: { invoiceNo: bigint; amount: bigint; dueDate: bigint; salt?: bigint },
+  ): Invoice {
+    return this.issueInvoice({ debtorId: pureCircuits.debtorIdOfKey(debtorKey), ...o });
+  }
+
+  /**
    * Offers one acknowledged invoice to the financier that issued `holderTag`.
    *
    * The sealing scalar is drawn fresh here. Overriding it through `inputs.ephemeral` is for tests
@@ -80,6 +91,41 @@ export class SellerClient extends RoleClient {
    */
   offer(invoice: Invoice, holderTag: bigint, expiry: bigint, inputs: CallInputs = {}): Promise<TxReceipt> {
     return this.call('offer', [holderTag, expiry], { invoice, ephemeral: randomScalar(), ...inputs });
+  }
+
+  /**
+   * Files the buyer's acknowledgment from a signature its own accounting system produced, so the
+   * buyer never holds a Midnight key, joins this registry, or sends a transaction.
+   *
+   * `debtorKey` must already be admitted by the operator under `debtorKeyLeafOf(debtorKey)`, and
+   * the invoice's `debtorId` must be `debtorIdOfKey(debtorKey)` — `issueInvoiceTo` does that.
+   * What the buyer signs is `ackMessageOf(invoice)`, a 32-byte keccak digest of the invoice terms
+   * it can see; the salt is deliberately not in it, because the buyer cannot know the salt.
+   */
+  acknowledgeBySignature(
+    invoice: Invoice,
+    debtorKey: Secp256k1Point,
+    debtorSignature: Secp256k1Signature,
+    inputs: CallInputs = {},
+  ): Promise<TxReceipt> {
+    return this.call('acknowledgeBySignature', [], { invoice, debtorKey, debtorSignature, ...inputs });
+  }
+
+  /** The 32-byte digest the buyer's system signs for `acknowledgeBySignature`. */
+  ackMessageOf(invoice: Invoice): Uint8Array {
+    return pureCircuits.ackMessageOf(invoice);
+  }
+
+  /**
+   * Settles a receivable without proving who is paying.
+   *
+   * A buyer identified only by a public key cannot call `pay`, which binds the payer to the
+   * debtor the invoice names. Every field of the invoice is needed to reach its acknowledgment
+   * leaf, so holding the invoice is what authorises this; the proceeds still leave only through
+   * the payee tag.
+   */
+  settleInvoice(invoice: Invoice, inputs: CallInputs = {}): Promise<TxReceipt> {
+    return this.call('settleInvoice', [], { invoice, ...inputs });
   }
 
   /**

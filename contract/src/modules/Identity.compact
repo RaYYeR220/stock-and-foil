@@ -9,6 +9,7 @@ module Identity {
 
   struct AckNullifierPreimage { domain: Bytes<32>; sk: Bytes<32>; sellerId: Field; invoiceNo: Uint<64>; }
   struct PayeeTagPreimage { domain: Bytes<32>; sellerId: Field; n: Bytes<32>; }
+  struct AckKeyNullifierPreimage { domain: Bytes<32>; sk: Bytes<32>; pkHash: Bytes<32>; invoiceNo: Uint<64>; }
 
   /** Operator identity sealed at deploy: H("operator", opSk). */
   export pure circuit operatorIdOf(sk: Bytes<32>): Bytes<32> {
@@ -61,14 +62,22 @@ module Identity {
   }
 
   /**
-   * One acknowledgment per (debtor key, seller, invoice number), the key-identified counterpart
+   * One acknowledgment per (seller, debtor key, invoice number), the key-identified counterpart
    * of `ackNullifierOf`. Without it a supplier could replay one signature under a fresh salt and
    * file a second acknowledgment for the same receivable.
+   *
+   * It is keyed on the *seller's secret* rather than on the seller's id, and that is the whole
+   * point. A key-identified debtor has no secret in this system: its public key is public, the
+   * registry reference is printed on the invoice, and invoice numbers are small integers. A
+   * nullifier built from those three could be enumerated by anyone — take a buyer's key, walk the
+   * invoice numbers, and test each candidate against the published set to read off that buyer's
+   * financed book. Keying it on `sellerSk` leaves the uniqueness property intact and makes the
+   * value computable only by the seller filing it.
    */
-  export pure circuit ackKeyNullifierOf(pk: Secp256k1Point, sellerId: Field, invoiceNo: Uint<64>): Bytes<32> {
-    return persistentHash<AckNullifierPreimage>(
-      AckNullifierPreimage { domain: pad(32, "snf:v1:ackkeynul"), sk: keccak256<Secp256k1Point>(pk),
-                             sellerId: sellerId, invoiceNo: invoiceNo });
+  export pure circuit ackKeyNullifierOf(sk: Bytes<32>, pk: Secp256k1Point, invoiceNo: Uint<64>): Bytes<32> {
+    return persistentHash<AckKeyNullifierPreimage>(
+      AckKeyNullifierPreimage { domain: pad(32, "snf:v1:ackkeynul"), sk: sk,
+                                pkHash: keccak256<Secp256k1Point>(pk), invoiceNo: invoiceNo });
   }
 
   /**

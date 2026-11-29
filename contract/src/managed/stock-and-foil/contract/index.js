@@ -13,94 +13,94 @@ const _descriptor_0 = new __compactRuntime.CompactTypeBytes(32);
 
 const _descriptor_1 = new __compactRuntime.CompactTypeUnsignedInteger(255n, 1);
 
-const _descriptor_2 = __compactRuntime.CompactTypeJubjubPoint;
+const _descriptor_2 = new __compactRuntime.CompactTypeVector(4, _descriptor_0);
 
-const _descriptor_3 = __compactRuntime.CompactTypeField;
+const _descriptor_3 = __compactRuntime.CompactTypeBoolean;
 
-const _descriptor_4 = new __compactRuntime.CompactTypeVector(2, _descriptor_3);
-
-class _CipherShare_0 {
-  alignment() {
-    return _descriptor_1.alignment().concat(_descriptor_2.alignment().concat(_descriptor_4.alignment()));
-  }
-  fromValue(value_0) {
-    return {
-      version: _descriptor_1.fromValue(value_0),
-      E2: _descriptor_2.fromValue(value_0),
-      ct: _descriptor_4.fromValue(value_0)
-    }
-  }
-  toValue(value_0) {
-    return _descriptor_1.toValue(value_0.version).concat(_descriptor_2.toValue(value_0.E2).concat(_descriptor_4.toValue(value_0.ct)));
-  }
-}
-
-const _descriptor_5 = new _CipherShare_0();
-
-const _descriptor_6 = new __compactRuntime.CompactTypeVector(5, _descriptor_3);
-
-class _CipherRecord_0 {
-  alignment() {
-    return _descriptor_1.alignment().concat(_descriptor_2.alignment().concat(_descriptor_6.alignment()));
-  }
-  fromValue(value_0) {
-    return {
-      version: _descriptor_1.fromValue(value_0),
-      E: _descriptor_2.fromValue(value_0),
-      ct: _descriptor_6.fromValue(value_0)
-    }
-  }
-  toValue(value_0) {
-    return _descriptor_1.toValue(value_0.version).concat(_descriptor_2.toValue(value_0.E).concat(_descriptor_6.toValue(value_0.ct)));
-  }
-}
-
-const _descriptor_7 = new _CipherRecord_0();
-
-const _descriptor_8 = __compactRuntime.CompactTypeJubjubScalar;
-
-const _descriptor_9 = new __compactRuntime.CompactTypeVector(4, _descriptor_0);
-
-const _descriptor_10 = __compactRuntime.CompactTypeBoolean;
-
-const _descriptor_11 = new __compactRuntime.CompactTypeVector(3, _descriptor_10);
+const _descriptor_4 = new __compactRuntime.CompactTypeVector(3, _descriptor_3);
 
 class _DisclosureCase_0 {
   alignment() {
-    return _descriptor_0.alignment().concat(_descriptor_1.alignment().concat(_descriptor_9.alignment().concat(_descriptor_11.alignment())));
+    return _descriptor_0.alignment().concat(_descriptor_1.alignment().concat(_descriptor_2.alignment().concat(_descriptor_4.alignment())));
   }
   fromValue(value_0) {
     return {
       caseRef: _descriptor_0.fromValue(value_0),
       count: _descriptor_1.fromValue(value_0),
-      recordIds: _descriptor_9.fromValue(value_0),
-      approvals: _descriptor_11.fromValue(value_0)
+      recordIds: _descriptor_2.fromValue(value_0),
+      approvals: _descriptor_4.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_0.toValue(value_0.caseRef).concat(_descriptor_1.toValue(value_0.count).concat(_descriptor_9.toValue(value_0.recordIds).concat(_descriptor_11.toValue(value_0.approvals))));
+    return _descriptor_0.toValue(value_0.caseRef).concat(_descriptor_1.toValue(value_0.count).concat(_descriptor_2.toValue(value_0.recordIds).concat(_descriptor_4.toValue(value_0.approvals))));
   }
 }
 
-const _descriptor_12 = new _DisclosureCase_0();
+const _descriptor_5 = new _DisclosureCase_0();
 
-const _descriptor_13 = new __compactRuntime.CompactTypeVector(3, _descriptor_2);
+const _descriptor_6 = __compactRuntime.CompactTypeJubjubPoint;
 
-const _descriptor_14 = new __compactRuntime.CompactTypeVector(4, _descriptor_10);
+const _descriptor_7 = new __compactRuntime.CompactTypeVector(3, _descriptor_6);
+
+const _descriptor_8 = new __compactRuntime.CompactTypeVector(4, _descriptor_3);
+
+const _descriptor_9 = __compactRuntime.CompactTypeField;
+
+const _descriptor_10 = new __compactRuntime.CompactTypeVector(2, _descriptor_9);
+
+class _CipherShare_0 {
+  alignment() {
+    return _descriptor_1.alignment().concat(_descriptor_6.alignment().concat(_descriptor_10.alignment()));
+  }
+  fromValue(value_0) {
+    return {
+      version: _descriptor_1.fromValue(value_0),
+      E2: _descriptor_6.fromValue(value_0),
+      ct: _descriptor_10.fromValue(value_0)
+    }
+  }
+  toValue(value_0) {
+    return _descriptor_1.toValue(value_0.version).concat(_descriptor_6.toValue(value_0.E2).concat(_descriptor_10.toValue(value_0.ct)));
+  }
+}
+
+const _descriptor_11 = new _CipherShare_0();
+
+const _descriptor_12 = new __compactRuntime.CompactTypeVector(5, _descriptor_9);
+
+class _CipherRecord_0 {
+  alignment() {
+    return _descriptor_1.alignment().concat(_descriptor_6.alignment().concat(_descriptor_12.alignment()));
+  }
+  fromValue(value_0) {
+    return {
+      version: _descriptor_1.fromValue(value_0),
+      E: _descriptor_6.fromValue(value_0),
+      ct: _descriptor_12.fromValue(value_0)
+    }
+  }
+  toValue(value_0) {
+    return _descriptor_1.toValue(value_0.version).concat(_descriptor_6.toValue(value_0.E).concat(_descriptor_12.toValue(value_0.ct)));
+  }
+}
+
+const _descriptor_13 = new _CipherRecord_0();
+
+const _descriptor_14 = __compactRuntime.CompactTypeJubjubScalar;
 
 class _DisclosureRequest_0 {
   alignment() {
-    return _descriptor_0.alignment().concat(_descriptor_0.alignment().concat(_descriptor_11.alignment()));
+    return _descriptor_0.alignment().concat(_descriptor_0.alignment().concat(_descriptor_4.alignment()));
   }
   fromValue(value_0) {
     return {
       recordId: _descriptor_0.fromValue(value_0),
       caseRef: _descriptor_0.fromValue(value_0),
-      approvals: _descriptor_11.fromValue(value_0)
+      approvals: _descriptor_4.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_0.toValue(value_0.recordId).concat(_descriptor_0.toValue(value_0.caseRef).concat(_descriptor_11.toValue(value_0.approvals)));
+    return _descriptor_0.toValue(value_0.recordId).concat(_descriptor_0.toValue(value_0.caseRef).concat(_descriptor_4.toValue(value_0.approvals)));
   }
 }
 
@@ -128,21 +128,21 @@ const _descriptor_18 = new __compactRuntime.CompactTypeUnsignedInteger(184467440
 
 class _PledgeState_0 {
   alignment() {
-    return _descriptor_17.alignment().concat(_descriptor_3.alignment().concat(_descriptor_18.alignment().concat(_descriptor_0.alignment().concat(_descriptor_3.alignment().concat(_descriptor_18.alignment().concat(_descriptor_10.alignment()))))));
+    return _descriptor_17.alignment().concat(_descriptor_9.alignment().concat(_descriptor_18.alignment().concat(_descriptor_0.alignment().concat(_descriptor_9.alignment().concat(_descriptor_18.alignment().concat(_descriptor_3.alignment()))))));
   }
   fromValue(value_0) {
     return {
       status: _descriptor_17.fromValue(value_0),
-      holderTag: _descriptor_3.fromValue(value_0),
+      holderTag: _descriptor_9.fromValue(value_0),
       expiry: _descriptor_18.fromValue(value_0),
       recordId: _descriptor_0.fromValue(value_0),
-      payeeTag: _descriptor_3.fromValue(value_0),
+      payeeTag: _descriptor_9.fromValue(value_0),
       amount: _descriptor_18.fromValue(value_0),
-      claimed: _descriptor_10.fromValue(value_0)
+      claimed: _descriptor_3.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_17.toValue(value_0.status).concat(_descriptor_3.toValue(value_0.holderTag).concat(_descriptor_18.toValue(value_0.expiry).concat(_descriptor_0.toValue(value_0.recordId).concat(_descriptor_3.toValue(value_0.payeeTag).concat(_descriptor_18.toValue(value_0.amount).concat(_descriptor_10.toValue(value_0.claimed)))))));
+    return _descriptor_17.toValue(value_0.status).concat(_descriptor_9.toValue(value_0.holderTag).concat(_descriptor_18.toValue(value_0.expiry).concat(_descriptor_0.toValue(value_0.recordId).concat(_descriptor_9.toValue(value_0.payeeTag).concat(_descriptor_18.toValue(value_0.amount).concat(_descriptor_3.toValue(value_0.claimed)))))));
   }
 }
 
@@ -150,24 +150,61 @@ const _descriptor_19 = new _PledgeState_0();
 
 class _Invoice_0 {
   alignment() {
-    return _descriptor_3.alignment().concat(_descriptor_3.alignment().concat(_descriptor_18.alignment().concat(_descriptor_18.alignment().concat(_descriptor_18.alignment().concat(_descriptor_3.alignment())))));
+    return _descriptor_9.alignment().concat(_descriptor_9.alignment().concat(_descriptor_18.alignment().concat(_descriptor_18.alignment().concat(_descriptor_18.alignment().concat(_descriptor_9.alignment())))));
   }
   fromValue(value_0) {
     return {
-      debtorId: _descriptor_3.fromValue(value_0),
-      sellerId: _descriptor_3.fromValue(value_0),
+      debtorId: _descriptor_9.fromValue(value_0),
+      sellerId: _descriptor_9.fromValue(value_0),
       invoiceNo: _descriptor_18.fromValue(value_0),
       amount: _descriptor_18.fromValue(value_0),
       dueDate: _descriptor_18.fromValue(value_0),
-      salt: _descriptor_3.fromValue(value_0)
+      salt: _descriptor_9.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_3.toValue(value_0.debtorId).concat(_descriptor_3.toValue(value_0.sellerId).concat(_descriptor_18.toValue(value_0.invoiceNo).concat(_descriptor_18.toValue(value_0.amount).concat(_descriptor_18.toValue(value_0.dueDate).concat(_descriptor_3.toValue(value_0.salt))))));
+    return _descriptor_9.toValue(value_0.debtorId).concat(_descriptor_9.toValue(value_0.sellerId).concat(_descriptor_18.toValue(value_0.invoiceNo).concat(_descriptor_18.toValue(value_0.amount).concat(_descriptor_18.toValue(value_0.dueDate).concat(_descriptor_9.toValue(value_0.salt))))));
   }
 }
 
 const _descriptor_20 = new _Invoice_0();
+
+class _Certificate_0 {
+  alignment() {
+    return _descriptor_0.alignment().concat(_descriptor_0.alignment().concat(_descriptor_18.alignment().concat(_descriptor_1.alignment().concat(_descriptor_18.alignment().concat(_descriptor_2.alignment())))));
+  }
+  fromValue(value_0) {
+    return {
+      borrowerCommit: _descriptor_0.fromValue(value_0),
+      lenderRef: _descriptor_0.fromValue(value_0),
+      floor: _descriptor_18.fromValue(value_0),
+      count: _descriptor_1.fromValue(value_0),
+      validUntil: _descriptor_18.fromValue(value_0),
+      nullifiers: _descriptor_2.fromValue(value_0)
+    }
+  }
+  toValue(value_0) {
+    return _descriptor_0.toValue(value_0.borrowerCommit).concat(_descriptor_0.toValue(value_0.lenderRef).concat(_descriptor_18.toValue(value_0.floor).concat(_descriptor_1.toValue(value_0.count).concat(_descriptor_18.toValue(value_0.validUntil).concat(_descriptor_2.toValue(value_0.nullifiers))))));
+  }
+}
+
+const _descriptor_21 = new _Certificate_0();
+
+class _MerkleTreeDigest_0 {
+  alignment() {
+    return _descriptor_9.alignment();
+  }
+  fromValue(value_0) {
+    return {
+      field: _descriptor_9.fromValue(value_0)
+    }
+  }
+  toValue(value_0) {
+    return _descriptor_9.toValue(value_0.field);
+  }
+}
+
+const _descriptor_22 = new _MerkleTreeDigest_0();
 
 class _PoolSlot_0 {
   alignment() {
@@ -184,44 +221,7 @@ class _PoolSlot_0 {
   }
 }
 
-const _descriptor_21 = new _PoolSlot_0();
-
-class _Certificate_0 {
-  alignment() {
-    return _descriptor_0.alignment().concat(_descriptor_0.alignment().concat(_descriptor_18.alignment().concat(_descriptor_1.alignment().concat(_descriptor_18.alignment().concat(_descriptor_9.alignment())))));
-  }
-  fromValue(value_0) {
-    return {
-      borrowerCommit: _descriptor_0.fromValue(value_0),
-      lenderRef: _descriptor_0.fromValue(value_0),
-      floor: _descriptor_18.fromValue(value_0),
-      count: _descriptor_1.fromValue(value_0),
-      validUntil: _descriptor_18.fromValue(value_0),
-      nullifiers: _descriptor_9.fromValue(value_0)
-    }
-  }
-  toValue(value_0) {
-    return _descriptor_0.toValue(value_0.borrowerCommit).concat(_descriptor_0.toValue(value_0.lenderRef).concat(_descriptor_18.toValue(value_0.floor).concat(_descriptor_1.toValue(value_0.count).concat(_descriptor_18.toValue(value_0.validUntil).concat(_descriptor_9.toValue(value_0.nullifiers))))));
-  }
-}
-
-const _descriptor_22 = new _Certificate_0();
-
-class _MerkleTreeDigest_0 {
-  alignment() {
-    return _descriptor_3.alignment();
-  }
-  fromValue(value_0) {
-    return {
-      field: _descriptor_3.fromValue(value_0)
-    }
-  }
-  toValue(value_0) {
-    return _descriptor_3.toValue(value_0.field);
-  }
-}
-
-const _descriptor_23 = new _MerkleTreeDigest_0();
+const _descriptor_23 = new _PoolSlot_0();
 
 class _PeerRegistry_0 {
   alignment() {
@@ -256,49 +256,49 @@ class _ContractAddress_0 {
 
 const _descriptor_25 = new _ContractAddress_0();
 
-const _descriptor_26 = new __compactRuntime.CompactTypeVector(4, _descriptor_8);
+const _descriptor_26 = new __compactRuntime.CompactTypeVector(4, _descriptor_9);
 
-const _descriptor_27 = new __compactRuntime.CompactTypeVector(4, _descriptor_3);
+const _descriptor_27 = new __compactRuntime.CompactTypeVector(4, _descriptor_14);
+
+const _descriptor_28 = new __compactRuntime.CompactTypeVector(4, _descriptor_20);
 
 class _MerkleTreePathEntry_0 {
   alignment() {
-    return _descriptor_23.alignment().concat(_descriptor_10.alignment());
+    return _descriptor_22.alignment().concat(_descriptor_3.alignment());
   }
   fromValue(value_0) {
     return {
-      sibling: _descriptor_23.fromValue(value_0),
-      goes_left: _descriptor_10.fromValue(value_0)
+      sibling: _descriptor_22.fromValue(value_0),
+      goes_left: _descriptor_3.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_23.toValue(value_0.sibling).concat(_descriptor_10.toValue(value_0.goes_left));
+    return _descriptor_22.toValue(value_0.sibling).concat(_descriptor_3.toValue(value_0.goes_left));
   }
 }
 
-const _descriptor_28 = new _MerkleTreePathEntry_0();
+const _descriptor_29 = new _MerkleTreePathEntry_0();
 
-const _descriptor_29 = new __compactRuntime.CompactTypeVector(16, _descriptor_28);
+const _descriptor_30 = new __compactRuntime.CompactTypeVector(10, _descriptor_29);
 
 class _MerkleTreePath_0 {
   alignment() {
-    return _descriptor_0.alignment().concat(_descriptor_29.alignment());
+    return _descriptor_0.alignment().concat(_descriptor_30.alignment());
   }
   fromValue(value_0) {
     return {
       leaf: _descriptor_0.fromValue(value_0),
-      path: _descriptor_29.fromValue(value_0)
+      path: _descriptor_30.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_0.toValue(value_0.leaf).concat(_descriptor_29.toValue(value_0.path));
+    return _descriptor_0.toValue(value_0.leaf).concat(_descriptor_30.toValue(value_0.path));
   }
 }
 
-const _descriptor_30 = new _MerkleTreePath_0();
+const _descriptor_31 = new _MerkleTreePath_0();
 
-const _descriptor_31 = new __compactRuntime.CompactTypeVector(4, _descriptor_20);
-
-const _descriptor_32 = new __compactRuntime.CompactTypeVector(10, _descriptor_28);
+const _descriptor_32 = new __compactRuntime.CompactTypeVector(16, _descriptor_29);
 
 class _MerkleTreePath_1 {
   alignment() {
@@ -317,26 +317,26 @@ class _MerkleTreePath_1 {
 
 const _descriptor_33 = new _MerkleTreePath_1();
 
-const _descriptor_34 = __compactRuntime.CompactTypeSecp256k1Point;
-
-const _descriptor_35 = __compactRuntime.CompactTypeSecp256k1Scalar;
+const _descriptor_34 = __compactRuntime.CompactTypeSecp256k1Scalar;
 
 class _Secp256k1EcdsaSignature_0 {
   alignment() {
-    return _descriptor_35.alignment().concat(_descriptor_35.alignment());
+    return _descriptor_34.alignment().concat(_descriptor_34.alignment());
   }
   fromValue(value_0) {
     return {
-      r: _descriptor_35.fromValue(value_0),
-      s: _descriptor_35.fromValue(value_0)
+      r: _descriptor_34.fromValue(value_0),
+      s: _descriptor_34.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_35.toValue(value_0.r).concat(_descriptor_35.toValue(value_0.s));
+    return _descriptor_34.toValue(value_0.r).concat(_descriptor_34.toValue(value_0.s));
   }
 }
 
-const _descriptor_36 = new _Secp256k1EcdsaSignature_0();
+const _descriptor_35 = new _Secp256k1EcdsaSignature_0();
+
+const _descriptor_36 = __compactRuntime.CompactTypeSecp256k1Point;
 
 const _descriptor_37 = new __compactRuntime.CompactTypeVector(4, _descriptor_18);
 
@@ -346,118 +346,82 @@ const _descriptor_39 = __compactRuntime.CompactTypeSecp256k1Base;
 
 class _AckStatement_0 {
   alignment() {
-    return _descriptor_0.alignment().concat(_descriptor_3.alignment().concat(_descriptor_18.alignment().concat(_descriptor_18.alignment().concat(_descriptor_18.alignment()))));
+    return _descriptor_0.alignment().concat(_descriptor_9.alignment().concat(_descriptor_18.alignment().concat(_descriptor_18.alignment().concat(_descriptor_18.alignment()))));
   }
   fromValue(value_0) {
     return {
       domain: _descriptor_0.fromValue(value_0),
-      sellerId: _descriptor_3.fromValue(value_0),
+      sellerId: _descriptor_9.fromValue(value_0),
       invoiceNo: _descriptor_18.fromValue(value_0),
       amount: _descriptor_18.fromValue(value_0),
       dueDate: _descriptor_18.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_0.toValue(value_0.domain).concat(_descriptor_3.toValue(value_0.sellerId).concat(_descriptor_18.toValue(value_0.invoiceNo).concat(_descriptor_18.toValue(value_0.amount).concat(_descriptor_18.toValue(value_0.dueDate)))));
+    return _descriptor_0.toValue(value_0.domain).concat(_descriptor_9.toValue(value_0.sellerId).concat(_descriptor_18.toValue(value_0.invoiceNo).concat(_descriptor_18.toValue(value_0.amount).concat(_descriptor_18.toValue(value_0.dueDate)))));
   }
 }
 
 const _descriptor_40 = new _AckStatement_0();
 
+const _descriptor_41 = new __compactRuntime.CompactTypeVector(3, _descriptor_0);
+
+const _descriptor_42 = new __compactRuntime.CompactTypeVector(2, _descriptor_0);
+
 class _AckNullifierPreimage_0 {
   alignment() {
-    return _descriptor_0.alignment().concat(_descriptor_0.alignment().concat(_descriptor_3.alignment().concat(_descriptor_18.alignment())));
+    return _descriptor_0.alignment().concat(_descriptor_0.alignment().concat(_descriptor_9.alignment().concat(_descriptor_18.alignment())));
   }
   fromValue(value_0) {
     return {
       domain: _descriptor_0.fromValue(value_0),
       sk: _descriptor_0.fromValue(value_0),
-      sellerId: _descriptor_3.fromValue(value_0),
+      sellerId: _descriptor_9.fromValue(value_0),
       invoiceNo: _descriptor_18.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_0.toValue(value_0.domain).concat(_descriptor_0.toValue(value_0.sk).concat(_descriptor_3.toValue(value_0.sellerId).concat(_descriptor_18.toValue(value_0.invoiceNo))));
+    return _descriptor_0.toValue(value_0.domain).concat(_descriptor_0.toValue(value_0.sk).concat(_descriptor_9.toValue(value_0.sellerId).concat(_descriptor_18.toValue(value_0.invoiceNo))));
   }
 }
 
-const _descriptor_41 = new _AckNullifierPreimage_0();
-
-const _descriptor_42 = new __compactRuntime.CompactTypeVector(3, _descriptor_0);
-
-class _PayeeTagPreimage_0 {
-  alignment() {
-    return _descriptor_0.alignment().concat(_descriptor_3.alignment().concat(_descriptor_0.alignment()));
-  }
-  fromValue(value_0) {
-    return {
-      domain: _descriptor_0.fromValue(value_0),
-      sellerId: _descriptor_3.fromValue(value_0),
-      n: _descriptor_0.fromValue(value_0)
-    }
-  }
-  toValue(value_0) {
-    return _descriptor_0.toValue(value_0.domain).concat(_descriptor_3.toValue(value_0.sellerId).concat(_descriptor_0.toValue(value_0.n)));
-  }
-}
-
-const _descriptor_43 = new _PayeeTagPreimage_0();
-
-const _descriptor_44 = new __compactRuntime.CompactTypeVector(2, _descriptor_0);
-
-class _FingerprintPreimage_0 {
-  alignment() {
-    return _descriptor_0.alignment().concat(_descriptor_20.alignment());
-  }
-  fromValue(value_0) {
-    return {
-      domain: _descriptor_0.fromValue(value_0),
-      inv: _descriptor_20.fromValue(value_0)
-    }
-  }
-  toValue(value_0) {
-    return _descriptor_0.toValue(value_0.domain).concat(_descriptor_20.toValue(value_0.inv));
-  }
-}
-
-const _descriptor_45 = new _FingerprintPreimage_0();
+const _descriptor_43 = new _AckNullifierPreimage_0();
 
 class _BorrowerPreimage_0 {
   alignment() {
-    return _descriptor_0.alignment().concat(_descriptor_3.alignment().concat(_descriptor_0.alignment()));
+    return _descriptor_0.alignment().concat(_descriptor_9.alignment().concat(_descriptor_0.alignment()));
   }
   fromValue(value_0) {
     return {
       domain: _descriptor_0.fromValue(value_0),
-      sellerId: _descriptor_3.fromValue(value_0),
+      sellerId: _descriptor_9.fromValue(value_0),
       nonce: _descriptor_0.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_0.toValue(value_0.domain).concat(_descriptor_3.toValue(value_0.sellerId).concat(_descriptor_0.toValue(value_0.nonce)));
+    return _descriptor_0.toValue(value_0.domain).concat(_descriptor_9.toValue(value_0.sellerId).concat(_descriptor_0.toValue(value_0.nonce)));
   }
 }
 
-const _descriptor_46 = new _BorrowerPreimage_0();
+const _descriptor_44 = new _BorrowerPreimage_0();
 
-class _RecordIdPreimage_0 {
+class _PayeeTagPreimage_0 {
   alignment() {
-    return _descriptor_0.alignment().concat(_descriptor_0.alignment().concat(_descriptor_3.alignment().concat(_descriptor_3.alignment())));
+    return _descriptor_0.alignment().concat(_descriptor_9.alignment().concat(_descriptor_0.alignment()));
   }
   fromValue(value_0) {
     return {
       domain: _descriptor_0.fromValue(value_0),
-      n: _descriptor_0.fromValue(value_0),
-      ex: _descriptor_3.fromValue(value_0),
-      ey: _descriptor_3.fromValue(value_0)
+      sellerId: _descriptor_9.fromValue(value_0),
+      n: _descriptor_0.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_0.toValue(value_0.domain).concat(_descriptor_0.toValue(value_0.n).concat(_descriptor_3.toValue(value_0.ex).concat(_descriptor_3.toValue(value_0.ey))));
+    return _descriptor_0.toValue(value_0.domain).concat(_descriptor_9.toValue(value_0.sellerId).concat(_descriptor_0.toValue(value_0.n)));
   }
 }
 
-const _descriptor_47 = new _RecordIdPreimage_0();
+const _descriptor_45 = new _PayeeTagPreimage_0();
 
 class _ShareKeyPreimage_0 {
   alignment() {
@@ -475,26 +439,81 @@ class _ShareKeyPreimage_0 {
   }
 }
 
-const _descriptor_48 = new _ShareKeyPreimage_0();
+const _descriptor_46 = new _ShareKeyPreimage_0();
 
-const _descriptor_49 = new __compactRuntime.CompactTypeBytes(6);
-
-class _LeafPreimage_0 {
+class _FingerprintPreimage_0 {
   alignment() {
-    return _descriptor_49.alignment().concat(_descriptor_0.alignment());
+    return _descriptor_0.alignment().concat(_descriptor_20.alignment());
   }
   fromValue(value_0) {
     return {
-      domain_sep: _descriptor_49.fromValue(value_0),
+      domain: _descriptor_0.fromValue(value_0),
+      inv: _descriptor_20.fromValue(value_0)
+    }
+  }
+  toValue(value_0) {
+    return _descriptor_0.toValue(value_0.domain).concat(_descriptor_20.toValue(value_0.inv));
+  }
+}
+
+const _descriptor_47 = new _FingerprintPreimage_0();
+
+class _AckKeyNullifierPreimage_0 {
+  alignment() {
+    return _descriptor_0.alignment().concat(_descriptor_0.alignment().concat(_descriptor_0.alignment().concat(_descriptor_18.alignment())));
+  }
+  fromValue(value_0) {
+    return {
+      domain: _descriptor_0.fromValue(value_0),
+      sk: _descriptor_0.fromValue(value_0),
+      pkHash: _descriptor_0.fromValue(value_0),
+      invoiceNo: _descriptor_18.fromValue(value_0)
+    }
+  }
+  toValue(value_0) {
+    return _descriptor_0.toValue(value_0.domain).concat(_descriptor_0.toValue(value_0.sk).concat(_descriptor_0.toValue(value_0.pkHash).concat(_descriptor_18.toValue(value_0.invoiceNo))));
+  }
+}
+
+const _descriptor_48 = new _AckKeyNullifierPreimage_0();
+
+class _RecordIdPreimage_0 {
+  alignment() {
+    return _descriptor_0.alignment().concat(_descriptor_0.alignment().concat(_descriptor_9.alignment().concat(_descriptor_9.alignment())));
+  }
+  fromValue(value_0) {
+    return {
+      domain: _descriptor_0.fromValue(value_0),
+      n: _descriptor_0.fromValue(value_0),
+      ex: _descriptor_9.fromValue(value_0),
+      ey: _descriptor_9.fromValue(value_0)
+    }
+  }
+  toValue(value_0) {
+    return _descriptor_0.toValue(value_0.domain).concat(_descriptor_0.toValue(value_0.n).concat(_descriptor_9.toValue(value_0.ex).concat(_descriptor_9.toValue(value_0.ey))));
+  }
+}
+
+const _descriptor_49 = new _RecordIdPreimage_0();
+
+const _descriptor_50 = new __compactRuntime.CompactTypeBytes(6);
+
+class _LeafPreimage_0 {
+  alignment() {
+    return _descriptor_50.alignment().concat(_descriptor_0.alignment());
+  }
+  fromValue(value_0) {
+    return {
+      domain_sep: _descriptor_50.fromValue(value_0),
       data: _descriptor_0.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_49.toValue(value_0.domain_sep).concat(_descriptor_0.toValue(value_0.data));
+    return _descriptor_50.toValue(value_0.domain_sep).concat(_descriptor_0.toValue(value_0.data));
   }
 }
 
-const _descriptor_50 = new _LeafPreimage_0();
+const _descriptor_51 = new _LeafPreimage_0();
 
 class _CaseShareKeyPreimage_0 {
   alignment() {
@@ -513,66 +532,66 @@ class _CaseShareKeyPreimage_0 {
   }
 }
 
-const _descriptor_51 = new _CaseShareKeyPreimage_0();
+const _descriptor_52 = new _CaseShareKeyPreimage_0();
 
-const _descriptor_52 = new __compactRuntime.CompactTypeVector(3, _descriptor_3);
+const _descriptor_53 = new __compactRuntime.CompactTypeVector(3, _descriptor_9);
 
 class _Either_0 {
   alignment() {
-    return _descriptor_10.alignment().concat(_descriptor_0.alignment().concat(_descriptor_0.alignment()));
+    return _descriptor_3.alignment().concat(_descriptor_0.alignment().concat(_descriptor_0.alignment()));
   }
   fromValue(value_0) {
     return {
-      is_left: _descriptor_10.fromValue(value_0),
+      is_left: _descriptor_3.fromValue(value_0),
       left: _descriptor_0.fromValue(value_0),
       right: _descriptor_0.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_10.toValue(value_0.is_left).concat(_descriptor_0.toValue(value_0.left).concat(_descriptor_0.toValue(value_0.right)));
+    return _descriptor_3.toValue(value_0.is_left).concat(_descriptor_0.toValue(value_0.left).concat(_descriptor_0.toValue(value_0.right)));
   }
 }
 
-const _descriptor_53 = new _Either_0();
+const _descriptor_54 = new _Either_0();
 
-const _descriptor_54 = new __compactRuntime.CompactTypeUnsignedInteger(340282366920938463463374607431768211455n, 16);
+const _descriptor_55 = new __compactRuntime.CompactTypeUnsignedInteger(340282366920938463463374607431768211455n, 16);
 
 class _Either_1 {
   alignment() {
-    return _descriptor_10.alignment().concat(_descriptor_25.alignment().concat(_descriptor_16.alignment()));
+    return _descriptor_3.alignment().concat(_descriptor_25.alignment().concat(_descriptor_16.alignment()));
   }
   fromValue(value_0) {
     return {
-      is_left: _descriptor_10.fromValue(value_0),
+      is_left: _descriptor_3.fromValue(value_0),
       left: _descriptor_25.fromValue(value_0),
       right: _descriptor_16.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_10.toValue(value_0.is_left).concat(_descriptor_25.toValue(value_0.left).concat(_descriptor_16.toValue(value_0.right)));
+    return _descriptor_3.toValue(value_0.is_left).concat(_descriptor_25.toValue(value_0.left).concat(_descriptor_16.toValue(value_0.right)));
   }
 }
 
-const _descriptor_55 = new _Either_1();
+const _descriptor_56 = new _Either_1();
 
 class _Maybe_0 {
   alignment() {
-    return _descriptor_10.alignment().concat(_descriptor_55.alignment());
+    return _descriptor_3.alignment().concat(_descriptor_56.alignment());
   }
   fromValue(value_0) {
     return {
-      is_some: _descriptor_10.fromValue(value_0),
-      value: _descriptor_55.fromValue(value_0)
+      is_some: _descriptor_3.fromValue(value_0),
+      value: _descriptor_56.fromValue(value_0)
     }
   }
   toValue(value_0) {
-    return _descriptor_10.toValue(value_0.is_some).concat(_descriptor_55.toValue(value_0.value));
+    return _descriptor_3.toValue(value_0.is_some).concat(_descriptor_56.toValue(value_0.value));
   }
 }
 
-const _descriptor_56 = new _Maybe_0();
+const _descriptor_57 = new _Maybe_0();
 
-const _descriptor_57 = new __compactRuntime.CompactTypeUnsignedInteger(4294967295n, 4);
+const _descriptor_58 = new __compactRuntime.CompactTypeUnsignedInteger(4294967295n, 4);
 
 export class Contract {
   witnesses;
@@ -915,29 +934,29 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('offer',
                                      'argument 1 (as invoked from Typescript)',
-                                     'stock-and-foil.compact line 273 char 1',
+                                     'stock-and-foil.compact line 280 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(typeof(holderTag_0) === 'bigint' && holderTag_0 >= 0 && holderTag_0 <= __compactRuntime.MAX_FIELD)) {
           __compactRuntime.typeError('offer',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 273 char 1',
+                                     'stock-and-foil.compact line 280 char 1',
                                      'Field',
                                      holderTag_0)
         }
         if (!(typeof(expiry_0) === 'bigint' && expiry_0 >= 0n && expiry_0 <= 18446744073709551615n)) {
           __compactRuntime.typeError('offer',
                                      'argument 2 (argument 3 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 273 char 1',
+                                     'stock-and-foil.compact line 280 char 1',
                                      'Uint<0..18446744073709551616>',
                                      expiry_0)
         }
         const context = __compactRuntime.copyCircuitContext(contextOrig_0);
         const partialProofData = {
           input: {
-            value: _descriptor_3.toValue(holderTag_0).concat(_descriptor_18.toValue(expiry_0)),
-            alignment: _descriptor_3.alignment().concat(_descriptor_18.alignment())
+            value: _descriptor_9.toValue(holderTag_0).concat(_descriptor_18.toValue(expiry_0)),
+            alignment: _descriptor_9.alignment().concat(_descriptor_18.alignment())
           },
           output: undefined,
           publicTranscript: [],
@@ -960,14 +979,14 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('accept',
                                      'argument 1 (as invoked from Typescript)',
-                                     'stock-and-foil.compact line 316 char 1',
+                                     'stock-and-foil.compact line 323 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(n_0.buffer instanceof ArrayBuffer && n_0.BYTES_PER_ELEMENT === 1 && n_0.length === 32)) {
           __compactRuntime.typeError('accept',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 316 char 1',
+                                     'stock-and-foil.compact line 323 char 1',
                                      'Bytes<32>',
                                      n_0)
         }
@@ -996,29 +1015,29 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('acceptBatch',
                                      'argument 1 (as invoked from Typescript)',
-                                     'stock-and-foil.compact line 333 char 1',
+                                     'stock-and-foil.compact line 340 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(Array.isArray(ns_0) && ns_0.length === 4 && ns_0.every((t) => t.buffer instanceof ArrayBuffer && t.BYTES_PER_ELEMENT === 1 && t.length === 32))) {
           __compactRuntime.typeError('acceptBatch',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 333 char 1',
+                                     'stock-and-foil.compact line 340 char 1',
                                      'Vector<4, Bytes<32>>',
                                      ns_0)
         }
         if (!(Array.isArray(used_0) && used_0.length === 4 && used_0.every((t) => typeof(t) === 'boolean'))) {
           __compactRuntime.typeError('acceptBatch',
                                      'argument 2 (argument 3 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 333 char 1',
+                                     'stock-and-foil.compact line 340 char 1',
                                      'Vector<4, Boolean>',
                                      used_0)
         }
         const context = __compactRuntime.copyCircuitContext(contextOrig_0);
         const partialProofData = {
           input: {
-            value: _descriptor_9.toValue(ns_0).concat(_descriptor_14.toValue(used_0)),
-            alignment: _descriptor_9.alignment().concat(_descriptor_14.alignment())
+            value: _descriptor_2.toValue(ns_0).concat(_descriptor_8.toValue(used_0)),
+            alignment: _descriptor_2.alignment().concat(_descriptor_8.alignment())
           },
           output: undefined,
           publicTranscript: [],
@@ -1041,14 +1060,14 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('release',
                                      'argument 1 (as invoked from Typescript)',
-                                     'stock-and-foil.compact line 342 char 1',
+                                     'stock-and-foil.compact line 349 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(n_0.buffer instanceof ArrayBuffer && n_0.BYTES_PER_ELEMENT === 1 && n_0.length === 32)) {
           __compactRuntime.typeError('release',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 342 char 1',
+                                     'stock-and-foil.compact line 349 char 1',
                                      'Bytes<32>',
                                      n_0)
         }
@@ -1079,35 +1098,35 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('certifyBorrowingBase',
                                      'argument 1 (as invoked from Typescript)',
-                                     'stock-and-foil.compact line 396 char 1',
+                                     'stock-and-foil.compact line 403 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(lenderRef_0.buffer instanceof ArrayBuffer && lenderRef_0.BYTES_PER_ELEMENT === 1 && lenderRef_0.length === 32)) {
           __compactRuntime.typeError('certifyBorrowingBase',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 396 char 1',
+                                     'stock-and-foil.compact line 403 char 1',
                                      'Bytes<32>',
                                      lenderRef_0)
         }
         if (!(lenderNonce_0.buffer instanceof ArrayBuffer && lenderNonce_0.BYTES_PER_ELEMENT === 1 && lenderNonce_0.length === 32)) {
           __compactRuntime.typeError('certifyBorrowingBase',
                                      'argument 2 (argument 3 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 396 char 1',
+                                     'stock-and-foil.compact line 403 char 1',
                                      'Bytes<32>',
                                      lenderNonce_0)
         }
         if (!(typeof(floor_0) === 'bigint' && floor_0 >= 0n && floor_0 <= 18446744073709551615n)) {
           __compactRuntime.typeError('certifyBorrowingBase',
                                      'argument 3 (argument 4 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 396 char 1',
+                                     'stock-and-foil.compact line 403 char 1',
                                      'Uint<0..18446744073709551616>',
                                      floor_0)
         }
         if (!(typeof(validUntil_0) === 'bigint' && validUntil_0 >= 0n && validUntil_0 <= 18446744073709551615n)) {
           __compactRuntime.typeError('certifyBorrowingBase',
                                      'argument 4 (argument 5 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 396 char 1',
+                                     'stock-and-foil.compact line 403 char 1',
                                      'Uint<0..18446744073709551616>',
                                      validUntil_0)
         }
@@ -1139,7 +1158,7 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('payInvoice',
                                      'argument 1 (as invoked from Typescript)',
-                                     'stock-and-foil.compact line 440 char 1',
+                                     'stock-and-foil.compact line 447 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
@@ -1155,6 +1174,30 @@ export class Contract {
         __compactRuntime.finalizeCallProofData(context, partialProofData);
         return { result: result_0, context: context, gasCost: context.callContext.currentGasCost };
       },
+      settleInvoice: async (...args_1) => {
+        if (args_1.length !== 1) {
+          throw new __compactRuntime.CompactError(`settleInvoice: expected 1 argument (as invoked from Typescript), received ${args_1.length}`);
+        }
+        const contextOrig_0 = args_1[0];
+        if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
+          __compactRuntime.typeError('settleInvoice',
+                                     'argument 1 (as invoked from Typescript)',
+                                     'stock-and-foil.compact line 469 char 1',
+                                     'CircuitContext',
+                                     contextOrig_0)
+        }
+        const context = __compactRuntime.copyCircuitContext(contextOrig_0);
+        const partialProofData = {
+          input: { value: [], alignment: [] },
+          output: undefined,
+          publicTranscript: [],
+          privateTranscriptOutputs: []
+        };
+        const result_0 = await this._settleInvoice_0(context, partialProofData);
+        partialProofData.output = { value: [], alignment: [] };
+        __compactRuntime.finalizeCallProofData(context, partialProofData);
+        return { result: result_0, context: context, gasCost: context.callContext.currentGasCost };
+      },
       claimAsHolder: async (...args_1) => {
         if (args_1.length !== 3) {
           throw new __compactRuntime.CompactError(`claimAsHolder: expected 3 arguments (as invoked from Typescript), received ${args_1.length}`);
@@ -1165,21 +1208,21 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('claimAsHolder',
                                      'argument 1 (as invoked from Typescript)',
-                                     'stock-and-foil.compact line 482 char 1',
+                                     'stock-and-foil.compact line 512 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(n_0.buffer instanceof ArrayBuffer && n_0.BYTES_PER_ELEMENT === 1 && n_0.length === 32)) {
           __compactRuntime.typeError('claimAsHolder',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 482 char 1',
+                                     'stock-and-foil.compact line 512 char 1',
                                      'Bytes<32>',
                                      n_0)
         }
         if (!(typeof(to_0) === 'object' && to_0.bytes.buffer instanceof ArrayBuffer && to_0.bytes.BYTES_PER_ELEMENT === 1 && to_0.bytes.length === 32)) {
           __compactRuntime.typeError('claimAsHolder',
                                      'argument 2 (argument 3 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 482 char 1',
+                                     'stock-and-foil.compact line 512 char 1',
                                      'struct UserAddress<bytes: Bytes<32>>',
                                      to_0)
         }
@@ -1211,21 +1254,21 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('claimAsSeller',
                                      'argument 1 (as invoked from Typescript)',
-                                     'stock-and-foil.compact line 486 char 1',
+                                     'stock-and-foil.compact line 516 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(n_0.buffer instanceof ArrayBuffer && n_0.BYTES_PER_ELEMENT === 1 && n_0.length === 32)) {
           __compactRuntime.typeError('claimAsSeller',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 486 char 1',
+                                     'stock-and-foil.compact line 516 char 1',
                                      'Bytes<32>',
                                      n_0)
         }
         if (!(typeof(to_0) === 'object' && to_0.bytes.buffer instanceof ArrayBuffer && to_0.bytes.BYTES_PER_ELEMENT === 1 && to_0.bytes.length === 32)) {
           __compactRuntime.typeError('claimAsSeller',
                                      'argument 2 (argument 3 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 486 char 1',
+                                     'stock-and-foil.compact line 516 char 1',
                                      'struct UserAddress<bytes: Bytes<32>>',
                                      to_0)
         }
@@ -1257,21 +1300,21 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('requestDisclosure',
                                      'argument 1 (as invoked from Typescript)',
-                                     'stock-and-foil.compact line 504 char 1',
+                                     'stock-and-foil.compact line 534 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(recordId_0.buffer instanceof ArrayBuffer && recordId_0.BYTES_PER_ELEMENT === 1 && recordId_0.length === 32)) {
           __compactRuntime.typeError('requestDisclosure',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 504 char 1',
+                                     'stock-and-foil.compact line 534 char 1',
                                      'Bytes<32>',
                                      recordId_0)
         }
         if (!(caseRef_0.buffer instanceof ArrayBuffer && caseRef_0.BYTES_PER_ELEMENT === 1 && caseRef_0.length === 32)) {
           __compactRuntime.typeError('requestDisclosure',
                                      'argument 2 (argument 3 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 504 char 1',
+                                     'stock-and-foil.compact line 534 char 1',
                                      'Bytes<32>',
                                      caseRef_0)
         }
@@ -1303,21 +1346,21 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('approveDisclosure',
                                      'argument 1 (as invoked from Typescript)',
-                                     'stock-and-foil.compact line 515 char 1',
+                                     'stock-and-foil.compact line 545 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(requestId_0.buffer instanceof ArrayBuffer && requestId_0.BYTES_PER_ELEMENT === 1 && requestId_0.length === 32)) {
           __compactRuntime.typeError('approveDisclosure',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 515 char 1',
+                                     'stock-and-foil.compact line 545 char 1',
                                      'Bytes<32>',
                                      requestId_0)
         }
         if (!(typeof(index_0) === 'bigint' && index_0 >= 0n && index_0 <= 255n)) {
           __compactRuntime.typeError('approveDisclosure',
                                      'argument 2 (argument 3 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 515 char 1',
+                                     'stock-and-foil.compact line 545 char 1',
                                      'Uint<0..256>',
                                      index_0)
         }
@@ -1350,36 +1393,36 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('openCase',
                                      'argument 1 (as invoked from Typescript)',
-                                     'stock-and-foil.compact line 569 char 1',
+                                     'stock-and-foil.compact line 599 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(caseRef_0.buffer instanceof ArrayBuffer && caseRef_0.BYTES_PER_ELEMENT === 1 && caseRef_0.length === 32)) {
           __compactRuntime.typeError('openCase',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 569 char 1',
+                                     'stock-and-foil.compact line 599 char 1',
                                      'Bytes<32>',
                                      caseRef_0)
         }
         if (!(Array.isArray(recordIds_0) && recordIds_0.length === 4 && recordIds_0.every((t) => t.buffer instanceof ArrayBuffer && t.BYTES_PER_ELEMENT === 1 && t.length === 32))) {
           __compactRuntime.typeError('openCase',
                                      'argument 2 (argument 3 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 569 char 1',
+                                     'stock-and-foil.compact line 599 char 1',
                                      'Vector<4, Bytes<32>>',
                                      recordIds_0)
         }
         if (!(Array.isArray(used_0) && used_0.length === 4 && used_0.every((t) => typeof(t) === 'boolean'))) {
           __compactRuntime.typeError('openCase',
                                      'argument 3 (argument 4 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 569 char 1',
+                                     'stock-and-foil.compact line 599 char 1',
                                      'Vector<4, Boolean>',
                                      used_0)
         }
         const context = __compactRuntime.copyCircuitContext(contextOrig_0);
         const partialProofData = {
           input: {
-            value: _descriptor_0.toValue(caseRef_0).concat(_descriptor_9.toValue(recordIds_0).concat(_descriptor_14.toValue(used_0))),
-            alignment: _descriptor_0.alignment().concat(_descriptor_9.alignment().concat(_descriptor_14.alignment()))
+            value: _descriptor_0.toValue(caseRef_0).concat(_descriptor_2.toValue(recordIds_0).concat(_descriptor_8.toValue(used_0))),
+            alignment: _descriptor_0.alignment().concat(_descriptor_2.alignment().concat(_descriptor_8.alignment()))
           },
           output: undefined,
           publicTranscript: [],
@@ -1404,21 +1447,21 @@ export class Contract {
         if (!(typeof(contextOrig_0) === 'object' && contextOrig_0.callContext.currentQueryContext != undefined)) {
           __compactRuntime.typeError('approveCase',
                                      'argument 1 (as invoked from Typescript)',
-                                     'stock-and-foil.compact line 604 char 1',
+                                     'stock-and-foil.compact line 634 char 1',
                                      'CircuitContext',
                                      contextOrig_0)
         }
         if (!(caseRef_0.buffer instanceof ArrayBuffer && caseRef_0.BYTES_PER_ELEMENT === 1 && caseRef_0.length === 32)) {
           __compactRuntime.typeError('approveCase',
                                      'argument 1 (argument 2 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 604 char 1',
+                                     'stock-and-foil.compact line 634 char 1',
                                      'Bytes<32>',
                                      caseRef_0)
         }
         if (!(typeof(index_0) === 'bigint' && index_0 >= 0n && index_0 <= 255n)) {
           __compactRuntime.typeError('approveCase',
                                      'argument 2 (argument 3 as invoked from Typescript)',
-                                     'stock-and-foil.compact line 604 char 1',
+                                     'stock-and-foil.compact line 634 char 1',
                                      'Uint<0..256>',
                                      index_0)
         }
@@ -1453,6 +1496,7 @@ export class Contract {
       release: this.circuits.release,
       certifyBorrowingBase: this.circuits.certifyBorrowingBase,
       payInvoice: this.circuits.payInvoice,
+      settleInvoice: this.circuits.settleInvoice,
       claimAsHolder: this.circuits.claimAsHolder,
       claimAsSeller: this.circuits.claimAsSeller,
       requestDisclosure: this.circuits.requestDisclosure,
@@ -1472,6 +1516,7 @@ export class Contract {
       release: this.circuits.release,
       certifyBorrowingBase: this.circuits.certifyBorrowingBase,
       payInvoice: this.circuits.payInvoice,
+      settleInvoice: this.circuits.settleInvoice,
       claimAsHolder: this.circuits.claimAsHolder,
       claimAsSeller: this.circuits.claimAsSeller,
       requestDisclosure: this.circuits.requestDisclosure,
@@ -1572,6 +1617,7 @@ export class Contract {
     state_0.setOperation('release', new __compactRuntime.ContractOperation());
     state_0.setOperation('certifyBorrowingBase', new __compactRuntime.ContractOperation());
     state_0.setOperation('payInvoice', new __compactRuntime.ContractOperation());
+    state_0.setOperation('settleInvoice', new __compactRuntime.ContractOperation());
     state_0.setOperation('claimAsHolder', new __compactRuntime.ContractOperation());
     state_0.setOperation('claimAsSeller', new __compactRuntime.ContractOperation());
     state_0.setOperation('requestDisclosure', new __compactRuntime.ContractOperation());
@@ -1615,8 +1661,8 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_1.toValue(1n),
                                                                                               alignment: _descriptor_1.alignment() }).encode() } },
                                        { push: { storage: true,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_2.toValue(({x: 0n, y: 1n})),
-                                                                                              alignment: _descriptor_2.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_6.toValue(({x: 0n, y: 1n})),
+                                                                                              alignment: _descriptor_6.alignment() }).encode() } },
                                        { ins: { cached: false, n: 1 } },
                                        { ins: { cached: true, n: 1 } }]);
     __compactRuntime.queryLedgerState(context,
@@ -1632,8 +1678,8 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_1.toValue(0n),
                                                                                               alignment: _descriptor_1.alignment() }).encode() } },
                                        { push: { storage: true,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_13.toValue(new Array(3).fill(({x: 0n, y: 1n}))),
-                                                                                              alignment: _descriptor_13.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_7.toValue(new Array(3).fill(({x: 0n, y: 1n}))),
+                                                                                              alignment: _descriptor_7.alignment() }).encode() } },
                                        { ins: { cached: false, n: 1 } },
                                        { ins: { cached: true, n: 1 } }]);
     __compactRuntime.queryLedgerState(context,
@@ -1666,8 +1712,8 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_1.toValue(2n),
                                                                                               alignment: _descriptor_1.alignment() }).encode() } },
                                        { push: { storage: true,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_2.toValue(({x: 0n, y: 1n})),
-                                                                                              alignment: _descriptor_2.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_6.toValue(({x: 0n, y: 1n})),
+                                                                                              alignment: _descriptor_6.alignment() }).encode() } },
                                        { ins: { cached: false, n: 1 } },
                                        { ins: { cached: true, n: 1 } }]);
     __compactRuntime.queryLedgerState(context,
@@ -2018,8 +2064,8 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_1.toValue(1n),
                                                                                               alignment: _descriptor_1.alignment() }).encode() } },
                                        { push: { storage: true,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_2.toValue(dPk_0),
-                                                                                              alignment: _descriptor_2.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_6.toValue(dPk_0),
+                                                                                              alignment: _descriptor_6.alignment() }).encode() } },
                                        { ins: { cached: false, n: 1 } },
                                        { ins: { cached: true, n: 1 } }]);
     __compactRuntime.queryLedgerState(context,
@@ -2035,8 +2081,8 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_1.toValue(0n),
                                                                                               alignment: _descriptor_1.alignment() }).encode() } },
                                        { push: { storage: true,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_13.toValue(kPks_0),
-                                                                                              alignment: _descriptor_13.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_7.toValue(kPks_0),
+                                                                                              alignment: _descriptor_7.alignment() }).encode() } },
                                        { ins: { cached: false, n: 1 } },
                                        { ins: { cached: true, n: 1 } }]);
     const tmp_0 = 2n;
@@ -2070,8 +2116,8 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_1.toValue(2n),
                                                                                               alignment: _descriptor_1.alignment() }).encode() } },
                                        { push: { storage: true,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_2.toValue(aPk_0),
-                                                                                              alignment: _descriptor_2.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_6.toValue(aPk_0),
+                                                                                              alignment: _descriptor_6.alignment() }).encode() } },
                                        { ins: { cached: false, n: 1 } },
                                        { ins: { cached: true, n: 1 } }]);
     __compactRuntime.queryLedgerState(context,
@@ -2132,22 +2178,22 @@ export class Contract {
     return this._transientHash_0([left_0, right_0]);
   }
   async _blockTimeLt_0(context, partialProofData, time_0) {
-    return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                      partialProofData,
-                                                                      [
-                                                                       { dup: { n: 2 } },
-                                                                       { idx: { cached: true,
-                                                                                pushPath: false,
-                                                                                path: [
-                                                                                       { tag: 'value',
-                                                                                         value: { value: _descriptor_1.toValue(2n),
-                                                                                                  alignment: _descriptor_1.alignment() } }] } },
-                                                                       { push: { storage: false,
-                                                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(time_0),
-                                                                                                                              alignment: _descriptor_18.alignment() }).encode() } },
-                                                                       'lt',
-                                                                       { popeq: { cached: true,
-                                                                                  result: undefined } }]).value);
+    return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                     partialProofData,
+                                                                     [
+                                                                      { dup: { n: 2 } },
+                                                                      { idx: { cached: true,
+                                                                               pushPath: false,
+                                                                               path: [
+                                                                                      { tag: 'value',
+                                                                                        value: { value: _descriptor_1.toValue(2n),
+                                                                                                 alignment: _descriptor_1.alignment() } }] } },
+                                                                      { push: { storage: false,
+                                                                                value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(time_0),
+                                                                                                                             alignment: _descriptor_18.alignment() }).encode() } },
+                                                                      'lt',
+                                                                      { popeq: { cached: true,
+                                                                                 result: undefined } }]).value);
   }
   async _blockTimeGte_0(context, partialProofData, time_0) {
     return !await this._blockTimeLt_0(context, partialProofData, time_0);
@@ -2170,14 +2216,14 @@ export class Contract {
                                                          value: { value: _descriptor_1.toValue(7n),
                                                                   alignment: _descriptor_1.alignment() } }] } },
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_53.toValue(tmp_0),
-                                                                                              alignment: _descriptor_53.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_54.toValue(tmp_0),
+                                                                                              alignment: _descriptor_54.alignment() }).encode() } },
                                        { dup: { n: 1 } },
                                        { dup: { n: 1 } },
                                        'member',
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_54.toValue(amount_0),
-                                                                                              alignment: _descriptor_54.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_55.toValue(amount_0),
+                                                                                              alignment: _descriptor_55.alignment() }).encode() } },
                                        { swap: { n: 0 } },
                                        'neg',
                                        { branch: { skip: 4 } },
@@ -2202,17 +2248,17 @@ export class Contract {
                                                                   alignment: _descriptor_1.alignment() } }] } },
                                        { push: { storage: false,
                                                  value: __compactRuntime.StateValue.newCell(__compactRuntime.alignedConcat(
-                                                                                              { value: _descriptor_53.toValue(tmp_1),
-                                                                                                alignment: _descriptor_53.alignment() },
-                                                                                              { value: _descriptor_55.toValue(recipient_0),
-                                                                                                alignment: _descriptor_55.alignment() }
+                                                                                              { value: _descriptor_54.toValue(tmp_1),
+                                                                                                alignment: _descriptor_54.alignment() },
+                                                                                              { value: _descriptor_56.toValue(recipient_0),
+                                                                                                alignment: _descriptor_56.alignment() }
                                                                                             )).encode() } },
                                        { dup: { n: 1 } },
                                        { dup: { n: 1 } },
                                        'member',
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_54.toValue(amount_0),
-                                                                                              alignment: _descriptor_54.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_55.toValue(amount_0),
+                                                                                              alignment: _descriptor_55.alignment() }).encode() } },
                                        { swap: { n: 0 } },
                                        'neg',
                                        { branch: { skip: 4 } },
@@ -2252,14 +2298,14 @@ export class Contract {
                                                            value: { value: _descriptor_1.toValue(6n),
                                                                     alignment: _descriptor_1.alignment() } }] } },
                                          { push: { storage: false,
-                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_53.toValue(tmp_2),
-                                                                                                alignment: _descriptor_53.alignment() }).encode() } },
+                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_54.toValue(tmp_2),
+                                                                                                alignment: _descriptor_54.alignment() }).encode() } },
                                          { dup: { n: 1 } },
                                          { dup: { n: 1 } },
                                          'member',
                                          { push: { storage: false,
-                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_54.toValue(amount_0),
-                                                                                                alignment: _descriptor_54.alignment() }).encode() } },
+                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_55.toValue(amount_0),
+                                                                                                alignment: _descriptor_55.alignment() }).encode() } },
                                          { swap: { n: 0 } },
                                          'neg',
                                          { branch: { skip: 4 } },
@@ -2287,14 +2333,14 @@ export class Contract {
                                                          value: { value: _descriptor_1.toValue(6n),
                                                                   alignment: _descriptor_1.alignment() } }] } },
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_53.toValue(tmp_0),
-                                                                                              alignment: _descriptor_53.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_54.toValue(tmp_0),
+                                                                                              alignment: _descriptor_54.alignment() }).encode() } },
                                        { dup: { n: 1 } },
                                        { dup: { n: 1 } },
                                        'member',
                                        { push: { storage: false,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_54.toValue(amount_0),
-                                                                                              alignment: _descriptor_54.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_55.toValue(amount_0),
+                                                                                              alignment: _descriptor_55.alignment() }).encode() } },
                                        { swap: { n: 0 } },
                                        'neg',
                                        { branch: { skip: 4 } },
@@ -2372,51 +2418,55 @@ export class Contract {
            r_0;
   }
   _transientHash_0(value_0) {
-    const result_0 = __compactRuntime.transientHash(_descriptor_4, value_0);
+    const result_0 = __compactRuntime.transientHash(_descriptor_10, value_0);
     return result_0;
   }
   _transientHash_1(value_0) {
-    const result_0 = __compactRuntime.transientHash(_descriptor_52, value_0);
+    const result_0 = __compactRuntime.transientHash(_descriptor_53, value_0);
     return result_0;
   }
   _persistentHash_0(value_0) {
-    const result_0 = __compactRuntime.persistentHash(_descriptor_50, value_0);
-    return result_0;
-  }
-  _persistentHash_1(value_0) {
     const result_0 = __compactRuntime.persistentHash(_descriptor_51, value_0);
     return result_0;
   }
-  _persistentHash_2(value_0) {
-    const result_0 = __compactRuntime.persistentHash(_descriptor_47, value_0);
+  _persistentHash_1(value_0) {
+    const result_0 = __compactRuntime.persistentHash(_descriptor_52, value_0);
     return result_0;
   }
-  _persistentHash_3(value_0) {
+  _persistentHash_2(value_0) {
     const result_0 = __compactRuntime.persistentHash(_descriptor_48, value_0);
     return result_0;
   }
-  _persistentHash_4(value_0) {
-    const result_0 = __compactRuntime.persistentHash(_descriptor_45, value_0);
+  _persistentHash_3(value_0) {
+    const result_0 = __compactRuntime.persistentHash(_descriptor_49, value_0);
     return result_0;
   }
-  _persistentHash_5(value_0) {
+  _persistentHash_4(value_0) {
     const result_0 = __compactRuntime.persistentHash(_descriptor_46, value_0);
     return result_0;
   }
-  _persistentHash_6(value_0) {
-    const result_0 = __compactRuntime.persistentHash(_descriptor_43, value_0);
+  _persistentHash_5(value_0) {
+    const result_0 = __compactRuntime.persistentHash(_descriptor_47, value_0);
     return result_0;
   }
-  _persistentHash_7(value_0) {
+  _persistentHash_6(value_0) {
     const result_0 = __compactRuntime.persistentHash(_descriptor_44, value_0);
     return result_0;
   }
+  _persistentHash_7(value_0) {
+    const result_0 = __compactRuntime.persistentHash(_descriptor_45, value_0);
+    return result_0;
+  }
   _persistentHash_8(value_0) {
-    const result_0 = __compactRuntime.persistentHash(_descriptor_41, value_0);
+    const result_0 = __compactRuntime.persistentHash(_descriptor_42, value_0);
     return result_0;
   }
   _persistentHash_9(value_0) {
-    const result_0 = __compactRuntime.persistentHash(_descriptor_42, value_0);
+    const result_0 = __compactRuntime.persistentHash(_descriptor_43, value_0);
+    return result_0;
+  }
+  _persistentHash_10(value_0) {
+    const result_0 = __compactRuntime.persistentHash(_descriptor_41, value_0);
     return result_0;
   }
   _degradeToTransient_0(x_0) {
@@ -2424,7 +2474,7 @@ export class Contract {
     return result_0;
   }
   _keccak256_0(value_0) {
-    const result_0 = __compactRuntime.keccak256(_descriptor_34, value_0);
+    const result_0 = __compactRuntime.keccak256(_descriptor_36, value_0);
     return result_0;
   }
   _keccak256_1(value_0) {
@@ -2476,59 +2526,59 @@ export class Contract {
     return result_0;
   }
   _operatorIdOf_0(sk_0) {
-    return this._persistentHash_7([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 111, 112, 101, 114, 97, 116, 111, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+    return this._persistentHash_8([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 111, 112, 101, 114, 97, 116, 111, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
                                    sk_0]);
   }
   _debtorLeaf_0(sk_0) {
-    return this._persistentHash_7([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 100, 101, 98, 116, 111, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+    return this._persistentHash_8([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 100, 101, 98, 116, 111, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
                                    sk_0]);
   }
   _debtorIdOf_0(sk_0) {
     return this._degradeToTransient_0(this._debtorLeaf_0(sk_0));
   }
   _sellerIdOf_0(sk_0) {
-    return this._degradeToTransient_0(this._persistentHash_7([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 115, 101, 108, 108, 101, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+    return this._degradeToTransient_0(this._persistentHash_8([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 115, 101, 108, 108, 101, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
                                                               sk_0]));
   }
   _debtorKeyLeaf_0(pk_0) {
-    return this._persistentHash_7([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 100, 101, 98, 116, 111, 114, 107, 101, 121, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+    return this._persistentHash_8([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 100, 101, 98, 116, 111, 114, 107, 101, 121, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
                                    this._keccak256_0(pk_0)]);
   }
   _debtorIdOfKey_0(pk_0) {
     return this._degradeToTransient_0(this._debtorKeyLeaf_0(pk_0));
   }
   _financierLeaf_0(sk_0) {
-    return this._persistentHash_7([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 102, 105, 110, 97, 110, 99, 105, 101, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+    return this._persistentHash_8([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 102, 105, 110, 97, 110, 99, 105, 101, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
                                    sk_0]);
   }
   _ackNullifierOf_0(sk_0, sellerId_0, invoiceNo_0) {
-    return this._persistentHash_8({ domain:
+    return this._persistentHash_9({ domain:
                                       new Uint8Array([115, 110, 102, 58, 118, 49, 58, 97, 99, 107, 110, 117, 108, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
                                     sk: sk_0,
                                     sellerId: sellerId_0,
                                     invoiceNo: invoiceNo_0 });
   }
-  _ackKeyNullifierOf_0(pk_0, sellerId_0, invoiceNo_0) {
-    return this._persistentHash_8({ domain:
+  _ackKeyNullifierOf_0(sk_0, pk_0, invoiceNo_0) {
+    return this._persistentHash_2({ domain:
                                       new Uint8Array([115, 110, 102, 58, 118, 49, 58, 97, 99, 107, 107, 101, 121, 110, 117, 108, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
-                                    sk: this._keccak256_0(pk_0),
-                                    sellerId: sellerId_0,
+                                    sk: sk_0,
+                                    pkHash: this._keccak256_0(pk_0),
                                     invoiceNo: invoiceNo_0 });
   }
   _holderTagOf_0(sk_0, n_0) {
-    return this._degradeToTransient_0(this._persistentHash_9([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 104, 111, 108, 100, 101, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
-                                                              sk_0,
-                                                              n_0]));
+    return this._degradeToTransient_0(this._persistentHash_10([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 104, 111, 108, 100, 101, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+                                                               sk_0,
+                                                               n_0]));
   }
   _sellerPayeeTagOf_0(sellerId_0, n_0) {
-    return this._degradeToTransient_0(this._persistentHash_6({ domain:
+    return this._degradeToTransient_0(this._persistentHash_7({ domain:
                                                                  new Uint8Array([115, 110, 102, 58, 118, 49, 58, 115, 101, 108, 108, 101, 114, 112, 97, 121, 101, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
                                                                sellerId:
                                                                  sellerId_0,
                                                                n: n_0 }));
   }
   _fingerprint_0(inv_0) {
-    return this._persistentHash_4({ domain:
+    return this._persistentHash_5({ domain:
                                       new Uint8Array([115, 110, 102, 58, 118, 49, 58, 105, 110, 118, 111, 105, 99, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
                                     inv: inv_0 });
   }
@@ -2541,11 +2591,11 @@ export class Contract {
                                dueDate: inv_0.dueDate });
   }
   _ackLeafFromFingerprint_0(f_0) {
-    return this._persistentHash_7([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 97, 99, 107, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+    return this._persistentHash_8([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 97, 99, 107, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
                                    f_0]);
   }
   _nullifierFromFingerprint_0(f_0) {
-    return this._persistentHash_7([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 112, 108, 101, 100, 103, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+    return this._persistentHash_8([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 112, 108, 101, 100, 103, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
                                    f_0]);
   }
   _ackLeafOf_0(inv_0) {
@@ -2572,19 +2622,19 @@ export class Contract {
                                   j_0]);
   }
   _recordIdOf_0(n_0, E_0) {
-    return this._persistentHash_2({ domain:
+    return this._persistentHash_3({ domain:
                                       new Uint8Array([115, 110, 102, 58, 118, 49, 58, 114, 101, 99, 111, 114, 100, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
                                     n: n_0,
                                     ex: this._jubjubPointX_0(E_0),
                                     ey: this._jubjubPointY_0(E_0) });
   }
   _requestIdOf_0(recordId_0, caseRef_0) {
-    return this._persistentHash_9([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 114, 101, 113, 117, 101, 115, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
-                                   recordId_0,
-                                   caseRef_0]);
+    return this._persistentHash_10([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 114, 101, 113, 117, 101, 115, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+                                    recordId_0,
+                                    caseRef_0]);
   }
   _shareKeyOf_0(requestId_0, index_0) {
-    return this._persistentHash_3({ domain:
+    return this._persistentHash_4({ domain:
                                       new Uint8Array([115, 110, 102, 58, 118, 49, 58, 115, 104, 97, 114, 101, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
                                     requestId: requestId_0,
                                     index: index_0 });
@@ -2597,12 +2647,12 @@ export class Contract {
                                     slot: slot_0 });
   }
   _certIdOf_0(lenderRef_0, lenderNonce_0) {
-    return this._persistentHash_9([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 99, 101, 114, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
-                                   lenderRef_0,
-                                   lenderNonce_0]);
+    return this._persistentHash_10([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 99, 101, 114, 116, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+                                    lenderRef_0,
+                                    lenderNonce_0]);
   }
   _borrowerCommitOf_0(sellerId_0, lenderNonce_0) {
-    return this._persistentHash_5({ domain:
+    return this._persistentHash_6({ domain:
                                       new Uint8Array([115, 110, 102, 58, 118, 49, 58, 98, 111, 114, 114, 111, 119, 101, 114, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
                                     sellerId: sellerId_0,
                                     nonce: lenderNonce_0 });
@@ -2629,9 +2679,9 @@ export class Contract {
            (!(used_0[2] && used_0[3]) || !this._equal_21(ns_0[2], ns_0[3]));
   }
   _peerLabelCommitOf_0(label_0, salt_0) {
-    return this._persistentHash_9([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 112, 101, 101, 114, 108, 97, 98, 101, 108, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
-                                   label_0,
-                                   salt_0]);
+    return this._persistentHash_10([new Uint8Array([115, 110, 102, 58, 118, 49, 58, 112, 101, 101, 114, 108, 97, 98, 101, 108, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]),
+                                    label_0,
+                                    salt_0]);
   }
   _localSecretKey_0(context, partialProofData) {
     const witnessContext_0 = __compactRuntime.createWitnessContext(ledger(context.callContext.currentQueryContext.state), context.callContext.currentPrivateState, context.callContext.currentQueryContext.address);
@@ -2662,8 +2712,8 @@ export class Contract {
                                  result_0)
     }
     partialProofData.privateTranscriptOutputs.push({
-      value: _descriptor_8.toValue(result_0),
-      alignment: _descriptor_8.alignment()
+      value: _descriptor_14.toValue(result_0),
+      alignment: _descriptor_14.alignment()
     });
     return result_0;
   }
@@ -2679,8 +2729,8 @@ export class Contract {
                                  result_0)
     }
     partialProofData.privateTranscriptOutputs.push({
-      value: _descriptor_8.toValue(result_0),
-      alignment: _descriptor_8.alignment()
+      value: _descriptor_14.toValue(result_0),
+      alignment: _descriptor_14.alignment()
     });
     return result_0;
   }
@@ -2713,8 +2763,8 @@ export class Contract {
                                  result_0)
     }
     partialProofData.privateTranscriptOutputs.push({
-      value: _descriptor_34.toValue(result_0),
-      alignment: _descriptor_34.alignment()
+      value: _descriptor_36.toValue(result_0),
+      alignment: _descriptor_36.alignment()
     });
     return result_0;
   }
@@ -2730,8 +2780,8 @@ export class Contract {
                                  result_0)
     }
     partialProofData.privateTranscriptOutputs.push({
-      value: _descriptor_36.toValue(result_0),
-      alignment: _descriptor_36.alignment()
+      value: _descriptor_35.toValue(result_0),
+      alignment: _descriptor_35.alignment()
     });
     return result_0;
   }
@@ -2748,8 +2798,8 @@ export class Contract {
                                  result_0)
     }
     partialProofData.privateTranscriptOutputs.push({
-      value: _descriptor_33.toValue(result_0),
-      alignment: _descriptor_33.alignment()
+      value: _descriptor_31.toValue(result_0),
+      alignment: _descriptor_31.alignment()
     });
     return result_0;
   }
@@ -2766,8 +2816,8 @@ export class Contract {
                                  result_0)
     }
     partialProofData.privateTranscriptOutputs.push({
-      value: _descriptor_33.toValue(result_0),
-      alignment: _descriptor_33.alignment()
+      value: _descriptor_31.toValue(result_0),
+      alignment: _descriptor_31.alignment()
     });
     return result_0;
   }
@@ -2784,8 +2834,8 @@ export class Contract {
                                  result_0)
     }
     partialProofData.privateTranscriptOutputs.push({
-      value: _descriptor_30.toValue(result_0),
-      alignment: _descriptor_30.alignment()
+      value: _descriptor_33.toValue(result_0),
+      alignment: _descriptor_33.alignment()
     });
     return result_0;
   }
@@ -2801,8 +2851,8 @@ export class Contract {
                                  result_0)
     }
     partialProofData.privateTranscriptOutputs.push({
-      value: _descriptor_31.toValue(result_0),
-      alignment: _descriptor_31.alignment()
+      value: _descriptor_28.toValue(result_0),
+      alignment: _descriptor_28.alignment()
     });
     return result_0;
   }
@@ -2818,8 +2868,8 @@ export class Contract {
                                  result_0)
     }
     partialProofData.privateTranscriptOutputs.push({
-      value: _descriptor_14.toValue(result_0),
-      alignment: _descriptor_14.alignment()
+      value: _descriptor_8.toValue(result_0),
+      alignment: _descriptor_8.alignment()
     });
     return result_0;
   }
@@ -2835,8 +2885,8 @@ export class Contract {
                                  result_0)
     }
     partialProofData.privateTranscriptOutputs.push({
-      value: _descriptor_27.toValue(result_0),
-      alignment: _descriptor_27.alignment()
+      value: _descriptor_26.toValue(result_0),
+      alignment: _descriptor_26.alignment()
     });
     return result_0;
   }
@@ -2852,8 +2902,8 @@ export class Contract {
                                  result_0)
     }
     partialProofData.privateTranscriptOutputs.push({
-      value: _descriptor_26.toValue(result_0),
-      alignment: _descriptor_26.alignment()
+      value: _descriptor_27.toValue(result_0),
+      alignment: _descriptor_27.alignment()
     });
     return result_0;
   }
@@ -3009,25 +3059,25 @@ export class Contract {
   {
     await this._assertOperator_0(context, partialProofData);
     const key_0 = peer_0.bytes;
-    __compactRuntime.assert(!_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                        partialProofData,
-                                                                                        [
-                                                                                         { dup: { n: 0 } },
-                                                                                         { idx: { cached: false,
-                                                                                                  pushPath: false,
-                                                                                                  path: [
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(1n),
-                                                                                                                    alignment: _descriptor_1.alignment() } },
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(13n),
-                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                                         { push: { storage: false,
-                                                                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
-                                                                                                                                                alignment: _descriptor_0.alignment() }).encode() } },
-                                                                                         'member',
-                                                                                         { popeq: { cached: true,
-                                                                                                    result: undefined } }]).value),
+    __compactRuntime.assert(!_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                       partialProofData,
+                                                                                       [
+                                                                                        { dup: { n: 0 } },
+                                                                                        { idx: { cached: false,
+                                                                                                 pushPath: false,
+                                                                                                 path: [
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(1n),
+                                                                                                                   alignment: _descriptor_1.alignment() } },
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(13n),
+                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                                        { push: { storage: false,
+                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
+                                                                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
+                                                                                        'member',
+                                                                                        { popeq: { cached: true,
+                                                                                                   result: undefined } }]).value),
                             'DUPLICATE_PEER');
     const tmp_0 = { address: key_0,
                     labelCommit: this._peerLabelCommitOf_0(label_0, labelSalt_0) };
@@ -3061,31 +3111,31 @@ export class Contract {
                             'NOT_REGISTERED_DEBTOR');
     let tmp_0;
     __compactRuntime.assert((tmp_0 = this._merkleTreePathRoot_0(path_0),
-                             _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                        partialProofData,
-                                                                                        [
-                                                                                         { dup: { n: 0 } },
-                                                                                         { idx: { cached: false,
-                                                                                                  pushPath: false,
-                                                                                                  path: [
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(1n),
-                                                                                                                    alignment: _descriptor_1.alignment() } },
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(4n),
-                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                                         { idx: { cached: false,
-                                                                                                  pushPath: false,
-                                                                                                  path: [
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(2n),
-                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                                         { push: { storage: false,
-                                                                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_23.toValue(tmp_0),
-                                                                                                                                                alignment: _descriptor_23.alignment() }).encode() } },
-                                                                                         'member',
-                                                                                         { popeq: { cached: true,
-                                                                                                    result: undefined } }]).value)),
+                             _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                       partialProofData,
+                                                                                       [
+                                                                                        { dup: { n: 0 } },
+                                                                                        { idx: { cached: false,
+                                                                                                 pushPath: false,
+                                                                                                 path: [
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(1n),
+                                                                                                                   alignment: _descriptor_1.alignment() } },
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(4n),
+                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                                        { idx: { cached: false,
+                                                                                                 pushPath: false,
+                                                                                                 path: [
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(2n),
+                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                                        { push: { storage: false,
+                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_22.toValue(tmp_0),
+                                                                                                                                               alignment: _descriptor_22.alignment() }).encode() } },
+                                                                                        'member',
+                                                                                        { popeq: { cached: true,
+                                                                                                   result: undefined } }]).value)),
                             'NOT_REGISTERED_DEBTOR');
     const inv_0 = this._callInvoice_0(context, partialProofData);
     __compactRuntime.assert(this._degradeToTransient_0(leaf_0)
@@ -3095,25 +3145,25 @@ export class Contract {
     const ackNul_0 = this._ackNullifierOf_0(sk_0,
                                             inv_0.sellerId,
                                             inv_0.invoiceNo);
-    __compactRuntime.assert(!_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                        partialProofData,
-                                                                                        [
-                                                                                         { dup: { n: 0 } },
-                                                                                         { idx: { cached: false,
-                                                                                                  pushPath: false,
-                                                                                                  path: [
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(1n),
-                                                                                                                    alignment: _descriptor_1.alignment() } },
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(7n),
-                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                                         { push: { storage: false,
-                                                                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(ackNul_0),
-                                                                                                                                                alignment: _descriptor_0.alignment() }).encode() } },
-                                                                                         'member',
-                                                                                         { popeq: { cached: true,
-                                                                                                    result: undefined } }]).value),
+    __compactRuntime.assert(!_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                       partialProofData,
+                                                                                       [
+                                                                                        { dup: { n: 0 } },
+                                                                                        { idx: { cached: false,
+                                                                                                 pushPath: false,
+                                                                                                 path: [
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(1n),
+                                                                                                                   alignment: _descriptor_1.alignment() } },
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(7n),
+                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                                        { push: { storage: false,
+                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(ackNul_0),
+                                                                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
+                                                                                        'member',
+                                                                                        { popeq: { cached: true,
+                                                                                                   result: undefined } }]).value),
                             'ALREADY_ACKNOWLEDGED');
     __compactRuntime.queryLedgerState(context,
                                       partialProofData,
@@ -3196,6 +3246,10 @@ export class Contract {
     return [];
   }
   async _acknowledgeBySignature_0(context, partialProofData) {
+    const sellerSk_0 = this._localSecretKey_0(context, partialProofData);
+    const inv_0 = this._callInvoice_0(context, partialProofData);
+    __compactRuntime.assert(this._sellerIdOf_0(sellerSk_0) === inv_0.sellerId,
+                            'NOT_INVOICE_OWNER');
     const pk_0 = this._debtorPublicKey_0(context, partialProofData);
     const leaf_0 = this._debtorKeyLeaf_0(pk_0);
     const path_0 = this._debtorPathFor_0(context, partialProofData, leaf_0);
@@ -3203,33 +3257,32 @@ export class Contract {
                             'NOT_REGISTERED_DEBTOR');
     let tmp_0;
     __compactRuntime.assert((tmp_0 = this._merkleTreePathRoot_0(path_0),
-                             _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                        partialProofData,
-                                                                                        [
-                                                                                         { dup: { n: 0 } },
-                                                                                         { idx: { cached: false,
-                                                                                                  pushPath: false,
-                                                                                                  path: [
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(1n),
-                                                                                                                    alignment: _descriptor_1.alignment() } },
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(4n),
-                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                                         { idx: { cached: false,
-                                                                                                  pushPath: false,
-                                                                                                  path: [
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(2n),
-                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                                         { push: { storage: false,
-                                                                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_23.toValue(tmp_0),
-                                                                                                                                                alignment: _descriptor_23.alignment() }).encode() } },
-                                                                                         'member',
-                                                                                         { popeq: { cached: true,
-                                                                                                    result: undefined } }]).value)),
+                             _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                       partialProofData,
+                                                                                       [
+                                                                                        { dup: { n: 0 } },
+                                                                                        { idx: { cached: false,
+                                                                                                 pushPath: false,
+                                                                                                 path: [
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(1n),
+                                                                                                                   alignment: _descriptor_1.alignment() } },
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(4n),
+                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                                        { idx: { cached: false,
+                                                                                                 pushPath: false,
+                                                                                                 path: [
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(2n),
+                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                                        { push: { storage: false,
+                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_22.toValue(tmp_0),
+                                                                                                                                               alignment: _descriptor_22.alignment() }).encode() } },
+                                                                                        'member',
+                                                                                        { popeq: { cached: true,
+                                                                                                   result: undefined } }]).value)),
                             'NOT_REGISTERED_DEBTOR');
-    const inv_0 = this._callInvoice_0(context, partialProofData);
     __compactRuntime.assert(this._degradeToTransient_0(leaf_0)
                             ===
                             inv_0.debtorId,
@@ -3239,28 +3292,26 @@ export class Contract {
                                                                                  partialProofData),
                                                          pk_0),
                             'BAD_ACK_SIGNATURE');
-    const ackNul_0 = this._ackKeyNullifierOf_0(pk_0,
-                                               inv_0.sellerId,
-                                               inv_0.invoiceNo);
-    __compactRuntime.assert(!_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                        partialProofData,
-                                                                                        [
-                                                                                         { dup: { n: 0 } },
-                                                                                         { idx: { cached: false,
-                                                                                                  pushPath: false,
-                                                                                                  path: [
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(1n),
-                                                                                                                    alignment: _descriptor_1.alignment() } },
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(7n),
-                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                                         { push: { storage: false,
-                                                                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(ackNul_0),
-                                                                                                                                                alignment: _descriptor_0.alignment() }).encode() } },
-                                                                                         'member',
-                                                                                         { popeq: { cached: true,
-                                                                                                    result: undefined } }]).value),
+    const ackNul_0 = this._ackKeyNullifierOf_0(sellerSk_0, pk_0, inv_0.invoiceNo);
+    __compactRuntime.assert(!_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                       partialProofData,
+                                                                                       [
+                                                                                        { dup: { n: 0 } },
+                                                                                        { idx: { cached: false,
+                                                                                                 pushPath: false,
+                                                                                                 path: [
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(1n),
+                                                                                                                   alignment: _descriptor_1.alignment() } },
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(7n),
+                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                                        { push: { storage: false,
+                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(ackNul_0),
+                                                                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
+                                                                                        'member',
+                                                                                        { popeq: { cached: true,
+                                                                                                   result: undefined } }]).value),
                             'ALREADY_ACKNOWLEDGED');
     __compactRuntime.queryLedgerState(context,
                                       partialProofData,
@@ -3350,54 +3401,54 @@ export class Contract {
                             'NOT_ACKNOWLEDGED');
     let tmp_0;
     __compactRuntime.assert((tmp_0 = this._merkleTreePathRoot_1(path_0),
-                             _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                        partialProofData,
-                                                                                        [
-                                                                                         { dup: { n: 0 } },
-                                                                                         { idx: { cached: false,
-                                                                                                  pushPath: false,
-                                                                                                  path: [
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(1n),
-                                                                                                                    alignment: _descriptor_1.alignment() } },
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(6n),
-                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                                         { idx: { cached: false,
-                                                                                                  pushPath: false,
-                                                                                                  path: [
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(2n),
-                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                                         { push: { storage: false,
-                                                                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_23.toValue(tmp_0),
-                                                                                                                                                alignment: _descriptor_23.alignment() }).encode() } },
-                                                                                         'member',
-                                                                                         { popeq: { cached: true,
-                                                                                                    result: undefined } }]).value)),
+                             _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                       partialProofData,
+                                                                                       [
+                                                                                        { dup: { n: 0 } },
+                                                                                        { idx: { cached: false,
+                                                                                                 pushPath: false,
+                                                                                                 path: [
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(1n),
+                                                                                                                   alignment: _descriptor_1.alignment() } },
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(6n),
+                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                                        { idx: { cached: false,
+                                                                                                 pushPath: false,
+                                                                                                 path: [
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(2n),
+                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                                        { push: { storage: false,
+                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_22.toValue(tmp_0),
+                                                                                                                                               alignment: _descriptor_22.alignment() }).encode() } },
+                                                                                        'member',
+                                                                                        { popeq: { cached: true,
+                                                                                                   result: undefined } }]).value)),
                             'NOT_ACKNOWLEDGED');
     return this._nullifierFromFingerprint_0(f_0);
   }
   async _assertFree_0(context, partialProofData, n_0) {
-    if (_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                   partialProofData,
-                                                                   [
-                                                                    { dup: { n: 0 } },
-                                                                    { idx: { cached: false,
-                                                                             pushPath: false,
-                                                                             path: [
-                                                                                    { tag: 'value',
-                                                                                      value: { value: _descriptor_1.toValue(1n),
-                                                                                               alignment: _descriptor_1.alignment() } },
-                                                                                    { tag: 'value',
-                                                                                      value: { value: _descriptor_1.toValue(8n),
-                                                                                               alignment: _descriptor_1.alignment() } }] } },
-                                                                    { push: { storage: false,
-                                                                              value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(n_0),
-                                                                                                                           alignment: _descriptor_0.alignment() }).encode() } },
-                                                                    'member',
-                                                                    { popeq: { cached: true,
-                                                                               result: undefined } }]).value))
+    if (_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                  partialProofData,
+                                                                  [
+                                                                   { dup: { n: 0 } },
+                                                                   { idx: { cached: false,
+                                                                            pushPath: false,
+                                                                            path: [
+                                                                                   { tag: 'value',
+                                                                                     value: { value: _descriptor_1.toValue(1n),
+                                                                                              alignment: _descriptor_1.alignment() } },
+                                                                                   { tag: 'value',
+                                                                                     value: { value: _descriptor_1.toValue(8n),
+                                                                                              alignment: _descriptor_1.alignment() } }] } },
+                                                                   { push: { storage: false,
+                                                                             value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(n_0),
+                                                                                                                          alignment: _descriptor_0.alignment() }).encode() } },
+                                                                   'member',
+                                                                   { popeq: { cached: true,
+                                                                              result: undefined } }]).value))
     {
       const p_0 = _descriptor_19.fromValue(__compactRuntime.queryLedgerState(context,
                                                                              partialProofData,
@@ -3436,7 +3487,7 @@ export class Contract {
     const E_0 = this._ecMulGenerator_0(e_0);
     __compactRuntime.assert(!this._equal_26(E_0, this._identityPoint_0()),
                             'BAD_EPHEMERAL');
-    const S_0 = this._ecMul_0(_descriptor_2.fromValue(__compactRuntime.queryLedgerState(context,
+    const S_0 = this._ecMul_0(_descriptor_6.fromValue(__compactRuntime.queryLedgerState(context,
                                                                                         partialProofData,
                                                                                         [
                                                                                          { dup: { n: 0 } },
@@ -3480,8 +3531,8 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(recordId_0),
                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
                                        { push: { storage: true,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_7.toValue(tmp_0),
-                                                                                              alignment: _descriptor_7.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_13.toValue(tmp_0),
+                                                                                              alignment: _descriptor_13.alignment() }).encode() } },
                                        { ins: { cached: false, n: 1 } },
                                        { ins: { cached: true, n: 2 } }]);
     return recordId_0;
@@ -3545,7 +3596,39 @@ export class Contract {
     __compactRuntime.assert(this._equal_27(path_0.leaf, leaf_0), 'NOT_LICENSED');
     let tmp_0;
     __compactRuntime.assert((tmp_0 = this._merkleTreePathRoot_0(path_0),
-                             _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
+                             _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                       partialProofData,
+                                                                                       [
+                                                                                        { dup: { n: 0 } },
+                                                                                        { idx: { cached: false,
+                                                                                                 pushPath: false,
+                                                                                                 path: [
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(1n),
+                                                                                                                   alignment: _descriptor_1.alignment() } },
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(5n),
+                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                                        { idx: { cached: false,
+                                                                                                 pushPath: false,
+                                                                                                 path: [
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(2n),
+                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                                        { push: { storage: false,
+                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_22.toValue(tmp_0),
+                                                                                                                                               alignment: _descriptor_22.alignment() }).encode() } },
+                                                                                        'member',
+                                                                                        { popeq: { cached: true,
+                                                                                                   result: undefined } }]).value)),
+                            'NOT_LICENSED');
+    return sk_0;
+  }
+  async _takeOffer_0(context, partialProofData, sk_0, n_0, used_0) {
+    const u_0 = used_0;
+    const k_0 = n_0;
+    if (u_0) {
+      __compactRuntime.assert(_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
                                                                                         partialProofData,
                                                                                         [
                                                                                          { dup: { n: 0 } },
@@ -3556,46 +3639,14 @@ export class Contract {
                                                                                                            value: { value: _descriptor_1.toValue(1n),
                                                                                                                     alignment: _descriptor_1.alignment() } },
                                                                                                          { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(5n),
-                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                                         { idx: { cached: false,
-                                                                                                  pushPath: false,
-                                                                                                  path: [
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(2n),
+                                                                                                           value: { value: _descriptor_1.toValue(8n),
                                                                                                                     alignment: _descriptor_1.alignment() } }] } },
                                                                                          { push: { storage: false,
-                                                                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_23.toValue(tmp_0),
-                                                                                                                                                alignment: _descriptor_23.alignment() }).encode() } },
+                                                                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(k_0),
+                                                                                                                                                alignment: _descriptor_0.alignment() }).encode() } },
                                                                                          'member',
                                                                                          { popeq: { cached: true,
-                                                                                                    result: undefined } }]).value)),
-                            'NOT_LICENSED');
-    return sk_0;
-  }
-  async _takeOffer_0(context, partialProofData, sk_0, n_0, used_0) {
-    const u_0 = used_0;
-    const k_0 = n_0;
-    if (u_0) {
-      __compactRuntime.assert(_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                         partialProofData,
-                                                                                         [
-                                                                                          { dup: { n: 0 } },
-                                                                                          { idx: { cached: false,
-                                                                                                   pushPath: false,
-                                                                                                   path: [
-                                                                                                          { tag: 'value',
-                                                                                                            value: { value: _descriptor_1.toValue(1n),
-                                                                                                                     alignment: _descriptor_1.alignment() } },
-                                                                                                          { tag: 'value',
-                                                                                                            value: { value: _descriptor_1.toValue(8n),
-                                                                                                                     alignment: _descriptor_1.alignment() } }] } },
-                                                                                          { push: { storage: false,
-                                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(k_0),
-                                                                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
-                                                                                          'member',
-                                                                                          { popeq: { cached: true,
-                                                                                                     result: undefined } }]).value),
+                                                                                                    result: undefined } }]).value),
                               'NO_SUCH_OFFER');
       const p_0 = _descriptor_19.fromValue(__compactRuntime.queryLedgerState(context,
                                                                              partialProofData,
@@ -3677,25 +3728,25 @@ export class Contract {
   }
   async _release_0(context, partialProofData, n_0) {
     const k_0 = n_0;
-    __compactRuntime.assert(_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                       partialProofData,
-                                                                                       [
-                                                                                        { dup: { n: 0 } },
-                                                                                        { idx: { cached: false,
-                                                                                                 pushPath: false,
-                                                                                                 path: [
-                                                                                                        { tag: 'value',
-                                                                                                          value: { value: _descriptor_1.toValue(1n),
-                                                                                                                   alignment: _descriptor_1.alignment() } },
-                                                                                                        { tag: 'value',
-                                                                                                          value: { value: _descriptor_1.toValue(8n),
-                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
-                                                                                        { push: { storage: false,
-                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(k_0),
-                                                                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
-                                                                                        'member',
-                                                                                        { popeq: { cached: true,
-                                                                                                   result: undefined } }]).value),
+    __compactRuntime.assert(_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                      partialProofData,
+                                                                                      [
+                                                                                       { dup: { n: 0 } },
+                                                                                       { idx: { cached: false,
+                                                                                                pushPath: false,
+                                                                                                path: [
+                                                                                                       { tag: 'value',
+                                                                                                         value: { value: _descriptor_1.toValue(1n),
+                                                                                                                  alignment: _descriptor_1.alignment() } },
+                                                                                                       { tag: 'value',
+                                                                                                         value: { value: _descriptor_1.toValue(8n),
+                                                                                                                  alignment: _descriptor_1.alignment() } }] } },
+                                                                                       { push: { storage: false,
+                                                                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(k_0),
+                                                                                                                                              alignment: _descriptor_0.alignment() }).encode() } },
+                                                                                       'member',
+                                                                                       { popeq: { cached: true,
+                                                                                                  result: undefined } }]).value),
                             'NOT_PLEDGED');
     const p_0 = _descriptor_19.fromValue(__compactRuntime.queryLedgerState(context,
                                                                            partialProofData,
@@ -3770,31 +3821,31 @@ export class Contract {
       __compactRuntime.assert(me_0 === inv_0.sellerId, 'NOT_INVOICE_OWNER');
       __compactRuntime.assert(this._equal_28(path_0.leaf, leaf_0),
                               'NOT_ACKNOWLEDGED');
-      __compactRuntime.assert(_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                         partialProofData,
-                                                                                         [
-                                                                                          { dup: { n: 0 } },
-                                                                                          { idx: { cached: false,
-                                                                                                   pushPath: false,
-                                                                                                   path: [
-                                                                                                          { tag: 'value',
-                                                                                                            value: { value: _descriptor_1.toValue(1n),
-                                                                                                                     alignment: _descriptor_1.alignment() } },
-                                                                                                          { tag: 'value',
-                                                                                                            value: { value: _descriptor_1.toValue(6n),
-                                                                                                                     alignment: _descriptor_1.alignment() } }] } },
-                                                                                          { idx: { cached: false,
-                                                                                                   pushPath: false,
-                                                                                                   path: [
-                                                                                                          { tag: 'value',
-                                                                                                            value: { value: _descriptor_1.toValue(2n),
-                                                                                                                     alignment: _descriptor_1.alignment() } }] } },
-                                                                                          { push: { storage: false,
-                                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_23.toValue(root_0),
-                                                                                                                                                 alignment: _descriptor_23.alignment() }).encode() } },
-                                                                                          'member',
-                                                                                          { popeq: { cached: true,
-                                                                                                     result: undefined } }]).value),
+      __compactRuntime.assert(_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                        partialProofData,
+                                                                                        [
+                                                                                         { dup: { n: 0 } },
+                                                                                         { idx: { cached: false,
+                                                                                                  pushPath: false,
+                                                                                                  path: [
+                                                                                                         { tag: 'value',
+                                                                                                           value: { value: _descriptor_1.toValue(1n),
+                                                                                                                    alignment: _descriptor_1.alignment() } },
+                                                                                                         { tag: 'value',
+                                                                                                           value: { value: _descriptor_1.toValue(6n),
+                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
+                                                                                         { idx: { cached: false,
+                                                                                                  pushPath: false,
+                                                                                                  path: [
+                                                                                                         { tag: 'value',
+                                                                                                           value: { value: _descriptor_1.toValue(2n),
+                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
+                                                                                         { push: { storage: false,
+                                                                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_22.toValue(root_0),
+                                                                                                                                                alignment: _descriptor_22.alignment() }).encode() } },
+                                                                                         'member',
+                                                                                         { popeq: { cached: true,
+                                                                                                    result: undefined } }]).value),
                               'NOT_ACKNOWLEDGED');
       __compactRuntime.assert(validUntil_0 <= inv_0.dueDate, 'INVOICE_OVERDUE');
     }
@@ -3866,25 +3917,25 @@ export class Contract {
                                                       validUntil_0),
                             'BAD_EXPIRY');
     const certId_0 = this._certIdOf_0(lenderRef_0, lenderNonce_0);
-    __compactRuntime.assert(!_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                        partialProofData,
-                                                                                        [
-                                                                                         { dup: { n: 0 } },
-                                                                                         { idx: { cached: false,
-                                                                                                  pushPath: false,
-                                                                                                  path: [
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(1n),
-                                                                                                                    alignment: _descriptor_1.alignment() } },
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(10n),
-                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                                         { push: { storage: false,
-                                                                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(certId_0),
-                                                                                                                                                alignment: _descriptor_0.alignment() }).encode() } },
-                                                                                         'member',
-                                                                                         { popeq: { cached: true,
-                                                                                                    result: undefined } }]).value),
+    __compactRuntime.assert(!_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                       partialProofData,
+                                                                                       [
+                                                                                        { dup: { n: 0 } },
+                                                                                        { idx: { cached: false,
+                                                                                                 pushPath: false,
+                                                                                                 path: [
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(1n),
+                                                                                                                   alignment: _descriptor_1.alignment() } },
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(10n),
+                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                                        { push: { storage: false,
+                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(certId_0),
+                                                                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
+                                                                                        'member',
+                                                                                        { popeq: { cached: true,
+                                                                                                   result: undefined } }]).value),
                             'DUPLICATE_CERTIFICATE');
     const me_0 = this._sellerIdOf_0(this._localSecretKey_0(context,
                                                            partialProofData));
@@ -3983,8 +4034,8 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(certId_0),
                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
                                        { push: { storage: true,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_22.toValue(tmp_0),
-                                                                                              alignment: _descriptor_22.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_21.toValue(tmp_0),
+                                                                                              alignment: _descriptor_21.alignment() }).encode() } },
                                        { ins: { cached: false, n: 1 } },
                                        { ins: { cached: true, n: 2 } }]);
     return [];
@@ -3994,30 +4045,40 @@ export class Contract {
     const inv_0 = this._callInvoice_0(context, partialProofData);
     __compactRuntime.assert(this._debtorIdOf_0(sk_0) === inv_0.debtorId,
                             'NOT_YOUR_INVOICE');
+    await this._settle_0(context, partialProofData, inv_0);
+    return [];
+  }
+  async _settleInvoice_0(context, partialProofData) {
+    await this._settle_0(context,
+                         partialProofData,
+                         this._callInvoice_0(context, partialProofData));
+    return [];
+  }
+  async _settle_0(context, partialProofData, inv_0) {
     const n_0 = await this._acknowledgedNullifier_0(context,
                                                     partialProofData,
                                                     inv_0);
     const amount_0 = inv_0.amount;
     const sellerPayee_0 = this._sellerPayeeTagOf_0(inv_0.sellerId, n_0);
-    if (_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                   partialProofData,
-                                                                   [
-                                                                    { dup: { n: 0 } },
-                                                                    { idx: { cached: false,
-                                                                             pushPath: false,
-                                                                             path: [
-                                                                                    { tag: 'value',
-                                                                                      value: { value: _descriptor_1.toValue(1n),
-                                                                                               alignment: _descriptor_1.alignment() } },
-                                                                                    { tag: 'value',
-                                                                                      value: { value: _descriptor_1.toValue(8n),
-                                                                                               alignment: _descriptor_1.alignment() } }] } },
-                                                                    { push: { storage: false,
-                                                                              value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(n_0),
-                                                                                                                           alignment: _descriptor_0.alignment() }).encode() } },
-                                                                    'member',
-                                                                    { popeq: { cached: true,
-                                                                               result: undefined } }]).value))
+    if (_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                  partialProofData,
+                                                                  [
+                                                                   { dup: { n: 0 } },
+                                                                   { idx: { cached: false,
+                                                                            pushPath: false,
+                                                                            path: [
+                                                                                   { tag: 'value',
+                                                                                     value: { value: _descriptor_1.toValue(1n),
+                                                                                              alignment: _descriptor_1.alignment() } },
+                                                                                   { tag: 'value',
+                                                                                     value: { value: _descriptor_1.toValue(8n),
+                                                                                              alignment: _descriptor_1.alignment() } }] } },
+                                                                   { push: { storage: false,
+                                                                             value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(n_0),
+                                                                                                                          alignment: _descriptor_0.alignment() }).encode() } },
+                                                                   'member',
+                                                                   { popeq: { cached: true,
+                                                                              result: undefined } }]).value))
     {
       const p_0 = _descriptor_19.fromValue(__compactRuntime.queryLedgerState(context,
                                                                              partialProofData,
@@ -4138,25 +4199,25 @@ export class Contract {
   }
   async _claim_0(context, partialProofData, n_0, payeeTag_0, to_0) {
     const k_0 = n_0;
-    __compactRuntime.assert(_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                       partialProofData,
-                                                                                       [
-                                                                                        { dup: { n: 0 } },
-                                                                                        { idx: { cached: false,
-                                                                                                 pushPath: false,
-                                                                                                 path: [
-                                                                                                        { tag: 'value',
-                                                                                                          value: { value: _descriptor_1.toValue(1n),
-                                                                                                                   alignment: _descriptor_1.alignment() } },
-                                                                                                        { tag: 'value',
-                                                                                                          value: { value: _descriptor_1.toValue(8n),
-                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
-                                                                                        { push: { storage: false,
-                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(k_0),
-                                                                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
-                                                                                        'member',
-                                                                                        { popeq: { cached: true,
-                                                                                                   result: undefined } }]).value),
+    __compactRuntime.assert(_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                      partialProofData,
+                                                                                      [
+                                                                                       { dup: { n: 0 } },
+                                                                                       { idx: { cached: false,
+                                                                                                pushPath: false,
+                                                                                                path: [
+                                                                                                       { tag: 'value',
+                                                                                                         value: { value: _descriptor_1.toValue(1n),
+                                                                                                                  alignment: _descriptor_1.alignment() } },
+                                                                                                       { tag: 'value',
+                                                                                                         value: { value: _descriptor_1.toValue(8n),
+                                                                                                                  alignment: _descriptor_1.alignment() } }] } },
+                                                                                       { push: { storage: false,
+                                                                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(k_0),
+                                                                                                                                              alignment: _descriptor_0.alignment() }).encode() } },
+                                                                                       'member',
+                                                                                       { popeq: { cached: true,
+                                                                                                  result: undefined } }]).value),
                             'NOT_SETTLED');
     const p_0 = _descriptor_19.fromValue(__compactRuntime.queryLedgerState(context,
                                                                            partialProofData,
@@ -4253,7 +4314,7 @@ export class Contract {
   async _requestDisclosure_0(context, partialProofData, recordId_0, caseRef_0) {
     __compactRuntime.assert(this._equal_29(this._ecMulGenerator_0(this._localScalar_0(context,
                                                                                       partialProofData)),
-                                           _descriptor_2.fromValue(__compactRuntime.queryLedgerState(context,
+                                           _descriptor_6.fromValue(__compactRuntime.queryLedgerState(context,
                                                                                                      partialProofData,
                                                                                                      [
                                                                                                       { dup: { n: 0 } },
@@ -4270,7 +4331,28 @@ export class Contract {
                                                                                                                  result: undefined } }]).value)),
                             'NOT_AUDITOR');
     const rid_0 = recordId_0;
-    __compactRuntime.assert(_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
+    __compactRuntime.assert(_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                      partialProofData,
+                                                                                      [
+                                                                                       { dup: { n: 0 } },
+                                                                                       { idx: { cached: false,
+                                                                                                pushPath: false,
+                                                                                                path: [
+                                                                                                       { tag: 'value',
+                                                                                                         value: { value: _descriptor_1.toValue(1n),
+                                                                                                                  alignment: _descriptor_1.alignment() } },
+                                                                                                       { tag: 'value',
+                                                                                                         value: { value: _descriptor_1.toValue(9n),
+                                                                                                                  alignment: _descriptor_1.alignment() } }] } },
+                                                                                       { push: { storage: false,
+                                                                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(rid_0),
+                                                                                                                                              alignment: _descriptor_0.alignment() }).encode() } },
+                                                                                       'member',
+                                                                                       { popeq: { cached: true,
+                                                                                                  result: undefined } }]).value),
+                            'NO_SUCH_RECORD');
+    const requestId_0 = this._requestIdOf_0(rid_0, caseRef_0);
+    __compactRuntime.assert(!_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
                                                                                        partialProofData,
                                                                                        [
                                                                                         { dup: { n: 0 } },
@@ -4281,35 +4363,14 @@ export class Contract {
                                                                                                           value: { value: _descriptor_1.toValue(1n),
                                                                                                                    alignment: _descriptor_1.alignment() } },
                                                                                                         { tag: 'value',
-                                                                                                          value: { value: _descriptor_1.toValue(9n),
+                                                                                                          value: { value: _descriptor_1.toValue(11n),
                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
                                                                                         { push: { storage: false,
-                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(rid_0),
+                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(requestId_0),
                                                                                                                                                alignment: _descriptor_0.alignment() }).encode() } },
                                                                                         'member',
                                                                                         { popeq: { cached: true,
                                                                                                    result: undefined } }]).value),
-                            'NO_SUCH_RECORD');
-    const requestId_0 = this._requestIdOf_0(rid_0, caseRef_0);
-    __compactRuntime.assert(!_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                        partialProofData,
-                                                                                        [
-                                                                                         { dup: { n: 0 } },
-                                                                                         { idx: { cached: false,
-                                                                                                  pushPath: false,
-                                                                                                  path: [
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(1n),
-                                                                                                                    alignment: _descriptor_1.alignment() } },
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(11n),
-                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                                         { push: { storage: false,
-                                                                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(requestId_0),
-                                                                                                                                                alignment: _descriptor_0.alignment() }).encode() } },
-                                                                                         'member',
-                                                                                         { popeq: { cached: true,
-                                                                                                    result: undefined } }]).value),
                             'DUPLICATE_REQUEST');
     const tmp_0 = { recordId: rid_0,
                     caseRef: caseRef_0,
@@ -4340,46 +4401,46 @@ export class Contract {
     const s_0 = this._localScalar_0(context, partialProofData);
     const i_0 = index_0;
     __compactRuntime.assert(i_0 < 3n, 'NOT_KEYHOLDER');
-    const pks_0 = _descriptor_13.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                             partialProofData,
-                                                                             [
-                                                                              { dup: { n: 0 } },
-                                                                              { idx: { cached: false,
-                                                                                       pushPath: false,
-                                                                                       path: [
-                                                                                              { tag: 'value',
-                                                                                                value: { value: _descriptor_1.toValue(1n),
-                                                                                                         alignment: _descriptor_1.alignment() } },
-                                                                                              { tag: 'value',
-                                                                                                value: { value: _descriptor_1.toValue(0n),
-                                                                                                         alignment: _descriptor_1.alignment() } }] } },
-                                                                              { popeq: { cached: false,
-                                                                                         result: undefined } }]).value);
+    const pks_0 = _descriptor_7.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                            partialProofData,
+                                                                            [
+                                                                             { dup: { n: 0 } },
+                                                                             { idx: { cached: false,
+                                                                                      pushPath: false,
+                                                                                      path: [
+                                                                                             { tag: 'value',
+                                                                                               value: { value: _descriptor_1.toValue(1n),
+                                                                                                        alignment: _descriptor_1.alignment() } },
+                                                                                             { tag: 'value',
+                                                                                               value: { value: _descriptor_1.toValue(0n),
+                                                                                                        alignment: _descriptor_1.alignment() } }] } },
+                                                                             { popeq: { cached: false,
+                                                                                        result: undefined } }]).value);
     __compactRuntime.assert(this._equal_30(this._ecMulGenerator_0(s_0),
                                            i_0 === 0n ?
                                            pks_0[0] :
                                            i_0 === 1n ? pks_0[1] : pks_0[2]),
                             'NOT_KEYHOLDER');
     const rid_0 = requestId_0;
-    __compactRuntime.assert(_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                       partialProofData,
-                                                                                       [
-                                                                                        { dup: { n: 0 } },
-                                                                                        { idx: { cached: false,
-                                                                                                 pushPath: false,
-                                                                                                 path: [
-                                                                                                        { tag: 'value',
-                                                                                                          value: { value: _descriptor_1.toValue(1n),
-                                                                                                                   alignment: _descriptor_1.alignment() } },
-                                                                                                        { tag: 'value',
-                                                                                                          value: { value: _descriptor_1.toValue(11n),
-                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
-                                                                                        { push: { storage: false,
-                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(rid_0),
-                                                                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
-                                                                                        'member',
-                                                                                        { popeq: { cached: true,
-                                                                                                   result: undefined } }]).value),
+    __compactRuntime.assert(_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                      partialProofData,
+                                                                                      [
+                                                                                       { dup: { n: 0 } },
+                                                                                       { idx: { cached: false,
+                                                                                                pushPath: false,
+                                                                                                path: [
+                                                                                                       { tag: 'value',
+                                                                                                         value: { value: _descriptor_1.toValue(1n),
+                                                                                                                  alignment: _descriptor_1.alignment() } },
+                                                                                                       { tag: 'value',
+                                                                                                         value: { value: _descriptor_1.toValue(11n),
+                                                                                                                  alignment: _descriptor_1.alignment() } }] } },
+                                                                                       { push: { storage: false,
+                                                                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(rid_0),
+                                                                                                                                              alignment: _descriptor_0.alignment() }).encode() } },
+                                                                                       'member',
+                                                                                       { popeq: { cached: true,
+                                                                                                  result: undefined } }]).value),
                             'NO_SUCH_REQUEST');
     const req_0 = _descriptor_15.fromValue(__compactRuntime.queryLedgerState(context,
                                                                              partialProofData,
@@ -4411,7 +4472,7 @@ export class Contract {
     const E2_0 = this._ecMulGenerator_0(e2_0);
     __compactRuntime.assert(!this._equal_31(E2_0, this._identityPoint_0()),
                             'BAD_EPHEMERAL');
-    const S2_0 = this._ecMul_0(_descriptor_2.fromValue(__compactRuntime.queryLedgerState(context,
+    const S2_0 = this._ecMul_0(_descriptor_6.fromValue(__compactRuntime.queryLedgerState(context,
                                                                                          partialProofData,
                                                                                          [
                                                                                           { dup: { n: 0 } },
@@ -4429,27 +4490,27 @@ export class Contract {
                                e2_0);
     let tmp_0;
     const D_0 = this._ecMul_0((tmp_0 = req_0.recordId,
-                               _descriptor_7.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                         partialProofData,
-                                                                                         [
-                                                                                          { dup: { n: 0 } },
-                                                                                          { idx: { cached: false,
-                                                                                                   pushPath: false,
-                                                                                                   path: [
-                                                                                                          { tag: 'value',
-                                                                                                            value: { value: _descriptor_1.toValue(1n),
-                                                                                                                     alignment: _descriptor_1.alignment() } },
-                                                                                                          { tag: 'value',
-                                                                                                            value: { value: _descriptor_1.toValue(9n),
-                                                                                                                     alignment: _descriptor_1.alignment() } }] } },
-                                                                                          { idx: { cached: false,
-                                                                                                   pushPath: false,
-                                                                                                   path: [
-                                                                                                          { tag: 'value',
-                                                                                                            value: { value: _descriptor_0.toValue(tmp_0),
-                                                                                                                     alignment: _descriptor_0.alignment() } }] } },
-                                                                                          { popeq: { cached: false,
-                                                                                                     result: undefined } }]).value)).E,
+                               _descriptor_13.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                          partialProofData,
+                                                                                          [
+                                                                                           { dup: { n: 0 } },
+                                                                                           { idx: { cached: false,
+                                                                                                    pushPath: false,
+                                                                                                    path: [
+                                                                                                           { tag: 'value',
+                                                                                                             value: { value: _descriptor_1.toValue(1n),
+                                                                                                                      alignment: _descriptor_1.alignment() } },
+                                                                                                           { tag: 'value',
+                                                                                                             value: { value: _descriptor_1.toValue(9n),
+                                                                                                                      alignment: _descriptor_1.alignment() } }] } },
+                                                                                           { idx: { cached: false,
+                                                                                                    pushPath: false,
+                                                                                                    path: [
+                                                                                                           { tag: 'value',
+                                                                                                             value: { value: _descriptor_0.toValue(tmp_0),
+                                                                                                                      alignment: _descriptor_0.alignment() } }] } },
+                                                                                           { popeq: { cached: false,
+                                                                                                      result: undefined } }]).value)).E,
                               s_0);
     const ct_0 = [__compactRuntime.addField(this._jubjubPointX_0(D_0),
                                             this._maskOf_0(S2_0, 0n)),
@@ -4473,8 +4534,8 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(tmp_1),
                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
                                        { push: { storage: true,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_5.toValue(tmp_2),
-                                                                                              alignment: _descriptor_5.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(tmp_2),
+                                                                                              alignment: _descriptor_11.alignment() }).encode() } },
                                        { ins: { cached: false, n: 1 } },
                                        { ins: { cached: true, n: 2 } }]);
     const tmp_3 = { recordId: req_0.recordId,
@@ -4509,25 +4570,25 @@ export class Contract {
     const u_0 = used_0;
     const rid_0 = recordId_0;
     if (u_0) {
-      __compactRuntime.assert(_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                         partialProofData,
-                                                                                         [
-                                                                                          { dup: { n: 0 } },
-                                                                                          { idx: { cached: false,
-                                                                                                   pushPath: false,
-                                                                                                   path: [
-                                                                                                          { tag: 'value',
-                                                                                                            value: { value: _descriptor_1.toValue(1n),
-                                                                                                                     alignment: _descriptor_1.alignment() } },
-                                                                                                          { tag: 'value',
-                                                                                                            value: { value: _descriptor_1.toValue(9n),
-                                                                                                                     alignment: _descriptor_1.alignment() } }] } },
-                                                                                          { push: { storage: false,
-                                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(rid_0),
-                                                                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
-                                                                                          'member',
-                                                                                          { popeq: { cached: true,
-                                                                                                     result: undefined } }]).value),
+      __compactRuntime.assert(_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                        partialProofData,
+                                                                                        [
+                                                                                         { dup: { n: 0 } },
+                                                                                         { idx: { cached: false,
+                                                                                                  pushPath: false,
+                                                                                                  path: [
+                                                                                                         { tag: 'value',
+                                                                                                           value: { value: _descriptor_1.toValue(1n),
+                                                                                                                    alignment: _descriptor_1.alignment() } },
+                                                                                                         { tag: 'value',
+                                                                                                           value: { value: _descriptor_1.toValue(9n),
+                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
+                                                                                         { push: { storage: false,
+                                                                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(rid_0),
+                                                                                                                                                alignment: _descriptor_0.alignment() }).encode() } },
+                                                                                         'member',
+                                                                                         { popeq: { cached: true,
+                                                                                                    result: undefined } }]).value),
                               'NO_SUCH_RECORD');
     }
     if (u_0) {
@@ -4539,7 +4600,7 @@ export class Contract {
   async _openCase_0(context, partialProofData, caseRef_0, recordIds_0, used_0) {
     __compactRuntime.assert(this._equal_32(this._ecMulGenerator_0(this._localScalar_0(context,
                                                                                       partialProofData)),
-                                           _descriptor_2.fromValue(__compactRuntime.queryLedgerState(context,
+                                           _descriptor_6.fromValue(__compactRuntime.queryLedgerState(context,
                                                                                                      partialProofData,
                                                                                                      [
                                                                                                       { dup: { n: 0 } },
@@ -4556,25 +4617,25 @@ export class Contract {
                                                                                                                  result: undefined } }]).value)),
                             'NOT_AUDITOR');
     const key_0 = caseRef_0;
-    __compactRuntime.assert(!_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                        partialProofData,
-                                                                                        [
-                                                                                         { dup: { n: 0 } },
-                                                                                         { idx: { cached: false,
-                                                                                                  pushPath: false,
-                                                                                                  path: [
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(1n),
-                                                                                                                    alignment: _descriptor_1.alignment() } },
-                                                                                                         { tag: 'value',
-                                                                                                           value: { value: _descriptor_1.toValue(14n),
-                                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                                         { push: { storage: false,
-                                                                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
-                                                                                                                                                alignment: _descriptor_0.alignment() }).encode() } },
-                                                                                         'member',
-                                                                                         { popeq: { cached: true,
-                                                                                                    result: undefined } }]).value),
+    __compactRuntime.assert(!_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                       partialProofData,
+                                                                                       [
+                                                                                        { dup: { n: 0 } },
+                                                                                        { idx: { cached: false,
+                                                                                                 pushPath: false,
+                                                                                                 path: [
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(1n),
+                                                                                                                   alignment: _descriptor_1.alignment() } },
+                                                                                                        { tag: 'value',
+                                                                                                          value: { value: _descriptor_1.toValue(14n),
+                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                                        { push: { storage: false,
+                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
+                                                                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
+                                                                                        'member',
+                                                                                        { popeq: { cached: true,
+                                                                                                   result: undefined } }]).value),
                             'DUPLICATE_CASE');
     const count_0 = this._poolCount_0(used_0);
     __compactRuntime.assert(count_0 > 0n, 'EMPTY_CASE');
@@ -4614,8 +4675,8 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
                                        { push: { storage: true,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_12.toValue(tmp_0),
-                                                                                              alignment: _descriptor_12.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_5.toValue(tmp_0),
+                                                                                              alignment: _descriptor_5.alignment() }).encode() } },
                                        { ins: { cached: false, n: 1 } },
                                        { ins: { cached: true, n: 2 } }]);
     return [];
@@ -4633,27 +4694,27 @@ export class Contract {
     if (!this._equal_33(rid_0,
                         new Uint8Array([0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0])))
     {
-      const D_0 = this._ecMul_0(_descriptor_7.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                          partialProofData,
-                                                                                          [
-                                                                                           { dup: { n: 0 } },
-                                                                                           { idx: { cached: false,
-                                                                                                    pushPath: false,
-                                                                                                    path: [
-                                                                                                           { tag: 'value',
-                                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                                           { tag: 'value',
-                                                                                                             value: { value: _descriptor_1.toValue(9n),
-                                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                                           { idx: { cached: false,
-                                                                                                    pushPath: false,
-                                                                                                    path: [
-                                                                                                           { tag: 'value',
-                                                                                                             value: { value: _descriptor_0.toValue(rid_0),
-                                                                                                                      alignment: _descriptor_0.alignment() } }] } },
-                                                                                           { popeq: { cached: false,
-                                                                                                      result: undefined } }]).value).E,
+      const D_0 = this._ecMul_0(_descriptor_13.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                           partialProofData,
+                                                                                           [
+                                                                                            { dup: { n: 0 } },
+                                                                                            { idx: { cached: false,
+                                                                                                     pushPath: false,
+                                                                                                     path: [
+                                                                                                            { tag: 'value',
+                                                                                                              value: { value: _descriptor_1.toValue(1n),
+                                                                                                                       alignment: _descriptor_1.alignment() } },
+                                                                                                            { tag: 'value',
+                                                                                                              value: { value: _descriptor_1.toValue(9n),
+                                                                                                                       alignment: _descriptor_1.alignment() } }] } },
+                                                                                            { idx: { cached: false,
+                                                                                                     pushPath: false,
+                                                                                                     path: [
+                                                                                                            { tag: 'value',
+                                                                                                              value: { value: _descriptor_0.toValue(rid_0),
+                                                                                                                       alignment: _descriptor_0.alignment() } }] } },
+                                                                                            { popeq: { cached: false,
+                                                                                                       result: undefined } }]).value).E,
                                 s_0);
       const j_0 = __compactRuntime.mulField(slot_0, 2n);
       const ct_0 = [__compactRuntime.addField(this._jubjubPointX_0(D_0),
@@ -4680,8 +4741,8 @@ export class Contract {
                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(tmp_0),
                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
                                          { push: { storage: true,
-                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_5.toValue(tmp_1),
-                                                                                                alignment: _descriptor_5.alignment() }).encode() } },
+                                                   value: __compactRuntime.StateValue.newCell({ value: _descriptor_11.toValue(tmp_1),
+                                                                                                alignment: _descriptor_11.alignment() }).encode() } },
                                          { ins: { cached: false, n: 1 } },
                                          { ins: { cached: true, n: 2 } }]);
     }
@@ -4691,68 +4752,68 @@ export class Contract {
     const s_0 = this._localScalar_0(context, partialProofData);
     const i_0 = index_0;
     __compactRuntime.assert(i_0 < 3n, 'NOT_KEYHOLDER');
-    const pks_0 = _descriptor_13.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                             partialProofData,
-                                                                             [
-                                                                              { dup: { n: 0 } },
-                                                                              { idx: { cached: false,
-                                                                                       pushPath: false,
-                                                                                       path: [
-                                                                                              { tag: 'value',
-                                                                                                value: { value: _descriptor_1.toValue(1n),
-                                                                                                         alignment: _descriptor_1.alignment() } },
-                                                                                              { tag: 'value',
-                                                                                                value: { value: _descriptor_1.toValue(0n),
-                                                                                                         alignment: _descriptor_1.alignment() } }] } },
-                                                                              { popeq: { cached: false,
-                                                                                         result: undefined } }]).value);
+    const pks_0 = _descriptor_7.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                            partialProofData,
+                                                                            [
+                                                                             { dup: { n: 0 } },
+                                                                             { idx: { cached: false,
+                                                                                      pushPath: false,
+                                                                                      path: [
+                                                                                             { tag: 'value',
+                                                                                               value: { value: _descriptor_1.toValue(1n),
+                                                                                                        alignment: _descriptor_1.alignment() } },
+                                                                                             { tag: 'value',
+                                                                                               value: { value: _descriptor_1.toValue(0n),
+                                                                                                        alignment: _descriptor_1.alignment() } }] } },
+                                                                             { popeq: { cached: false,
+                                                                                        result: undefined } }]).value);
     __compactRuntime.assert(this._equal_34(this._ecMulGenerator_0(s_0),
                                            i_0 === 0n ?
                                            pks_0[0] :
                                            i_0 === 1n ? pks_0[1] : pks_0[2]),
                             'NOT_KEYHOLDER');
     const key_0 = caseRef_0;
-    __compactRuntime.assert(_descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                                       partialProofData,
-                                                                                       [
-                                                                                        { dup: { n: 0 } },
-                                                                                        { idx: { cached: false,
-                                                                                                 pushPath: false,
-                                                                                                 path: [
-                                                                                                        { tag: 'value',
-                                                                                                          value: { value: _descriptor_1.toValue(1n),
-                                                                                                                   alignment: _descriptor_1.alignment() } },
-                                                                                                        { tag: 'value',
-                                                                                                          value: { value: _descriptor_1.toValue(14n),
-                                                                                                                   alignment: _descriptor_1.alignment() } }] } },
-                                                                                        { push: { storage: false,
-                                                                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
-                                                                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
-                                                                                        'member',
-                                                                                        { popeq: { cached: true,
-                                                                                                   result: undefined } }]).value),
+    __compactRuntime.assert(_descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                                      partialProofData,
+                                                                                      [
+                                                                                       { dup: { n: 0 } },
+                                                                                       { idx: { cached: false,
+                                                                                                pushPath: false,
+                                                                                                path: [
+                                                                                                       { tag: 'value',
+                                                                                                         value: { value: _descriptor_1.toValue(1n),
+                                                                                                                  alignment: _descriptor_1.alignment() } },
+                                                                                                       { tag: 'value',
+                                                                                                         value: { value: _descriptor_1.toValue(14n),
+                                                                                                                  alignment: _descriptor_1.alignment() } }] } },
+                                                                                       { push: { storage: false,
+                                                                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
+                                                                                                                                              alignment: _descriptor_0.alignment() }).encode() } },
+                                                                                       'member',
+                                                                                       { popeq: { cached: true,
+                                                                                                  result: undefined } }]).value),
                             'NO_SUCH_CASE');
-    const c_0 = _descriptor_12.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                           partialProofData,
-                                                                           [
-                                                                            { dup: { n: 0 } },
-                                                                            { idx: { cached: false,
-                                                                                     pushPath: false,
-                                                                                     path: [
-                                                                                            { tag: 'value',
-                                                                                              value: { value: _descriptor_1.toValue(1n),
-                                                                                                       alignment: _descriptor_1.alignment() } },
-                                                                                            { tag: 'value',
-                                                                                              value: { value: _descriptor_1.toValue(14n),
-                                                                                                       alignment: _descriptor_1.alignment() } }] } },
-                                                                            { idx: { cached: false,
-                                                                                     pushPath: false,
-                                                                                     path: [
-                                                                                            { tag: 'value',
-                                                                                              value: { value: _descriptor_0.toValue(key_0),
-                                                                                                       alignment: _descriptor_0.alignment() } }] } },
-                                                                            { popeq: { cached: false,
-                                                                                       result: undefined } }]).value);
+    const c_0 = _descriptor_5.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                          partialProofData,
+                                                                          [
+                                                                           { dup: { n: 0 } },
+                                                                           { idx: { cached: false,
+                                                                                    pushPath: false,
+                                                                                    path: [
+                                                                                           { tag: 'value',
+                                                                                             value: { value: _descriptor_1.toValue(1n),
+                                                                                                      alignment: _descriptor_1.alignment() } },
+                                                                                           { tag: 'value',
+                                                                                             value: { value: _descriptor_1.toValue(14n),
+                                                                                                      alignment: _descriptor_1.alignment() } }] } },
+                                                                           { idx: { cached: false,
+                                                                                    pushPath: false,
+                                                                                    path: [
+                                                                                           { tag: 'value',
+                                                                                             value: { value: _descriptor_0.toValue(key_0),
+                                                                                                      alignment: _descriptor_0.alignment() } }] } },
+                                                                           { popeq: { cached: false,
+                                                                                      result: undefined } }]).value);
     const done_0 = c_0.approvals;
     __compactRuntime.assert(!(i_0 === 0n ?
                               done_0[0] :
@@ -4762,7 +4823,7 @@ export class Contract {
     const E2_0 = this._ecMulGenerator_0(e2_0);
     __compactRuntime.assert(!this._equal_35(E2_0, this._identityPoint_0()),
                             'BAD_EPHEMERAL');
-    const S2_0 = this._ecMul_0(_descriptor_2.fromValue(__compactRuntime.queryLedgerState(context,
+    const S2_0 = this._ecMul_0(_descriptor_6.fromValue(__compactRuntime.queryLedgerState(context,
                                                                                          partialProofData,
                                                                                          [
                                                                                           { dup: { n: 0 } },
@@ -4838,8 +4899,8 @@ export class Contract {
                                                  value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
                                                                                               alignment: _descriptor_0.alignment() }).encode() } },
                                        { push: { storage: true,
-                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_12.toValue(tmp_0),
-                                                                                              alignment: _descriptor_12.alignment() }).encode() } },
+                                                 value: __compactRuntime.StateValue.newCell({ value: _descriptor_5.toValue(tmp_0),
+                                                                                              alignment: _descriptor_5.alignment() }).encode() } },
                                        { ins: { cached: false, n: 1 } },
                                        { ins: { cached: true, n: 2 } }]);
     return [];
@@ -5074,7 +5135,7 @@ export function ledger(stateOrChargedState) {
                                                                                    result: undefined } }]).value);
     },
     get disclosurePk() {
-      return _descriptor_2.fromValue(__compactRuntime.queryLedgerState(context,
+      return _descriptor_6.fromValue(__compactRuntime.queryLedgerState(context,
                                                                        partialProofData,
                                                                        [
                                                                         { dup: { n: 0 } },
@@ -5091,21 +5152,21 @@ export function ledger(stateOrChargedState) {
                                                                                    result: undefined } }]).value);
     },
     get keyholderPks() {
-      return _descriptor_13.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                        partialProofData,
-                                                                        [
-                                                                         { dup: { n: 0 } },
-                                                                         { idx: { cached: false,
-                                                                                  pushPath: false,
-                                                                                  path: [
-                                                                                         { tag: 'value',
-                                                                                           value: { value: _descriptor_1.toValue(1n),
-                                                                                                    alignment: _descriptor_1.alignment() } },
-                                                                                         { tag: 'value',
-                                                                                           value: { value: _descriptor_1.toValue(0n),
-                                                                                                    alignment: _descriptor_1.alignment() } }] } },
-                                                                         { popeq: { cached: false,
-                                                                                    result: undefined } }]).value);
+      return _descriptor_7.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                       partialProofData,
+                                                                       [
+                                                                        { dup: { n: 0 } },
+                                                                        { idx: { cached: false,
+                                                                                 pushPath: false,
+                                                                                 path: [
+                                                                                        { tag: 'value',
+                                                                                          value: { value: _descriptor_1.toValue(1n),
+                                                                                                   alignment: _descriptor_1.alignment() } },
+                                                                                        { tag: 'value',
+                                                                                          value: { value: _descriptor_1.toValue(0n),
+                                                                                                   alignment: _descriptor_1.alignment() } }] } },
+                                                                        { popeq: { cached: false,
+                                                                                   result: undefined } }]).value);
     },
     get threshold() {
       return _descriptor_1.fromValue(__compactRuntime.queryLedgerState(context,
@@ -5125,7 +5186,7 @@ export function ledger(stateOrChargedState) {
                                                                                    result: undefined } }]).value);
     },
     get auditorPk() {
-      return _descriptor_2.fromValue(__compactRuntime.queryLedgerState(context,
+      return _descriptor_6.fromValue(__compactRuntime.queryLedgerState(context,
                                                                        partialProofData,
                                                                        [
                                                                         { dup: { n: 0 } },
@@ -5163,32 +5224,32 @@ export function ledger(stateOrChargedState) {
         if (args_0.length !== 0) {
           throw new __compactRuntime.CompactError(`isFull: expected 0 arguments, received ${args_0.length}`);
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(4n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(1024n),
-                                                                                                                                  alignment: _descriptor_18.alignment() }).encode() } },
-                                                                           'lt',
-                                                                           'neg',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(4n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(1024n),
+                                                                                                                                 alignment: _descriptor_18.alignment() }).encode() } },
+                                                                          'lt',
+                                                                          'neg',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       checkRoot(...args_0) {
         if (args_0.length !== 1) {
@@ -5202,31 +5263,31 @@ export function ledger(stateOrChargedState) {
                                      'struct MerkleTreeDigest<field: Field>',
                                      rt_0)
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(4n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(2n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_23.toValue(rt_0),
-                                                                                                                                  alignment: _descriptor_23.alignment() }).encode() } },
-                                                                           'member',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(4n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(2n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_22.toValue(rt_0),
+                                                                                                                                 alignment: _descriptor_22.alignment() }).encode() } },
+                                                                          'member',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       root(...args_0) {
         if (args_0.length !== 0) {
@@ -5293,32 +5354,32 @@ export function ledger(stateOrChargedState) {
         if (args_0.length !== 0) {
           throw new __compactRuntime.CompactError(`isFull: expected 0 arguments, received ${args_0.length}`);
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(5n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(1024n),
-                                                                                                                                  alignment: _descriptor_18.alignment() }).encode() } },
-                                                                           'lt',
-                                                                           'neg',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(5n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(1024n),
+                                                                                                                                 alignment: _descriptor_18.alignment() }).encode() } },
+                                                                          'lt',
+                                                                          'neg',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       checkRoot(...args_0) {
         if (args_0.length !== 1) {
@@ -5332,31 +5393,31 @@ export function ledger(stateOrChargedState) {
                                      'struct MerkleTreeDigest<field: Field>',
                                      rt_0)
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(5n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(2n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_23.toValue(rt_0),
-                                                                                                                                  alignment: _descriptor_23.alignment() }).encode() } },
-                                                                           'member',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(5n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(2n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_22.toValue(rt_0),
+                                                                                                                                 alignment: _descriptor_22.alignment() }).encode() } },
+                                                                          'member',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       root(...args_0) {
         if (args_0.length !== 0) {
@@ -5423,32 +5484,32 @@ export function ledger(stateOrChargedState) {
         if (args_0.length !== 0) {
           throw new __compactRuntime.CompactError(`isFull: expected 0 arguments, received ${args_0.length}`);
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(6n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(65536n),
-                                                                                                                                  alignment: _descriptor_18.alignment() }).encode() } },
-                                                                           'lt',
-                                                                           'neg',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(6n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(65536n),
+                                                                                                                                 alignment: _descriptor_18.alignment() }).encode() } },
+                                                                          'lt',
+                                                                          'neg',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       checkRoot(...args_0) {
         if (args_0.length !== 1) {
@@ -5462,31 +5523,31 @@ export function ledger(stateOrChargedState) {
                                      'struct MerkleTreeDigest<field: Field>',
                                      rt_0)
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(6n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(2n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_23.toValue(rt_0),
-                                                                                                                                  alignment: _descriptor_23.alignment() }).encode() } },
-                                                                           'member',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(6n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(2n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_22.toValue(rt_0),
+                                                                                                                                 alignment: _descriptor_22.alignment() }).encode() } },
+                                                                          'member',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       root(...args_0) {
         if (args_0.length !== 0) {
@@ -5553,26 +5614,26 @@ export function ledger(stateOrChargedState) {
         if (args_0.length !== 0) {
           throw new __compactRuntime.CompactError(`isEmpty: expected 0 arguments, received ${args_0.length}`);
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(7n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           'size',
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
-                                                                                                                                  alignment: _descriptor_18.alignment() }).encode() } },
-                                                                           'eq',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(7n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          'size',
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
+                                                                                                                                 alignment: _descriptor_18.alignment() }).encode() } },
+                                                                          'eq',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       size(...args_0) {
         if (args_0.length !== 0) {
@@ -5607,25 +5668,25 @@ export function ledger(stateOrChargedState) {
                                      'Bytes<32>',
                                      elem_0)
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(7n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(elem_0),
-                                                                                                                                  alignment: _descriptor_0.alignment() }).encode() } },
-                                                                           'member',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(7n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(elem_0),
+                                                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
+                                                                          'member',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       [Symbol.iterator](...args_0) {
         if (args_0.length !== 0) {
@@ -5640,26 +5701,26 @@ export function ledger(stateOrChargedState) {
         if (args_0.length !== 0) {
           throw new __compactRuntime.CompactError(`isEmpty: expected 0 arguments, received ${args_0.length}`);
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(8n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           'size',
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
-                                                                                                                                  alignment: _descriptor_18.alignment() }).encode() } },
-                                                                           'eq',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(8n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          'size',
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
+                                                                                                                                 alignment: _descriptor_18.alignment() }).encode() } },
+                                                                          'eq',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       size(...args_0) {
         if (args_0.length !== 0) {
@@ -5694,25 +5755,25 @@ export function ledger(stateOrChargedState) {
                                      'Bytes<32>',
                                      key_0)
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(8n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
-                                                                                                                                  alignment: _descriptor_0.alignment() }).encode() } },
-                                                                           'member',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(8n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
+                                                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
+                                                                          'member',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       lookup(...args_0) {
         if (args_0.length !== 1) {
@@ -5761,93 +5822,7 @@ export function ledger(stateOrChargedState) {
         if (args_0.length !== 0) {
           throw new __compactRuntime.CompactError(`isEmpty: expected 0 arguments, received ${args_0.length}`);
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(9n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           'size',
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
-                                                                                                                                  alignment: _descriptor_18.alignment() }).encode() } },
-                                                                           'eq',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
-      },
-      size(...args_0) {
-        if (args_0.length !== 0) {
-          throw new __compactRuntime.CompactError(`size: expected 0 arguments, received ${args_0.length}`);
-        }
-        return _descriptor_18.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(9n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           'size',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
-      },
-      member(...args_0) {
-        if (args_0.length !== 1) {
-          throw new __compactRuntime.CompactError(`member: expected 1 argument, received ${args_0.length}`);
-        }
-        const key_0 = args_0[0];
-        if (!(key_0.buffer instanceof ArrayBuffer && key_0.BYTES_PER_ELEMENT === 1 && key_0.length === 32)) {
-          __compactRuntime.typeError('member',
-                                     'argument 1',
-                                     'stock-and-foil.compact line 82 char 1',
-                                     'Bytes<32>',
-                                     key_0)
-        }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(9n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
-                                                                                                                                  alignment: _descriptor_0.alignment() }).encode() } },
-                                                                           'member',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
-      },
-      lookup(...args_0) {
-        if (args_0.length !== 1) {
-          throw new __compactRuntime.CompactError(`lookup: expected 1 argument, received ${args_0.length}`);
-        }
-        const key_0 = args_0[0];
-        if (!(key_0.buffer instanceof ArrayBuffer && key_0.BYTES_PER_ELEMENT === 1 && key_0.length === 32)) {
-          __compactRuntime.typeError('lookup',
-                                     'argument 1',
-                                     'stock-and-foil.compact line 82 char 1',
-                                     'Bytes<32>',
-                                     key_0)
-        }
-        return _descriptor_7.fromValue(__compactRuntime.queryLedgerState(context,
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
                                                                          partialProofData,
                                                                          [
                                                                           { dup: { n: 0 } },
@@ -5860,29 +5835,19 @@ export function ledger(stateOrChargedState) {
                                                                                           { tag: 'value',
                                                                                             value: { value: _descriptor_1.toValue(9n),
                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                          { idx: { cached: false,
-                                                                                   pushPath: false,
-                                                                                   path: [
-                                                                                          { tag: 'value',
-                                                                                            value: { value: _descriptor_0.toValue(key_0),
-                                                                                                     alignment: _descriptor_0.alignment() } }] } },
-                                                                          { popeq: { cached: false,
+                                                                          'size',
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
+                                                                                                                                 alignment: _descriptor_18.alignment() }).encode() } },
+                                                                          'eq',
+                                                                          { popeq: { cached: true,
                                                                                      result: undefined } }]).value);
       },
-      [Symbol.iterator](...args_0) {
+      size(...args_0) {
         if (args_0.length !== 0) {
-          throw new __compactRuntime.CompactError(`iter: expected 0 arguments, received ${args_0.length}`);
+          throw new __compactRuntime.CompactError(`size: expected 0 arguments, received ${args_0.length}`);
         }
-        const self_0 = state.asArray()[1].asArray()[9];
-        return self_0.asMap().keys().map(  (key) => {    const value = self_0.asMap().get(key).asCell();    return [      _descriptor_0.fromValue(key.value),      _descriptor_7.fromValue(value.value)    ];  })[Symbol.iterator]();
-      }
-    },
-    certificates: {
-      isEmpty(...args_0) {
-        if (args_0.length !== 0) {
-          throw new __compactRuntime.CompactError(`isEmpty: expected 0 arguments, received ${args_0.length}`);
-        }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
+        return _descriptor_18.fromValue(__compactRuntime.queryLedgerState(context,
                                                                           partialProofData,
                                                                           [
                                                                            { dup: { n: 0 } },
@@ -5893,15 +5858,111 @@ export function ledger(stateOrChargedState) {
                                                                                              value: { value: _descriptor_1.toValue(1n),
                                                                                                       alignment: _descriptor_1.alignment() } },
                                                                                            { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(10n),
+                                                                                             value: { value: _descriptor_1.toValue(9n),
                                                                                                       alignment: _descriptor_1.alignment() } }] } },
                                                                            'size',
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
-                                                                                                                                  alignment: _descriptor_18.alignment() }).encode() } },
-                                                                           'eq',
                                                                            { popeq: { cached: true,
                                                                                       result: undefined } }]).value);
+      },
+      member(...args_0) {
+        if (args_0.length !== 1) {
+          throw new __compactRuntime.CompactError(`member: expected 1 argument, received ${args_0.length}`);
+        }
+        const key_0 = args_0[0];
+        if (!(key_0.buffer instanceof ArrayBuffer && key_0.BYTES_PER_ELEMENT === 1 && key_0.length === 32)) {
+          __compactRuntime.typeError('member',
+                                     'argument 1',
+                                     'stock-and-foil.compact line 82 char 1',
+                                     'Bytes<32>',
+                                     key_0)
+        }
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(9n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
+                                                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
+                                                                          'member',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
+      },
+      lookup(...args_0) {
+        if (args_0.length !== 1) {
+          throw new __compactRuntime.CompactError(`lookup: expected 1 argument, received ${args_0.length}`);
+        }
+        const key_0 = args_0[0];
+        if (!(key_0.buffer instanceof ArrayBuffer && key_0.BYTES_PER_ELEMENT === 1 && key_0.length === 32)) {
+          __compactRuntime.typeError('lookup',
+                                     'argument 1',
+                                     'stock-and-foil.compact line 82 char 1',
+                                     'Bytes<32>',
+                                     key_0)
+        }
+        return _descriptor_13.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                          partialProofData,
+                                                                          [
+                                                                           { dup: { n: 0 } },
+                                                                           { idx: { cached: false,
+                                                                                    pushPath: false,
+                                                                                    path: [
+                                                                                           { tag: 'value',
+                                                                                             value: { value: _descriptor_1.toValue(1n),
+                                                                                                      alignment: _descriptor_1.alignment() } },
+                                                                                           { tag: 'value',
+                                                                                             value: { value: _descriptor_1.toValue(9n),
+                                                                                                      alignment: _descriptor_1.alignment() } }] } },
+                                                                           { idx: { cached: false,
+                                                                                    pushPath: false,
+                                                                                    path: [
+                                                                                           { tag: 'value',
+                                                                                             value: { value: _descriptor_0.toValue(key_0),
+                                                                                                      alignment: _descriptor_0.alignment() } }] } },
+                                                                           { popeq: { cached: false,
+                                                                                      result: undefined } }]).value);
+      },
+      [Symbol.iterator](...args_0) {
+        if (args_0.length !== 0) {
+          throw new __compactRuntime.CompactError(`iter: expected 0 arguments, received ${args_0.length}`);
+        }
+        const self_0 = state.asArray()[1].asArray()[9];
+        return self_0.asMap().keys().map(  (key) => {    const value = self_0.asMap().get(key).asCell();    return [      _descriptor_0.fromValue(key.value),      _descriptor_13.fromValue(value.value)    ];  })[Symbol.iterator]();
+      }
+    },
+    certificates: {
+      isEmpty(...args_0) {
+        if (args_0.length !== 0) {
+          throw new __compactRuntime.CompactError(`isEmpty: expected 0 arguments, received ${args_0.length}`);
+        }
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(10n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          'size',
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
+                                                                                                                                 alignment: _descriptor_18.alignment() }).encode() } },
+                                                                          'eq',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       size(...args_0) {
         if (args_0.length !== 0) {
@@ -5936,25 +5997,25 @@ export function ledger(stateOrChargedState) {
                                      'Bytes<32>',
                                      key_0)
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(10n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
-                                                                                                                                  alignment: _descriptor_0.alignment() }).encode() } },
-                                                                           'member',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(10n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
+                                                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
+                                                                          'member',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       lookup(...args_0) {
         if (args_0.length !== 1) {
@@ -5968,7 +6029,7 @@ export function ledger(stateOrChargedState) {
                                      'Bytes<32>',
                                      key_0)
         }
-        return _descriptor_22.fromValue(__compactRuntime.queryLedgerState(context,
+        return _descriptor_21.fromValue(__compactRuntime.queryLedgerState(context,
                                                                           partialProofData,
                                                                           [
                                                                            { dup: { n: 0 } },
@@ -5995,7 +6056,7 @@ export function ledger(stateOrChargedState) {
           throw new __compactRuntime.CompactError(`iter: expected 0 arguments, received ${args_0.length}`);
         }
         const self_0 = state.asArray()[1].asArray()[10];
-        return self_0.asMap().keys().map(  (key) => {    const value = self_0.asMap().get(key).asCell();    return [      _descriptor_0.fromValue(key.value),      _descriptor_22.fromValue(value.value)    ];  })[Symbol.iterator]();
+        return self_0.asMap().keys().map(  (key) => {    const value = self_0.asMap().get(key).asCell();    return [      _descriptor_0.fromValue(key.value),      _descriptor_21.fromValue(value.value)    ];  })[Symbol.iterator]();
       }
     },
     requests: {
@@ -6003,26 +6064,26 @@ export function ledger(stateOrChargedState) {
         if (args_0.length !== 0) {
           throw new __compactRuntime.CompactError(`isEmpty: expected 0 arguments, received ${args_0.length}`);
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(11n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           'size',
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
-                                                                                                                                  alignment: _descriptor_18.alignment() }).encode() } },
-                                                                           'eq',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(11n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          'size',
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
+                                                                                                                                 alignment: _descriptor_18.alignment() }).encode() } },
+                                                                          'eq',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       size(...args_0) {
         if (args_0.length !== 0) {
@@ -6057,25 +6118,25 @@ export function ledger(stateOrChargedState) {
                                      'Bytes<32>',
                                      key_0)
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(11n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
-                                                                                                                                  alignment: _descriptor_0.alignment() }).encode() } },
-                                                                           'member',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(11n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
+                                                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
+                                                                          'member',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       lookup(...args_0) {
         if (args_0.length !== 1) {
@@ -6124,26 +6185,26 @@ export function ledger(stateOrChargedState) {
         if (args_0.length !== 0) {
           throw new __compactRuntime.CompactError(`isEmpty: expected 0 arguments, received ${args_0.length}`);
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(12n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           'size',
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
-                                                                                                                                  alignment: _descriptor_18.alignment() }).encode() } },
-                                                                           'eq',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(12n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          'size',
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
+                                                                                                                                 alignment: _descriptor_18.alignment() }).encode() } },
+                                                                          'eq',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       size(...args_0) {
         if (args_0.length !== 0) {
@@ -6178,25 +6239,25 @@ export function ledger(stateOrChargedState) {
                                      'Bytes<32>',
                                      key_0)
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(12n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
-                                                                                                                                  alignment: _descriptor_0.alignment() }).encode() } },
-                                                                           'member',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(12n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
+                                                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
+                                                                          'member',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       lookup(...args_0) {
         if (args_0.length !== 1) {
@@ -6210,42 +6271,7 @@ export function ledger(stateOrChargedState) {
                                      'Bytes<32>',
                                      key_0)
         }
-        return _descriptor_5.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                         partialProofData,
-                                                                         [
-                                                                          { dup: { n: 0 } },
-                                                                          { idx: { cached: false,
-                                                                                   pushPath: false,
-                                                                                   path: [
-                                                                                          { tag: 'value',
-                                                                                            value: { value: _descriptor_1.toValue(1n),
-                                                                                                     alignment: _descriptor_1.alignment() } },
-                                                                                          { tag: 'value',
-                                                                                            value: { value: _descriptor_1.toValue(12n),
-                                                                                                     alignment: _descriptor_1.alignment() } }] } },
-                                                                          { idx: { cached: false,
-                                                                                   pushPath: false,
-                                                                                   path: [
-                                                                                          { tag: 'value',
-                                                                                            value: { value: _descriptor_0.toValue(key_0),
-                                                                                                     alignment: _descriptor_0.alignment() } }] } },
-                                                                          { popeq: { cached: false,
-                                                                                     result: undefined } }]).value);
-      },
-      [Symbol.iterator](...args_0) {
-        if (args_0.length !== 0) {
-          throw new __compactRuntime.CompactError(`iter: expected 0 arguments, received ${args_0.length}`);
-        }
-        const self_0 = state.asArray()[1].asArray()[12];
-        return self_0.asMap().keys().map(  (key) => {    const value = self_0.asMap().get(key).asCell();    return [      _descriptor_0.fromValue(key.value),      _descriptor_5.fromValue(value.value)    ];  })[Symbol.iterator]();
-      }
-    },
-    peers: {
-      isEmpty(...args_0) {
-        if (args_0.length !== 0) {
-          throw new __compactRuntime.CompactError(`isEmpty: expected 0 arguments, received ${args_0.length}`);
-        }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
+        return _descriptor_11.fromValue(__compactRuntime.queryLedgerState(context,
                                                                           partialProofData,
                                                                           [
                                                                            { dup: { n: 0 } },
@@ -6256,15 +6282,50 @@ export function ledger(stateOrChargedState) {
                                                                                              value: { value: _descriptor_1.toValue(1n),
                                                                                                       alignment: _descriptor_1.alignment() } },
                                                                                            { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(13n),
+                                                                                             value: { value: _descriptor_1.toValue(12n),
                                                                                                       alignment: _descriptor_1.alignment() } }] } },
-                                                                           'size',
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
-                                                                                                                                  alignment: _descriptor_18.alignment() }).encode() } },
-                                                                           'eq',
-                                                                           { popeq: { cached: true,
+                                                                           { idx: { cached: false,
+                                                                                    pushPath: false,
+                                                                                    path: [
+                                                                                           { tag: 'value',
+                                                                                             value: { value: _descriptor_0.toValue(key_0),
+                                                                                                      alignment: _descriptor_0.alignment() } }] } },
+                                                                           { popeq: { cached: false,
                                                                                       result: undefined } }]).value);
+      },
+      [Symbol.iterator](...args_0) {
+        if (args_0.length !== 0) {
+          throw new __compactRuntime.CompactError(`iter: expected 0 arguments, received ${args_0.length}`);
+        }
+        const self_0 = state.asArray()[1].asArray()[12];
+        return self_0.asMap().keys().map(  (key) => {    const value = self_0.asMap().get(key).asCell();    return [      _descriptor_0.fromValue(key.value),      _descriptor_11.fromValue(value.value)    ];  })[Symbol.iterator]();
+      }
+    },
+    peers: {
+      isEmpty(...args_0) {
+        if (args_0.length !== 0) {
+          throw new __compactRuntime.CompactError(`isEmpty: expected 0 arguments, received ${args_0.length}`);
+        }
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(13n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          'size',
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
+                                                                                                                                 alignment: _descriptor_18.alignment() }).encode() } },
+                                                                          'eq',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       size(...args_0) {
         if (args_0.length !== 0) {
@@ -6299,25 +6360,25 @@ export function ledger(stateOrChargedState) {
                                      'Bytes<32>',
                                      key_0)
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(13n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
-                                                                                                                                  alignment: _descriptor_0.alignment() }).encode() } },
-                                                                           'member',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(13n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
+                                                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
+                                                                          'member',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       lookup(...args_0) {
         if (args_0.length !== 1) {
@@ -6366,26 +6427,26 @@ export function ledger(stateOrChargedState) {
         if (args_0.length !== 0) {
           throw new __compactRuntime.CompactError(`isEmpty: expected 0 arguments, received ${args_0.length}`);
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(14n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           'size',
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
-                                                                                                                                  alignment: _descriptor_18.alignment() }).encode() } },
-                                                                           'eq',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(14n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          'size',
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_18.toValue(0n),
+                                                                                                                                 alignment: _descriptor_18.alignment() }).encode() } },
+                                                                          'eq',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       size(...args_0) {
         if (args_0.length !== 0) {
@@ -6420,25 +6481,25 @@ export function ledger(stateOrChargedState) {
                                      'Bytes<32>',
                                      key_0)
         }
-        return _descriptor_10.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(14n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { push: { storage: false,
-                                                                                     value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
-                                                                                                                                  alignment: _descriptor_0.alignment() }).encode() } },
-                                                                           'member',
-                                                                           { popeq: { cached: true,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_3.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(14n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { push: { storage: false,
+                                                                                    value: __compactRuntime.StateValue.newCell({ value: _descriptor_0.toValue(key_0),
+                                                                                                                                 alignment: _descriptor_0.alignment() }).encode() } },
+                                                                          'member',
+                                                                          { popeq: { cached: true,
+                                                                                     result: undefined } }]).value);
       },
       lookup(...args_0) {
         if (args_0.length !== 1) {
@@ -6452,34 +6513,34 @@ export function ledger(stateOrChargedState) {
                                      'Bytes<32>',
                                      key_0)
         }
-        return _descriptor_12.fromValue(__compactRuntime.queryLedgerState(context,
-                                                                          partialProofData,
-                                                                          [
-                                                                           { dup: { n: 0 } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(1n),
-                                                                                                      alignment: _descriptor_1.alignment() } },
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_1.toValue(14n),
-                                                                                                      alignment: _descriptor_1.alignment() } }] } },
-                                                                           { idx: { cached: false,
-                                                                                    pushPath: false,
-                                                                                    path: [
-                                                                                           { tag: 'value',
-                                                                                             value: { value: _descriptor_0.toValue(key_0),
-                                                                                                      alignment: _descriptor_0.alignment() } }] } },
-                                                                           { popeq: { cached: false,
-                                                                                      result: undefined } }]).value);
+        return _descriptor_5.fromValue(__compactRuntime.queryLedgerState(context,
+                                                                         partialProofData,
+                                                                         [
+                                                                          { dup: { n: 0 } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(1n),
+                                                                                                     alignment: _descriptor_1.alignment() } },
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_1.toValue(14n),
+                                                                                                     alignment: _descriptor_1.alignment() } }] } },
+                                                                          { idx: { cached: false,
+                                                                                   pushPath: false,
+                                                                                   path: [
+                                                                                          { tag: 'value',
+                                                                                            value: { value: _descriptor_0.toValue(key_0),
+                                                                                                     alignment: _descriptor_0.alignment() } }] } },
+                                                                          { popeq: { cached: false,
+                                                                                     result: undefined } }]).value);
       },
       [Symbol.iterator](...args_0) {
         if (args_0.length !== 0) {
           throw new __compactRuntime.CompactError(`iter: expected 0 arguments, received ${args_0.length}`);
         }
         const self_0 = state.asArray()[1].asArray()[14];
-        return self_0.asMap().keys().map(  (key) => {    const value = self_0.asMap().get(key).asCell();    return [      _descriptor_0.fromValue(key.value),      _descriptor_12.fromValue(value.value)    ];  })[Symbol.iterator]();
+        return self_0.asMap().keys().map(  (key) => {    const value = self_0.asMap().get(key).asCell();    return [      _descriptor_0.fromValue(key.value),      _descriptor_5.fromValue(value.value)    ];  })[Symbol.iterator]();
       }
     }
   };
@@ -6511,7 +6572,7 @@ export const pureCircuits = {
     if (!(sk_0.buffer instanceof ArrayBuffer && sk_0.BYTES_PER_ELEMENT === 1 && sk_0.length === 32)) {
       __compactRuntime.typeError('operatorIdOf',
                                  'argument 1',
-                                 'Identity.compact line 14 char 3',
+                                 'Identity.compact line 15 char 3',
                                  'Bytes<32>',
                                  sk_0)
     }
@@ -6525,7 +6586,7 @@ export const pureCircuits = {
     if (!(sk_0.buffer instanceof ArrayBuffer && sk_0.BYTES_PER_ELEMENT === 1 && sk_0.length === 32)) {
       __compactRuntime.typeError('debtorLeaf',
                                  'argument 1',
-                                 'Identity.compact line 19 char 3',
+                                 'Identity.compact line 20 char 3',
                                  'Bytes<32>',
                                  sk_0)
     }
@@ -6539,7 +6600,7 @@ export const pureCircuits = {
     if (!(sk_0.buffer instanceof ArrayBuffer && sk_0.BYTES_PER_ELEMENT === 1 && sk_0.length === 32)) {
       __compactRuntime.typeError('debtorIdOf',
                                  'argument 1',
-                                 'Identity.compact line 24 char 3',
+                                 'Identity.compact line 25 char 3',
                                  'Bytes<32>',
                                  sk_0)
     }
@@ -6553,7 +6614,7 @@ export const pureCircuits = {
     if (!(sk_0.buffer instanceof ArrayBuffer && sk_0.BYTES_PER_ELEMENT === 1 && sk_0.length === 32)) {
       __compactRuntime.typeError('sellerIdOf',
                                  'argument 1',
-                                 'Identity.compact line 29 char 3',
+                                 'Identity.compact line 30 char 3',
                                  'Bytes<32>',
                                  sk_0)
     }
@@ -6567,7 +6628,7 @@ export const pureCircuits = {
     if (!(__compactRuntime.isValidSecp256k1Point(pk_0))) {
       __compactRuntime.typeError('debtorKeyLeaf',
                                  'argument 1',
-                                 'Identity.compact line 43 char 3',
+                                 'Identity.compact line 44 char 3',
                                  'Secp256k1Point',
                                  pk_0)
     }
@@ -6581,7 +6642,7 @@ export const pureCircuits = {
     if (!(__compactRuntime.isValidSecp256k1Point(pk_0))) {
       __compactRuntime.typeError('debtorIdOfKey',
                                  'argument 1',
-                                 'Identity.compact line 48 char 3',
+                                 'Identity.compact line 49 char 3',
                                  'Secp256k1Point',
                                  pk_0)
     }
@@ -6595,7 +6656,7 @@ export const pureCircuits = {
     if (!(sk_0.buffer instanceof ArrayBuffer && sk_0.BYTES_PER_ELEMENT === 1 && sk_0.length === 32)) {
       __compactRuntime.typeError('financierLeaf',
                                  'argument 1',
-                                 'Identity.compact line 53 char 3',
+                                 'Identity.compact line 54 char 3',
                                  'Bytes<32>',
                                  sk_0)
     }
@@ -6611,21 +6672,21 @@ export const pureCircuits = {
     if (!(sk_0.buffer instanceof ArrayBuffer && sk_0.BYTES_PER_ELEMENT === 1 && sk_0.length === 32)) {
       __compactRuntime.typeError('ackNullifierOf',
                                  'argument 1',
-                                 'Identity.compact line 58 char 3',
+                                 'Identity.compact line 59 char 3',
                                  'Bytes<32>',
                                  sk_0)
     }
     if (!(typeof(sellerId_0) === 'bigint' && sellerId_0 >= 0 && sellerId_0 <= __compactRuntime.MAX_FIELD)) {
       __compactRuntime.typeError('ackNullifierOf',
                                  'argument 2',
-                                 'Identity.compact line 58 char 3',
+                                 'Identity.compact line 59 char 3',
                                  'Field',
                                  sellerId_0)
     }
     if (!(typeof(invoiceNo_0) === 'bigint' && invoiceNo_0 >= 0n && invoiceNo_0 <= 18446744073709551615n)) {
       __compactRuntime.typeError('ackNullifierOf',
                                  'argument 3',
-                                 'Identity.compact line 58 char 3',
+                                 'Identity.compact line 59 char 3',
                                  'Uint<0..18446744073709551616>',
                                  invoiceNo_0)
     }
@@ -6635,31 +6696,31 @@ export const pureCircuits = {
     if (args_0.length !== 3) {
       throw new __compactRuntime.CompactError(`ackKeyNullifierOf: expected 3 arguments (as invoked from Typescript), received ${args_0.length}`);
     }
-    const pk_0 = args_0[0];
-    const sellerId_0 = args_0[1];
+    const sk_0 = args_0[0];
+    const pk_0 = args_0[1];
     const invoiceNo_0 = args_0[2];
-    if (!(__compactRuntime.isValidSecp256k1Point(pk_0))) {
+    if (!(sk_0.buffer instanceof ArrayBuffer && sk_0.BYTES_PER_ELEMENT === 1 && sk_0.length === 32)) {
       __compactRuntime.typeError('ackKeyNullifierOf',
                                  'argument 1',
-                                 'Identity.compact line 68 char 3',
-                                 'Secp256k1Point',
-                                 pk_0)
+                                 'Identity.compact line 77 char 3',
+                                 'Bytes<32>',
+                                 sk_0)
     }
-    if (!(typeof(sellerId_0) === 'bigint' && sellerId_0 >= 0 && sellerId_0 <= __compactRuntime.MAX_FIELD)) {
+    if (!(__compactRuntime.isValidSecp256k1Point(pk_0))) {
       __compactRuntime.typeError('ackKeyNullifierOf',
                                  'argument 2',
-                                 'Identity.compact line 68 char 3',
-                                 'Field',
-                                 sellerId_0)
+                                 'Identity.compact line 77 char 3',
+                                 'Secp256k1Point',
+                                 pk_0)
     }
     if (!(typeof(invoiceNo_0) === 'bigint' && invoiceNo_0 >= 0n && invoiceNo_0 <= 18446744073709551615n)) {
       __compactRuntime.typeError('ackKeyNullifierOf',
                                  'argument 3',
-                                 'Identity.compact line 68 char 3',
+                                 'Identity.compact line 77 char 3',
                                  'Uint<0..18446744073709551616>',
                                  invoiceNo_0)
     }
-    return _dummyContract._ackKeyNullifierOf_0(pk_0, sellerId_0, invoiceNo_0);
+    return _dummyContract._ackKeyNullifierOf_0(sk_0, pk_0, invoiceNo_0);
   },
   holderTagOf: (...args_0) => {
     if (args_0.length !== 2) {
@@ -6670,14 +6731,14 @@ export const pureCircuits = {
     if (!(sk_0.buffer instanceof ArrayBuffer && sk_0.BYTES_PER_ELEMENT === 1 && sk_0.length === 32)) {
       __compactRuntime.typeError('holderTagOf',
                                  'argument 1',
-                                 'Identity.compact line 78 char 3',
+                                 'Identity.compact line 87 char 3',
                                  'Bytes<32>',
                                  sk_0)
     }
     if (!(n_0.buffer instanceof ArrayBuffer && n_0.BYTES_PER_ELEMENT === 1 && n_0.length === 32)) {
       __compactRuntime.typeError('holderTagOf',
                                  'argument 2',
-                                 'Identity.compact line 78 char 3',
+                                 'Identity.compact line 87 char 3',
                                  'Bytes<32>',
                                  n_0)
     }
@@ -6692,14 +6753,14 @@ export const pureCircuits = {
     if (!(typeof(sellerId_0) === 'bigint' && sellerId_0 >= 0 && sellerId_0 <= __compactRuntime.MAX_FIELD)) {
       __compactRuntime.typeError('sellerPayeeTagOf',
                                  'argument 1',
-                                 'Identity.compact line 93 char 3',
+                                 'Identity.compact line 102 char 3',
                                  'Field',
                                  sellerId_0)
     }
     if (!(n_0.buffer instanceof ArrayBuffer && n_0.BYTES_PER_ELEMENT === 1 && n_0.length === 32)) {
       __compactRuntime.typeError('sellerPayeeTagOf',
                                  'argument 2',
-                                 'Identity.compact line 93 char 3',
+                                 'Identity.compact line 102 char 3',
                                  'Bytes<32>',
                                  n_0)
     }
@@ -7128,7 +7189,7 @@ export const expectedVk = {
   'accept': 'b9b4f69ee47b94f59f0afc719530e641971a27b3464e91ebc346d8f0e208982d',
   'acceptBatch': 'c0bb31fa56c03e58224b2d80767fb48380936c8ae390e07815304661211230e1',
   'acknowledge': '4009d7a634fad954c7d06aee9f0d96d9e6154bd4ca83ab56af89e50e12d8a16f',
-  'acknowledgeBySignature': 'e6e2ee672fa4c4e4e9bb8f5c5dfffa7011c4ee1a63dc469b65e1e368fc7ac127',
+  'acknowledgeBySignature': 'a22ff8b30f5343f298956e336737a389ff32d42f9d97cc4695861f9feb2fd76a',
   'admitDebtor': '062b4fb2aae908b9caea59979ae01f5a1fc27baac8d7aad6687971d7f0ba0e48',
   'admitFinancier': '5128f3120462fa7f69bdc3fc7c9567b2194cecdc22c57eced5536218c965b542',
   'approveCase': 'db7cce8c530fd78b6b4e2f0c002ff93a66b24e8f2f5b7354d888edd3fbfad46f',
@@ -7142,6 +7203,7 @@ export const expectedVk = {
   'registerPeer': 'f24fd5b53619ff91e6df016eae008f8b9b99aeb8d32475e5bad37dae7caddf44',
   'release': '8396b0d39417d685b4372258960d05a18aef0096faa9043e3725a81f458cba7c',
   'requestDisclosure': '7ec9ed6449c008f08fbdebdce78816591457b9a42aecd1b0070d5e7ffb69c8db',
+  'settleInvoice': '8d8d4e276c883276b73c5a78698678f42916e48dcec0cd0b7c252614df27263d',
 };
 
 export const circuitSignatures = {
@@ -7153,7 +7215,7 @@ export const circuitSignatures = {
   'debtorIdOfKey': {pure: true, provable: false, argumentTypes: [{tag: 'Secp256k1Point'}], resultType: {tag: 'Field'}},
   'financierLeaf': {pure: true, provable: false, argumentTypes: [{tag: 'Bytes', length: 32}], resultType: {tag: 'Bytes', length: 32}},
   'ackNullifierOf': {pure: true, provable: false, argumentTypes: [{tag: 'Bytes', length: 32}, {tag: 'Field'}, {tag: 'Uint', maxval: '18446744073709551615'}], resultType: {tag: 'Bytes', length: 32}},
-  'ackKeyNullifierOf': {pure: true, provable: false, argumentTypes: [{tag: 'Secp256k1Point'}, {tag: 'Field'}, {tag: 'Uint', maxval: '18446744073709551615'}], resultType: {tag: 'Bytes', length: 32}},
+  'ackKeyNullifierOf': {pure: true, provable: false, argumentTypes: [{tag: 'Bytes', length: 32}, {tag: 'Secp256k1Point'}, {tag: 'Uint', maxval: '18446744073709551615'}], resultType: {tag: 'Bytes', length: 32}},
   'holderTagOf': {pure: true, provable: false, argumentTypes: [{tag: 'Bytes', length: 32}, {tag: 'Bytes', length: 32}], resultType: {tag: 'Field'}},
   'sellerPayeeTagOf': {pure: true, provable: false, argumentTypes: [{tag: 'Field'}, {tag: 'Bytes', length: 32}], resultType: {tag: 'Field'}},
   'fingerprint': {pure: true, provable: false, argumentTypes: [{tag: 'Struct', name: 'Invoice', elements: [{name: 'debtorId', type: {tag: 'Field'}}, {name: 'sellerId', type: {tag: 'Field'}}, {name: 'invoiceNo', type: {tag: 'Uint', maxval: '18446744073709551615'}}, {name: 'amount', type: {tag: 'Uint', maxval: '18446744073709551615'}}, {name: 'dueDate', type: {tag: 'Uint', maxval: '18446744073709551615'}}, {name: 'salt', type: {tag: 'Field'}}]}], resultType: {tag: 'Bytes', length: 32}},
@@ -7190,6 +7252,7 @@ export const circuitSignatures = {
   'release': {pure: false, provable: true, argumentTypes: [{tag: 'Bytes', length: 32}], resultType: {tag: 'Tuple', types: []}},
   'certifyBorrowingBase': {pure: false, provable: true, argumentTypes: [{tag: 'Bytes', length: 32}, {tag: 'Bytes', length: 32}, {tag: 'Uint', maxval: '18446744073709551615'}, {tag: 'Uint', maxval: '18446744073709551615'}], resultType: {tag: 'Tuple', types: []}},
   'payInvoice': {pure: false, provable: true, argumentTypes: [], resultType: {tag: 'Tuple', types: []}},
+  'settleInvoice': {pure: false, provable: true, argumentTypes: [], resultType: {tag: 'Tuple', types: []}},
   'claimAsHolder': {pure: false, provable: true, argumentTypes: [{tag: 'Bytes', length: 32}, {tag: 'Struct', name: 'UserAddress', elements: [{name: 'bytes', type: {tag: 'Bytes', length: 32}}]}], resultType: {tag: 'Tuple', types: []}},
   'claimAsSeller': {pure: false, provable: true, argumentTypes: [{tag: 'Bytes', length: 32}, {tag: 'Struct', name: 'UserAddress', elements: [{name: 'bytes', type: {tag: 'Bytes', length: 32}}]}], resultType: {tag: 'Tuple', types: []}},
   'requestDisclosure': {pure: false, provable: true, argumentTypes: [{tag: 'Bytes', length: 32}, {tag: 'Bytes', length: 32}], resultType: {tag: 'Tuple', types: []}},

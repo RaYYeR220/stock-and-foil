@@ -19,10 +19,14 @@ import {
   keyHex,
   leHex,
   pure,
+  received,
+  sentTo,
   setupRegistry,
   transcriptValues,
+  userAddress,
   type Registry,
 } from './harness.js';
+import { PledgeStatus } from '../src/index.js';
 import type { Invoice, Secp256k1Point, Secp256k1Signature } from '../src/index.js';
 import { randomField } from '../../sdk/src/crypto/scalar.js';
 
@@ -97,7 +101,7 @@ describe('a buyer that never joins can still acknowledge', () => {
     }
     // What it does publish is the key-bound ack nullifier, a Set key: that is what makes one
     // acknowledgment per (buyer key, seller, invoice number) enforceable, and non-repudiable.
-    expect(values.has(keyHex(pure.ackKeyNullifierOf(pk, invoice.sellerId, invoice.invoiceNo)))).toBe(true);
+    expect(values.has(keyHex(pure.ackKeyNullifierOf(r.seller.sk, pk, invoice.invoiceNo)))).toBe(true);
     // The ack leaf is not published: a Merkle insert stores the hash of the value, so even
     // `A = H("ack", F)` stays one preimage away from the chain.
     expect(values.has(keyHex(pure.ackLeafOf(invoice)))).toBe(false);
@@ -147,6 +151,52 @@ describe('the signature is bound to the invoice being filed', () => {
       () => r.seller.acknowledgeBySignature(invoice, pk, { r: 1n, s: 1n }),
       'BAD_ACK_SIGNATURE',
     );
+  });
+});
+
+describe('only the seller named on the invoice can file it', () => {
+  it('NOT_INVOICE_OWNER: another seller cannot file a signature it happens to hold', async () => {
+    // The signed statement omits the salt, which the buyer cannot know. Whoever holds the
+    // signature could otherwise file under a salt of their own, landing a leaf the real seller
+    // cannot reproduce while burning the receivable's one nullifier. Binding the filer closes it.
+    const r = await setupRegistry();
+    const { priv, pk, invoice } = await admittedBuyer(r);
+
+    await expectRefusal(
+      () => r.seller2.acknowledgeBySignature(invoice, pk, signAck(priv, invoice)),
+      'NOT_INVOICE_OWNER',
+    );
+  });
+
+  it('the nullifier is not computable from public data alone', async () => {
+    // A buyer's public key is public, the registry reference is printed on the invoice and
+    // invoice numbers are small integers. A nullifier keyed on those could be enumerated to read
+    // a buyer's financed book straight off the ledger, so it is keyed on the seller's secret.
+    const r = await setupRegistry();
+    const b = buyer();
+    const mine = pure.ackKeyNullifierOf(r.seller.sk, b.pk, 7001n);
+    const theirs = pure.ackKeyNullifierOf(r.seller2.sk, b.pk, 7001n);
+    expect(keyHex(mine)).not.toBe(keyHex(theirs));
+  });
+});
+
+describe('a receivable acknowledged by signature still settles', () => {
+  it('settleInvoice pays it through the registry and the seller claims the proceeds', async () => {
+    // payInvoice binds the payer to the debtor the invoice names, which a key-identified debtor
+    // can never satisfy. Without an open settlement path such a receivable would be pledgeable
+    // and never settleable.
+    const r = await setupRegistry();
+    const { priv, pk, invoice } = await admittedBuyer(r, { amount: 61_000n });
+    await r.seller.acknowledgeBySignature(invoice, pk, signAck(priv, invoice));
+
+    const paid = await r.seller.settleInvoice(invoice);
+    expect(received(paid)).toBe(invoice.amount);
+
+    const n = pure.nullifierOf(invoice);
+    expect(r.ledger().pledges.lookup(n).status).toBe(PledgeStatus.SETTLED);
+
+    const out = await r.seller.claim(n, userAddress(0xa1));
+    expect(sentTo(out, userAddress(0xa1))).toBe(invoice.amount);
   });
 });
 

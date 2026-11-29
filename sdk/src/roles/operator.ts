@@ -5,7 +5,7 @@
 import { pureCircuits } from '@stockandfoil/contract';
 import { hex } from '../bytes.js';
 import { randomBytes32 } from '../crypto/scalar.js';
-import type { TxReceipt } from '../types.js';
+import type { Secp256k1Point, TxReceipt } from '../types.js';
 import { RoleClient } from './base.js';
 
 /** A contract address as the runtime exchanges them: 32 bytes in a wrapper. */
@@ -30,6 +30,14 @@ export class OperatorClient extends RoleClient {
 
   admitDebtor(leaf: Uint8Array): Promise<TxReceipt> {
     return this.call('admitDebtor', [leaf]);
+  }
+
+  /**
+   * Admits a buyer that will never hold a Midnight key, by its ECDSA public key alone. The
+   * operator learns nothing secret: the key is public, and the leaf is its domain-separated hash.
+   */
+  admitDebtorKey(publicKey: Secp256k1Point): Promise<TxReceipt> {
+    return this.call('admitDebtor', [pureCircuits.debtorKeyLeaf(publicKey)]);
   }
 
   admitFinancier(leaf: Uint8Array): Promise<TxReceipt> {

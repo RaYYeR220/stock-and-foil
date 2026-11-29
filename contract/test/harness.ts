@@ -371,6 +371,10 @@ export class Seller extends Persona {
   ) {
     return this.call('acknowledgeBySignature', [], { invoice, debtorKey, debtorSignature, ...inputs });
   }
+  /** Settles a receivable without proving who is paying — see the circuit's own note. */
+  settleInvoice(invoice: Invoice, inputs: CallInputs = {}) {
+    return this.call('settleInvoice', [], { invoice, ...inputs });
+  }
   offer(invoice: Invoice, holderTag: bigint, expiry: bigint, inputs: CallInputs = {}) {
     return this.call('offer', [holderTag, expiry], { invoice, ephemeral: randomScalar(), ...inputs });
   }

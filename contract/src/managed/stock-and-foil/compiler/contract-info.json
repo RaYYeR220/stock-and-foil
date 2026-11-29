@@ -162,15 +162,16 @@
       "proof": false,
       "arguments": [
         {
-          "name": "pk",
+          "name": "sk",
           "type": {
-            "type-name": "Secp256k1Point"
+            "type-name": "Bytes",
+            "length": 32
           }
         },
         {
-          "name": "sellerId",
+          "name": "pk",
           "type": {
-            "type-name": "Field"
+            "type-name": "Secp256k1Point"
           }
         },
         {
@@ -1135,6 +1136,18 @@
     },
     {
       "name": "payInvoice",
+      "pure": false,
+      "proof": true,
+      "arguments": [
+      ],
+      "result-type": {
+        "type-name": "Tuple",
+        "types": [
+        ]
+      }
+    },
+    {
+      "name": "settleInvoice",
       "pure": false,
       "proof": true,
       "arguments": [

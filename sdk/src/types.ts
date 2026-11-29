@@ -7,6 +7,8 @@ import type { JubjubPoint, MerkleTreePath } from '@midnight-ntwrk/compact-runtim
 import {
   PledgeStatus,
   type CallInputs,
+  type Secp256k1Point,
+  type Secp256k1Signature,
   type Bytes32,
   type Invoice,
   type Role,
@@ -15,7 +17,7 @@ import {
 import { toHex } from './bytes.js';
 
 export { PledgeStatus };
-export type { Bytes32, CallInputs, Invoice, Role, StockAndFoilPrivateState };
+export type { Bytes32, CallInputs, Invoice, Role, Secp256k1Point, Secp256k1Signature, StockAndFoilPrivateState };
 
 /** A point on the embedded Jubjub curve, as circuits and `pureCircuits` exchange them. */
 export type Point = JubjubPoint;

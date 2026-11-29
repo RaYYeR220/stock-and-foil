@@ -28,10 +28,12 @@ import type {
 import { ttlOneHour } from '@midnightntwrk/midnight-js-utils';
 import {
   createKeystore,
+  isInsufficientDustForFeeError,
   DustAddress,
   DustWallet,
   InMemoryTransactionHistoryStorage,
   mergeWalletEntries,
+  PublicKey,
   ShieldedWallet,
   UnshieldedWallet,
   WalletEntrySchema,
@@ -150,6 +152,13 @@ export interface WalletBalances {
   readAt: string;
 }
 
+/** What a DUST registration pass did. */
+export interface DustRegistration {
+  registered: number;
+  alreadyRegistered: number;
+  txId?: string;
+}
+
 export interface HeadlessWallet {
   adapter: WalletAdapter;
   /** Bech32m unshielded address of the fee payer. */
@@ -160,6 +169,11 @@ export interface HeadlessWallet {
   payTo: UserAddress;
   /** A snapshot of NIGHT and DUST right now. */
   balances(): Promise<WalletBalances>;
+  /**
+   * Registers every unregistered NIGHT UTXO this wallet holds for DUST generation, waiting out
+   * the fee the first registration owes itself. A no-op when there is nothing to register.
+   */
+  registerForDust(log?: (line: string) => void): Promise<DustRegistration>;
   /**
    * The DUST this transaction alone would cost, in SPECK. Accurate only for proven transactions,
    * which is what the cost estimate feeds it.
@@ -246,8 +260,11 @@ export async function createHeadlessWallet(options: HeadlessWalletOptions): Prom
       txHistoryStorage: new InMemoryTransactionHistoryStorage(WalletEntrySchema, mergeWalletEntries),
       costParameters: { additionalFeeOverhead: 1_000n, feeBlocksMargin: 5 },
     },
-    shielded: (cfg: any) => ShieldedWallet(cfg),
-    unshielded: (cfg: any) => UnshieldedWallet(cfg),
+    // Each factory returns a *started* wallet, not the wallet class: the shielded and dust
+    // wallets are started from their own seed, and the unshielded one from the public half of
+    // the keystore, because it only ever needs to recognise its own outputs.
+    shielded: (cfg: any) => ShieldedWallet(cfg).startWithSeed(seeds.shielded),
+    unshielded: (cfg: any) => UnshieldedWallet(cfg).startWithPublicKey(PublicKey.fromKeyStore(keystore)),
     // `dustParameters` is left out, so the wallet uses ledger 9's initial generation rates.
     // Using the ledger's *baseline* set to price a transaction is a trap â€” mainnet's live cost
     // model is thousands of times cheaper, which is why `estimate` asks the chain instead (see
@@ -264,7 +281,7 @@ export async function createHeadlessWallet(options: HeadlessWalletOptions): Prom
     // subsystem. So generation, decay and cap are reasoned about correctly here, and nothing we
     // claim about DUST balances depends on the difference. Re-check with the same runtime call
     // if a network ever changes its dust parameters.
-    dust: (cfg: any) => DustWallet(cfg),
+    dust: (cfg: any) => DustWallet(cfg).startWithSeed(seeds.dust),
   } as any);
   await wallet.start(seeds);
 
@@ -407,6 +424,38 @@ export async function createHeadlessWallet(options: HeadlessWalletOptions): Prom
         synced: isSynced(s),
         readAt: now.toISOString(),
       };
+    },
+    /**
+     * Registers this wallet's NIGHT for DUST generation.
+     *
+     * On a test network NIGHT is native, so there is no Cardano registration to inherit and a
+     * freshly funded wallet generates nothing until it asks. A first registration pays its own fee
+     * out of the DUST its NIGHT has already generated, which is zero at the moment the NIGHT
+     * lands — so the wallet is told how long that will take and waits exactly that long rather
+     * than polling blindly.
+     */
+    async registerForDust(log: (line: string) => void = () => {}): Promise<DustRegistration> {
+      const state = await currentState();
+      const coins = (state.unshielded.availableCoins ?? []) as Array<{ meta: { registeredForDustGeneration: boolean } }>;
+      const unregistered = coins.filter((c) => !c.meta.registeredForDustGeneration);
+      if (unregistered.length === 0) return { registered: 0, alreadyRegistered: coins.length };
+
+      const sign = (data: Uint8Array) => keystore.signDataAsync(data);
+      const register = () =>
+        wallet.registerNightUtxosForDustGeneration(unregistered as never, keystore.getPublicKey(), sign as never);
+
+      log(`      registering ${unregistered.length} NIGHT UTXO(s) for DUST generation`);
+      const recipe = await register().catch(async (cause: unknown) => {
+        if (!isInsufficientDustForFeeError(cause) || cause.estimate._tag !== 'Reachable') throw cause;
+        const waitMs = Number(cause.estimate.seconds) * 1000 + 60_000;
+        log(`      not enough generated DUST for the fee yet; waiting ${Math.ceil(waitMs / 1000)}s for it`);
+        await wallet.waitForGeneratedDust(unregistered as never, cause.fee, { timeoutMs: waitMs });
+        return register();
+      });
+      const finalized = await wallet.finalizeRecipe(recipe);
+      const id = await wallet.submitTransaction(finalized);
+      log(`      registered in ${String(id)}`);
+      return { registered: unregistered.length, alreadyRegistered: coins.length - unregistered.length, txId: String(id) };
     },
     calculateFee: (tx) => wallet.calculateTransactionFee(handOver(tx, 'Finalized')),
     estimateFee: (tx) => wallet.estimateTransactionFee(handOver(tx, 'Finalized')),

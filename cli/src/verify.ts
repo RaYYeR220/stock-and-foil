@@ -31,8 +31,8 @@
 // ---------------------------------------------------------------------------------------------
 import { readdirSync, existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { indexerPublicDataProvider } from '@midnight-ntwrk/midnight-js-indexer-public-data-provider';
-import { setNetworkId, type NetworkId } from '@midnight-ntwrk/midnight-js-network-id';
+import { indexerPublicDataProvider } from '@midnightntwrk/midnight-js-indexer-public-data-provider';
+import * as RT from '@midnight-ntwrk/compact-runtime';
 import { ledger } from '@stockandfoil/contract';
 import { toPublicLedgerView, type ChainNetwork } from '@stockandfoil/sdk';
 import { WebSocket } from 'ws';
@@ -314,7 +314,6 @@ export async function verify(args: Args): Promise<number> {
   const deployment = loadDeployment(network, instance);
 
   const endpoints = cliEndpoints(args, network);
-  setNetworkId(network as NetworkId);
   const globals = globalThis as { WebSocket?: unknown };
   globals.WebSocket ??= WebSocket;
   const provider = indexerPublicDataProvider(endpoints.indexerHttpUrl, endpoints.indexerWsUrl, WebSocket as never);
@@ -326,7 +325,9 @@ export async function verify(args: Args): Promise<number> {
     );
     return 1;
   }
-  const chain: LedgerViewJson = serializeLedgerView(toPublicLedgerView(ledger(state.data)));
+  const chain: LedgerViewJson = serializeLedgerView(
+    toPublicLedgerView(ledger(state.contractState.deserialize({ v9: RT.ContractState }).data)),
+  );
 
   const evidencePath = flagValue(args, 'evidence') ?? newestEvidencePath(scope);
   if (evidencePath === undefined) {

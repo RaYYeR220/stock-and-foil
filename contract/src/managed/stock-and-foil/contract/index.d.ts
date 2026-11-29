@@ -108,6 +108,7 @@ export type ImpureCircuits<PS> = {
                        floor_0: bigint,
                        validUntil_0: bigint): Promise<__compactRuntime.CircuitResults<PS, []>>;
   payInvoice(context: __compactRuntime.CircuitContext<PS>): Promise<__compactRuntime.CircuitResults<PS, []>>;
+  settleInvoice(context: __compactRuntime.CircuitContext<PS>): Promise<__compactRuntime.CircuitResults<PS, []>>;
   claimAsHolder(context: __compactRuntime.CircuitContext<PS>,
                 n_0: Uint8Array,
                 to_0: { bytes: Uint8Array }): Promise<__compactRuntime.CircuitResults<PS, []>>;
@@ -153,6 +154,7 @@ export type ProvableCircuits<PS> = {
                        floor_0: bigint,
                        validUntil_0: bigint): Promise<__compactRuntime.CircuitResults<PS, []>>;
   payInvoice(context: __compactRuntime.CircuitContext<PS>): Promise<__compactRuntime.CircuitResults<PS, []>>;
+  settleInvoice(context: __compactRuntime.CircuitContext<PS>): Promise<__compactRuntime.CircuitResults<PS, []>>;
   claimAsHolder(context: __compactRuntime.CircuitContext<PS>,
                 n_0: Uint8Array,
                 to_0: { bytes: Uint8Array }): Promise<__compactRuntime.CircuitResults<PS, []>>;
@@ -183,8 +185,8 @@ export type PureCircuits = {
   debtorIdOfKey(pk_0: __compactRuntime.Secp256k1Point): bigint;
   financierLeaf(sk_0: Uint8Array): Uint8Array;
   ackNullifierOf(sk_0: Uint8Array, sellerId_0: bigint, invoiceNo_0: bigint): Uint8Array;
-  ackKeyNullifierOf(pk_0: __compactRuntime.Secp256k1Point,
-                    sellerId_0: bigint,
+  ackKeyNullifierOf(sk_0: Uint8Array,
+                    pk_0: __compactRuntime.Secp256k1Point,
                     invoiceNo_0: bigint): Uint8Array;
   holderTagOf(sk_0: Uint8Array, n_0: Uint8Array): bigint;
   sellerPayeeTagOf(sellerId_0: bigint, n_0: Uint8Array): bigint;
@@ -228,8 +230,8 @@ export type Circuits<PS> = {
                  sellerId_0: bigint,
                  invoiceNo_0: bigint): Promise<__compactRuntime.CircuitResults<PS, Uint8Array>>;
   ackKeyNullifierOf(context: __compactRuntime.CircuitContext<PS>,
+                    sk_0: Uint8Array,
                     pk_0: __compactRuntime.Secp256k1Point,
-                    sellerId_0: bigint,
                     invoiceNo_0: bigint): Promise<__compactRuntime.CircuitResults<PS, Uint8Array>>;
   holderTagOf(context: __compactRuntime.CircuitContext<PS>,
               sk_0: Uint8Array,
@@ -311,6 +313,7 @@ export type Circuits<PS> = {
                        floor_0: bigint,
                        validUntil_0: bigint): Promise<__compactRuntime.CircuitResults<PS, []>>;
   payInvoice(context: __compactRuntime.CircuitContext<PS>): Promise<__compactRuntime.CircuitResults<PS, []>>;
+  settleInvoice(context: __compactRuntime.CircuitContext<PS>): Promise<__compactRuntime.CircuitResults<PS, []>>;
   claimAsHolder(context: __compactRuntime.CircuitContext<PS>,
                 n_0: Uint8Array,
                 to_0: { bytes: Uint8Array }): Promise<__compactRuntime.CircuitResults<PS, []>>;

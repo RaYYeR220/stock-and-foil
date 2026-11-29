@@ -8,26 +8,26 @@
     "type": "directory",
     "contract-info.json": {
       "type": "file",
-      "size": 44912,
-      "hash": "692eb2dedd846ef042967c4298e9593a4ed2bb822d900d2201d55118eba8a5dc"
+      "size": 45138,
+      "hash": "7d38a70130bd6832c47b398dae3bec4d103900c66401a87df759ab1d0f93c9bd"
     }
   },
   "contract": {
     "type": "directory",
     "index.d.ts": {
       "type": "file",
-      "size": 25353,
-      "hash": "64ecf3f37ba4a2a299d7e72ee69c116ded24de60ea5238d1121c58be6cb83d81"
+      "size": 25688,
+      "hash": "b7c659829f3cb4c666d1ffa717c8c54e8422e2bab5104be6a0bc7c55a26248bd"
     },
     "index.js": {
       "type": "file",
-      "size": 511589,
-      "hash": "40a3de2fc694727c6de15ad3b4aa46dc195ad82ffe8dba1f3806a86af97144bf"
+      "size": 513672,
+      "hash": "dc4ad4da8716557f4587571e2bd147282b03be4d5a8dec9205ad92dca8e872c3"
     },
     "index.js.map": {
       "type": "file",
-      "size": 24135,
-      "hash": "92e121671825c5f940037054d4bbadcb1a66f4618f03e8faf3fe7c1cdcf934eb"
+      "size": 24332,
+      "hash": "7382ed8fe9ffc3cdef07b798740ca5cea0b0fd10f43f8f58a6da00b5c6d86126"
     }
   },
   "zkir": {
@@ -64,13 +64,13 @@
     },
     "acknowledgeBySignature.bzkir": {
       "type": "file",
-      "size": 6447,
-      "hash": "4eed5d04db4ab74e3c1e1ab2bcb867b1b80a3a8033c894d4cb87dbcd008ec334"
+      "size": 6686,
+      "hash": "dccfaac578b42f806e61da7478fa8b5dd39c896613a8e93d7621d30f221a436b"
     },
     "acknowledgeBySignature.zkir": {
       "type": "file",
-      "size": 23480,
-      "hash": "bc105adeea384d0a2d2122da212d560ce61300b5fde21d891c1b949f14a376b0"
+      "size": 24394,
+      "hash": "e5049f2c72a2211a1d54b647bfcfa45b5988a2ad6613186fc000cbc0e2d072ec"
     },
     "admitDebtor.bzkir": {
       "type": "file",
@@ -201,6 +201,16 @@
       "type": "file",
       "size": 3599,
       "hash": "24a55f7f423c6f1d3da9a84fa0596b2820c1e4db396f5c4f12c6649c89d6405c"
+    },
+    "settleInvoice.bzkir": {
+      "type": "file",
+      "size": 6798,
+      "hash": "2d05be46832133889aa559818c3cb067282dab3f407d3e0e341d7571f43f21e3"
+    },
+    "settleInvoice.zkir": {
+      "type": "file",
+      "size": 20493,
+      "hash": "d1fe87768377a362b868324197d386910bce55424bbf088751954801abacc4f9"
     }
   },
   "keys": {
@@ -237,13 +247,13 @@
     },
     "acknowledgeBySignature.prover": {
       "type": "file",
-      "size": 285225987,
-      "hash": "c6346699e4797b5a7fec73e7497d35b5d2fa67ce65654e4e1fe0d57cadb4d31d"
+      "size": 285226226,
+      "hash": "858e38ac2571ce7e68805bcfdc4c347e1808385acc7b33bc24e134b6484f228a"
     },
     "acknowledgeBySignature.verifier": {
       "type": "file",
       "size": 3321,
-      "hash": "e6e2ee672fa4c4e4e9bb8f5c5dfffa7011c4ee1a63dc469b65e1e368fc7ac127"
+      "hash": "a22ff8b30f5343f298956e336737a389ff32d42f9d97cc4695861f9feb2fd76a"
     },
     "admitDebtor.prover": {
       "type": "file",
@@ -374,6 +384,16 @@
       "type": "file",
       "size": 2313,
       "hash": "7ec9ed6449c008f08fbdebdce78816591457b9a42aecd1b0070d5e7ffb69c8db"
+    },
+    "settleInvoice.prover": {
+      "type": "file",
+      "size": 45099934,
+      "hash": "b65c28505f5f8ef4519db6dd25009a38a1041b7d4061c48f7e8d3513e2baa8ff"
+    },
+    "settleInvoice.verifier": {
+      "type": "file",
+      "size": 2121,
+      "hash": "8d8d4e276c883276b73c5a78698678f42916e48dcec0cd0b7c252614df27263d"
     }
   }
 }
