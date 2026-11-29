@@ -16,6 +16,38 @@ What is left is purely operational, and this page is the operation.
 
 ---
 
+## 0. What ledger 9 changed, and what it did not
+
+**Mainnet hard-forked from ledger 8 to ledger 9 on 6 November 2026**, and preview was relaunched as
+a new chain the day after — every ledger-8 contract on it, ours included, stopped existing. Three
+things on this page moved as a result:
+
+- **The toolchain is no longer split.** The old rule, "use Compact 0.31.x for mainnet whatever you
+  use elsewhere", is gone: mainnet, preprod and preview all run ledger 9 and all take compactc
+  **0.36.1**, midnight-js **5.0.3** (under the new `@midnightntwrk` scope), wallet SDK **2.0.1**
+  and proof server **9.0.2**. A wallet SDK 1.x build cannot transact on mainnet at all.
+- **A fee bug that matches our Wave 2 symptom was fixed on 17 November.** A transaction paying its
+  fee with exactly one DUST spend could be rejected with `OutsideTimeToDismiss`
+  ([ledger#838](https://github.com/midnightntwrk/midnight-ledger/issues/838)). Our three attempts
+  paid from a single sponsored DUST input. That is **consistent with** what we measured and is not
+  proof of it: we never captured the rejection reason, because the channel that would have carried
+  it is the one Blockfrost refuses. Treat it as the most likely explanation, not as a finding.
+- **Fees themselves changed:** a new floor, `min_block_price = 10`, and a new cost heuristic. Do
+  not reuse a ledger-8 fee figure; ask the chain.
+
+What did **not** change is the operational shape below: DUST still comes from cNIGHT registered on
+Cardano, there is still no mainnet faucet, and Blockfrost is now the only public route in — the
+Midnight-hosted mainnet indexer and RPC were decommissioned on 9 October and 18 November.
+
+**The honest status at the Wave 3 submission: still not deployed to mainnet.** The blocker this
+time is not the one above. Syncing a mainnet wallet through Blockfrost did not finish in either
+attempt we made — the shielded half completed once in about forty minutes, the DUST half reached
+6% and stopped. Both runs shared the machine with other work, so we are not publishing that as a
+measurement of Blockfrost; we are publishing it as the reason the deployment did not happen inside
+the window.
+
+---
+
 ## 1. Two things to acquire, in this order
 
 ### A Blockfrost project token
