@@ -82,7 +82,7 @@ export function WhatsNew() {
               title={`What changed in ${WAVE.label}.`}
               level="h1"
               small
-              dek={`Every change made since the ${WAVE.previous} submission, with what it is, why it exists and where to go and look at it. Three of them answer a note from the ${WAVE.previous} review, quoted underneath. This wave closes ${WAVE.closes}.`}
+              dek={`Every change made since the ${WAVE.previous} submission, with what it is, why it exists and where to go and look at it. Four of them answer a note from the ${WAVE.previous} review, quoted underneath. This wave closes ${WAVE.closes}.`}
             />
           </div>
 
