@@ -36,7 +36,7 @@ module Identity {
    *
    * The ordinary `debtorLeaf` identifies a debtor by a secret only they hold, which means the
    * buyer has to be onboarded, hold a Midnight key and send a transaction. Buyer onboarding is
-   * the hardest part of adopting a registry — see bizdev/adoption-path.md, step 4. A buyer whose
+   * the hardest part of adopting a registry â€” see bizdev/adoption-path.md, step 4. A buyer whose
    * accounting system already signs with an ECDSA key does not need any of that: the key itself
    * is the identity, and `acknowledgeBySignature` proves a signature under it without the buyer
    * ever touching this chain.
@@ -69,7 +69,7 @@ module Identity {
    * It is keyed on the *seller's secret* rather than on the seller's id, and that is the whole
    * point. A key-identified debtor has no secret in this system: its public key is public, the
    * registry reference is printed on the invoice, and invoice numbers are small integers. A
-   * nullifier built from those three could be enumerated by anyone — take a buyer's key, walk the
+   * nullifier built from those three could be enumerated by anyone â€” take a buyer's key, walk the
    * invoice numbers, and test each candidate against the published set to read off that buyer's
    * financed book. Keying it on `sellerSk` leaves the uniqueness property intact and makes the
    * value computable only by the seller filing it.

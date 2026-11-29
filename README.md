@@ -46,12 +46,18 @@ state; the public ledger sees only what it needs to enforce uniqueness.
 
 ## How it works
 
-Four parties, one registry contract, sixteen circuits.
+Four parties, one registry contract, eighteen circuits.
 
-1. **The buyer acknowledges.** The debtor proves membership of the registry anonymously and writes
-   one leaf into an acknowledgment tree — a commitment to the exact invoice: buyer, supplier,
-   number, amount, due date and a secret salt. A second acknowledgment of the same invoice number
-   is refused.
+1. **The buyer acknowledges — or never joins at all.** The debtor proves membership of the registry
+   anonymously and writes one leaf into an acknowledgment tree: a commitment to the exact invoice —
+   buyer, supplier, number, amount, due date and a secret salt. A second acknowledgment of the same
+   invoice number is refused.
+
+   A buyer that will never hold a key here does not have to. Its accounting system signs the
+   invoice terms with the ECDSA key it already uses, the supplier files that signature, and the
+   proof checks it **inside the circuit** against a key the operator admitted — without publishing
+   the key, the signature, or any field of the invoice. Buyer onboarding is the hardest part of
+   adopting a registry, and this is the path that removes it.
 2. **The supplier offers.** In one proof the supplier shows that the invoice is theirs, that this
    exact invoice was acknowledged by the buyer (so a forged or inflated one has no leaf), that its
    one-time marker is unused (so it isn't already pledged), and that the offer expires before the
@@ -59,7 +65,10 @@ Four parties, one registry contract, sixteen circuits.
 3. **The financier accepts.** The financier proves membership anonymously and that the offer was
    addressed to it, using a fresh per-pledge tag that cannot be linked to its other pledges.
 4. **Settlement runs through the contract.** The buyer pays the registry; the money is claimable by
-   the pledge holder, not the supplier. A settled invoice can never be pledged again.
+   the pledge holder, not the supplier. A settled invoice can never be pledged again. A buyer
+   identified only by a public key cannot prove who it is, so there is a second settlement path
+   that does not ask — holding the invoice is what authorises it, and the ledger records which of
+   the two settled, so "the buyer paid" is never confused with "somebody paid".
 
 Two more mechanisms complete it:
 
@@ -75,9 +84,11 @@ Two more mechanisms complete it:
 ```mermaid
 flowchart LR
   D[Debtor] -->|acknowledge| T[(ack tree)]
+  B[Buyer's own ECDSA key] -.->|signature checked in-circuit| T
   S[Supplier] -->|offer: proves ack + unused marker| P[(pledge markers)]
   S -.->|sealed record| R[(sealed records)]
   F[Financier] -->|accept| P
+  B[Buyer's own ECDSA key] -.->|signature verified in-circuit| T
   D -->|payInvoice| C{{settlement}}
   C -->|claim| F
   A[Auditor] -->|request| Q[(requests)]
@@ -127,7 +138,8 @@ contract/   Compact contract, witnesses, simulator test suite (see contract/READ
 sdk/        role clients over two interchangeable backends: in-process simulator and midnight-js
 cli/        key ceremony, staged deployment, the evidence scenario, on-chain verification
 web/        landing page and the app: guided replay, ledger explorer, persona workspaces
-docs/       architecture, threat model, privacy boundary
+cli/        key ceremony, staged deployment, the evidence scenario, on-chain verification
+docs/       architecture, threat model, privacy boundary, and what today's controls catch
 ```
 
 ## Testing
@@ -138,6 +150,7 @@ docs/       architecture, threat model, privacy boundary
 | `contract/test/refusals.test.ts` | one scenario per refusal code, plus lying-witness attacks |
 | `contract/test/model.property.test.ts` | random lifecycles against a reference model (fast-check) |
 | `contract/test/disclosure.test.ts` | 2-of-3 decryption, with single-share and wrong-key negative controls |
+| `contract/test/signature.test.ts` | acknowledgment by the buyer's own ECDSA key, and the controls that make it mean something: a valid signature over a *different* invoice is refused, as are a signature by another key, a garbage signature, an unadmitted key, another buyer's invoice, a replay, and a replay under a fresh salt |
 | `sdk/test/*` | record codec, key ceremony, the full scenario through the role clients |
 | `sdk/test/network.devnet.test.ts` | deploy and transact with real proofs on a local node (`DEVNET=1`) |
 
@@ -148,7 +161,21 @@ Counts and the live evidence are in [PROOF.md](./PROOF.md).
 - A buyer who colludes with a supplier can still acknowledge an invoice that does not exist. The
   registry makes that acknowledgment non-repudiable; it does not prevent it.
 - Settlement is in an unshielded token, so amounts and payer/payee addresses are public at payment
-  time. Contract custody of shielded coins is blocked upstream ([servicedesk#187](https://github.com/midnightntwrk/servicedesk/issues/187)).
+  time. Contract custody of shielded coins became possible on ledger 9 and the bug that blocked it
+  was fixed on 17 November 2026, but a contract-owned coin's Merkle index still has no supported
+  API, so shielded settlement is not shipped here.
+- **The signature path trusts what the key signs, not who holds it.** A buyer's accounting system
+  signs the invoice terms; if that key is compromised, so is every acknowledgment made under it.
+  The statement the buyer signs also omits the supplier's secret salt, because the buyer cannot
+  know it — which is why filing is restricted to the supplier the invoice names, and why the
+  one-acknowledgment rule is enforced by a nullifier the supplier alone can compute.
+- **Real e-invoicing formats are not plugged in yet.** The circuit verifies secp256k1 and
+  secp256r1 (P-256) signatures, which is the curve real HSMs and qualified certificates use — but
+  national formats mostly sign with RSA inside X.509, and a signature is not even mandatory in
+  most of the EU. A production bridge needs a per-format adapter, and this ships none.
+- **A settlement nobody proved is marked as such.** Holding the invoice is what authorises the open
+  settlement path, so a receivable acknowledged by signature can be paid at all; the ledger records
+  that the payer did not prove it was the debtor, rather than letting it look like one that did.
 - The timing of an acknowledgment and a later offer can be correlated by an observer.
 - The operator is trusted to admit participants; disclosure keys are dealt by a ceremony rather than
   generated by a distributed protocol, and two colluding keyholders could open a record off-chain
@@ -170,17 +197,22 @@ Counts and the live evidence are in [PROOF.md](./PROOF.md).
 
 - **Done since the first submission:** federation — a second, independent registry and the
   cross-registry check that makes a consortium unnecessary; fee sponsorship, so a party holding no
-  DUST can still transact; batch acceptance; case-scoped disclosure for an insolvency practitioner;
-  four more circuits, sixteen in all. See [what changed](https://stock-and-foil.vercel.app/whats-new).
-- **Mainnet: attempted, blocked on the sponsoring wallet.** Three attempts through 1AM's
-  ProofStation were accepted by the node and then invalidated in its pool, with nothing spent and
-  nothing on chain; the cause we could not exclude is the DUST input that service supplies. The
-  measurements, the exclusions and the saved reproduction are in
-  [docs/MAINNET.md](./docs/MAINNET.md).
-- **Next:** in-browser proving through 1AM, distributed key generation for the disclosure key, and
-  an ERP connector so invoices arrive signed rather than typed.
-- **After that:** the ledger-9 migration for contract events and ECDSA-signed e-invoices, shielded
-  settlement once contract custody lands, and an adapter for existing factoring platforms.
+  DUST can still transact; batch acceptance; case-scoped disclosure for an insolvency practitioner.
+  See [what changed](https://stock-and-foil.vercel.app/whats-new).
+- **Done in this wave:** the whole stack moved to **ledger 9** — Compact 0.36.1, midnight-js 5,
+  wallet SDK 2 — which is not optional, because mainnet hard-forked on 6 November 2026 and preview
+  relaunched as a new chain the day after. On top of that: **acknowledgment by the buyer's own
+  ECDSA signature**, verified in-circuit, so a buyer never has to join the registry at all; an open
+  settlement path for receivables acknowledged that way, with the ledger recording which
+  settlements the debtor actually proved; and a measured comparison against what lenders do today
+  ([docs/BASELINE.md](./docs/BASELINE.md)).
+- **Next:** distributed key generation, removing the dealer the ceremony still trusts; contract
+  events as a lender's live audit feed, now that ledger 9 has them; and an adapter for one real
+  e-invoicing format, since the circuit verifies the signature but nothing yet speaks UBL or
+  FatturaPA.
+- **The part only a real desk can give:** a pilot on a live book, measuring what the check refuses
+  that the current process would have funded, and an independent review of the contract — the gate
+  before any regulated lender can pay for this.
 
 ## Built with
 

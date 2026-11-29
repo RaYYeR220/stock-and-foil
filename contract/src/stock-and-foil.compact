@@ -48,7 +48,7 @@ export struct PledgeState {
    *
    * `payInvoice` proves it; `settleInvoice` deliberately does not, because a debtor identified
    * only by a public key holds no secret here and could never prove anything. Both put the money
-   * in the registry and both pay only the payee tag, so a financier is made whole either way —
+   * in the registry and both pay only the payee tag, so a financier is made whole either way â€”
    * but "the buyer paid" and "somebody paid" are different facts, and a registry that sells
    * evidence must not quietly conflate them.
    */
@@ -213,7 +213,7 @@ export circuit acknowledge(): [] {
  * The buyer never joins this registry: no Midnight key, no wallet, no transaction, no onboarding.
  * Its accounting system signs the invoice terms with the ECDSA key it already uses, the seller
  * hands that signature in, and the proof shows the signature is valid under a key the operator
- * admitted — without publishing the key, the signature or any invoice field.
+ * admitted â€” without publishing the key, the signature or any invoice field.
  *
  * Three bindings make it mean something, and dropping any one of them would make it vacuous:
  *   1. the key is in the debtor tree, so an arbitrary keypair cannot acknowledge;
@@ -470,7 +470,7 @@ export circuit payInvoice(): [] {
  * an ECDSA key can never satisfy: it holds no secret in this system, so an invoice acknowledged
  * through `acknowledgeBySignature` would have been pledgeable and never settleable. Rather than
  * add a second signature circuit for the money path, this one drops the question. It is also how
- * the trade actually works — a paying agent, a collection account or the buyer's bank settles,
+ * the trade actually works â€” a paying agent, a collection account or the buyer's bank settles,
  * not the buyer in person.
  *
  * Dropping the check gives nothing away, because the invoice *is* the capability: every field of

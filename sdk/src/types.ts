@@ -70,7 +70,7 @@ export interface PledgeView {
   /**
    * Whether the settlement was made by a party that proved it was the debtor this invoice names.
    * `false` on a pledge that has not settled, and on one settled through `settleInvoice`, which
-   * takes the money from anyone holding the invoice — see the contract's note on the field.
+   * takes the money from anyone holding the invoice â€” see the contract's note on the field.
    */
   debtorConfirmed: boolean;
 }

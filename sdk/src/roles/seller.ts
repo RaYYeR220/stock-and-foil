@@ -98,7 +98,7 @@ export class SellerClient extends RoleClient {
    * buyer never holds a Midnight key, joins this registry, or sends a transaction.
    *
    * `debtorKey` must already be admitted by the operator under `debtorKeyLeafOf(debtorKey)`, and
-   * the invoice's `debtorId` must be `debtorIdOfKey(debtorKey)` — `issueInvoiceTo` does that.
+   * the invoice's `debtorId` must be `debtorIdOfKey(debtorKey)` â€” `issueInvoiceTo` does that.
    * What the buyer signs is `ackMessageOf(invoice)`, a 32-byte keccak digest of the invoice terms
    * it can see; the salt is deliberately not in it, because the buyer cannot know the salt.
    */

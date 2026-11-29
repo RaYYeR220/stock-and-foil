@@ -431,7 +431,7 @@ export async function createHeadlessWallet(options: HeadlessWalletOptions): Prom
      * On a test network NIGHT is native, so there is no Cardano registration to inherit and a
      * freshly funded wallet generates nothing until it asks. A first registration pays its own fee
      * out of the DUST its NIGHT has already generated, which is zero at the moment the NIGHT
-     * lands — so the wallet is told how long that will take and waits exactly that long rather
+     * lands â€” so the wallet is told how long that will take and waits exactly that long rather
      * than polling blindly.
      */
     async registerForDust(log: (line: string) => void = () => {}): Promise<DustRegistration> {

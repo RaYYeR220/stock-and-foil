@@ -37,8 +37,14 @@ same registry from each party's side, with what that role can and cannot see.
 
 ## 3. The engineering
 
-- `contract/src/stock-and-foil.compact` — 16 circuits; `contract/README.md` documents every refusal
+- `contract/src/stock-and-foil.compact` — 18 circuits; `contract/README.md` documents every refusal
   code, the sealing construction, the time-semantics limitation and prover key sizes.
+- **A buyer never has to join.** `acknowledgeBySignature` verifies an ECDSA signature the buyer's
+  own accounting system produced, *inside the circuit*, against a key the operator admitted — and
+  recomputes the signed message from the invoice being filed, because `secp256k1EcdsaVerify` takes
+  its message hash unconstrained and a witnessed hash would prove only that the buyer once signed
+  something. The test that matters is the one where a genuine signature over a *different* invoice
+  is refused.
 - Authorization is always a proof of knowledge of a secret hashed into the ledger — never
   `ownPublicKey()`, which on Midnight is a witness and cannot authenticate anyone.
 - Private state holds the invoices; the public ledger holds commitments, one-time markers and
@@ -58,6 +64,10 @@ npm test          # contract + SDK suites; no Docker, no network
 - `contract/test/model.property.test.ts` — random lifecycles against a reference model (fast-check).
 - `contract/test/disclosure.test.ts` — 2-of-3 decryption with single-share and wrong-key negative
   controls.
+- `contract/test/signature.test.ts` — the buyer's-own-key path, and the seven refusals that make it
+  worth anything: a valid signature over a different invoice, a signature by another key, a garbage
+  signature, an unadmitted key, another buyer's invoice, a filer that is not the named seller, and
+  a replay under a fresh salt.
 - `sdk/test/network.devnet.test.ts` — deploys and transacts with **real proofs** on a local node
   (`DEVNET=1`).
 
