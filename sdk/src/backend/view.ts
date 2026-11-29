@@ -34,6 +34,7 @@ export function toPublicLedgerView(ledger: Ledger): PublicLedgerView {
       payeeTag: p.payeeTag.toString(),
       amount: p.amount,
       claimed: p.claimed,
+      debtorConfirmed: p.debtorConfirmed,
     });
   }
 

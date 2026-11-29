@@ -14,6 +14,7 @@
 import { secp256k1 } from '@noble/curves/secp256k1';
 import { describe, expect, it } from 'vitest';
 import {
+  acknowledged,
   DAY,
   expectRefusal,
   keyHex,
@@ -197,6 +198,22 @@ describe('a receivable acknowledged by signature still settles', () => {
 
     const out = await r.seller.claim(n, userAddress(0xa1));
     expect(sentTo(out, userAddress(0xa1))).toBe(invoice.amount);
+  });
+
+  it('the ledger says which settlements the debtor actually proved', async () => {
+    // Both paths put the money in and both pay only the payee tag, so a financier is made whole
+    // either way. But "the buyer paid" and "somebody paid" are different facts, and a registry
+    // that sells evidence must not conflate them.
+    const r = await setupRegistry();
+
+    const signed = await admittedBuyer(r, { invoiceNo: 7101n });
+    await r.seller.acknowledgeBySignature(signed.invoice, signed.pk, signAck(signed.priv, signed.invoice));
+    await r.seller.settleInvoice(signed.invoice);
+    expect(r.ledger().pledges.lookup(pure.nullifierOf(signed.invoice)).debtorConfirmed).toBe(false);
+
+    const byDebtor = await acknowledged(r, { invoiceNo: 7102n });
+    await r.debtor.pay(byDebtor);
+    expect(r.ledger().pledges.lookup(pure.nullifierOf(byDebtor)).debtorConfirmed).toBe(true);
   });
 });
 

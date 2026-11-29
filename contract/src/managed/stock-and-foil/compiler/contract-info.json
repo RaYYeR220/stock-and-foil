@@ -1926,6 +1926,12 @@
             "type": {
               "type-name": "Boolean"
             }
+          },
+          {
+            "name": "debtorConfirmed",
+            "type": {
+              "type-name": "Boolean"
+            }
           }
         ]
       }

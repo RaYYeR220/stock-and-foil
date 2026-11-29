@@ -43,6 +43,16 @@ export struct PledgeState {
   payeeTag: Field;
   amount: Uint<64>;
   claimed: Boolean;
+  /**
+   * Whether the party that settled proved it was the debtor this invoice names.
+   *
+   * `payInvoice` proves it; `settleInvoice` deliberately does not, because a debtor identified
+   * only by a public key holds no secret here and could never prove anything. Both put the money
+   * in the registry and both pay only the payee tag, so a financier is made whole either way —
+   * but "the buyer paid" and "somebody paid" are different facts, and a registry that sells
+   * evidence must not quietly conflate them.
+   */
+  debtorConfirmed: Boolean;
 }
 
 /** An auditor's standing request to open one sealed record, and who has approved it so far. */
@@ -293,7 +303,8 @@ export circuit offer(holderTag: Field, expiry: Uint<64>): [] {
                                   recordId: recordId,
                                   payeeTag: 0 as Field,
                                   amount: 0,
-                                  claimed: false });
+                                  claimed: false,
+                                  debtorConfirmed: false });
 }
 
 /** Proves the caller is an admitted financier against a historic root, and returns its secret. */
@@ -395,7 +406,8 @@ circuit lockSlot(inv: Invoice, used: Boolean, slot: PoolSlot, tag: Field, e: Jub
                                     recordId: sealRecord(k, inv, tag, e),
                                     payeeTag: 0 as Field,
                                     amount: 0,
-                                    claimed: false });
+                                    claimed: false,
+                                    debtorConfirmed: false });
   }
   return u ? k : pad(32, "");
 }
@@ -448,7 +460,7 @@ export circuit payInvoice(): [] {
   const sk = localSecretKey();
   const inv = callInvoice();
   assert(debtorIdOf(sk) == inv.debtorId, "NOT_YOUR_INVOICE");
-  settle(inv);
+  settle(inv, true);
 }
 
 /**
@@ -467,10 +479,10 @@ export circuit payInvoice(): [] {
  * payee tag, which is unchanged.
  */
 export circuit settleInvoice(): [] {
-  settle(callInvoice());
+  settle(callInvoice(), false);
 }
 
-circuit settle(inv: Invoice): [] {
+circuit settle(inv: Invoice, debtorConfirmed: Boolean): [] {
   const n = acknowledgedNullifier(inv);
   const amount = disclose(inv.amount);
   const sellerPayee = disclose(sellerPayeeTagOf(inv.sellerId, n));
@@ -484,7 +496,8 @@ circuit settle(inv: Invoice): [] {
                                     status: PledgeStatus.SETTLED,
                                     payeeTag: p.status == PledgeStatus.PLEDGED ? p.holderTag : sellerPayee,
                                     amount: amount,
-                                    claimed: false });
+                                    claimed: false,
+                                    debtorConfirmed: disclose(debtorConfirmed) });
   } else {
     receiveUnshielded(settlementColor, amount);
     pledges.insert(n, PledgeState { status: PledgeStatus.SETTLED,
@@ -493,7 +506,8 @@ circuit settle(inv: Invoice): [] {
                                     recordId: pad(32, ""),
                                     payeeTag: sellerPayee,
                                     amount: amount,
-                                    claimed: false });
+                                    claimed: false,
+                                    debtorConfirmed: disclose(debtorConfirmed) });
   }
 }
 
