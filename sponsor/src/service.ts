@@ -52,7 +52,7 @@ import {
   type SponsorResponse,
   type TransactionDescription,
 } from '@stockandfoil/sdk';
-import type { FinalizedTransaction } from '@midnight-ntwrk/midnight-js-protocol/ledger';
+import type { FinalizedTransaction } from '@midnightntwrk/midnight-js-protocol/v9';
 import { checkFee, checkTransaction, RateLimiter, type SponsorPolicy } from './policy.js';
 
 /** The wallet half, narrowed to what the service needs. */

@@ -8,7 +8,7 @@
 // the user's transaction back, and none of it may reach the caller or the default ledger.
 import { describe, expect, it } from 'vitest';
 import { SPONSOR_PROTOCOL_VERSION, type SponsorError, type TransactionDescription } from '@stockandfoil/sdk';
-import type { FinalizedTransaction } from '@midnight-ntwrk/midnight-js-protocol/ledger';
+import type { FinalizedTransaction } from '@midnightntwrk/midnight-js-protocol/v9';
 import { SponsorService, type SponsorLogEntry, type SponsorPolicy, type SponsorSigner } from '../src/index.js';
 
 const REGISTRY = '9be70aa1cafe0000000000000000000000000000000000000000000000033e8f7';

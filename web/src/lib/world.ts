@@ -188,9 +188,9 @@ export class SandboxWorld {
    * it deploys the same one again: same operator id, same membership leaves, same invoice
    * fingerprints, which is what makes a stored ledger meaningful after a reload.
    */
-  static create(identities?: SandboxIdentities): SandboxWorld {
+  static async create(identities?: SandboxIdentities): Promise<SandboxWorld> {
     const keys = identities?.registry ?? generateRegistryKeys();
-    const backend = SimulatorBackend.deploy({
+    const backend = await SimulatorBackend.deploy({
       constructorArgs: keys.constructorArgs,
       operator: keys.operator,
       now: T0,

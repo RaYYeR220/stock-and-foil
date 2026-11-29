@@ -61,12 +61,12 @@ export function saveWorld(world: SandboxWorld): void {
  * The world this tab left behind, redeployed and restored — or `null` when there is nothing
  * stored, or what is stored cannot be read back. The caller treats `null` as a first visit.
  */
-export function loadWorld(): SandboxWorld | null {
+export async function loadWorld(): Promise<SandboxWorld | null> {
   try {
     const text = storage()?.getItem(KEY);
     if (!text) return null;
     const stored = decodeSnapshot<StoredWorld>(text);
-    const world = SandboxWorld.create(stored.identities);
+    const world = await SandboxWorld.create(stored.identities);
     world.restore({ ledger: stored.ledger, book: stored.book });
     // Project the restored ledger once: a state from an older build of the contract throws here,
     // where it is still a clean fall back to a fresh world.

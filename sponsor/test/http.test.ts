@@ -15,7 +15,7 @@ import {
   SponsorError,
   type TransactionDescription,
 } from '@stockandfoil/sdk';
-import type { FinalizedTransaction } from '@midnight-ntwrk/midnight-js-protocol/ledger';
+import type { FinalizedTransaction } from '@midnightntwrk/midnight-js-protocol/v9';
 import { createSponsorServer, SponsorService, type SponsorPolicy, type SponsorSigner } from '../src/index.js';
 
 const REGISTRY = '9be70aa1cafe0000000000000000000000000000000000000000000000033e8f7';

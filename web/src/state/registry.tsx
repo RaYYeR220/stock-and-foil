@@ -62,8 +62,8 @@ export function RegistryProvider({ children }: { children: ReactNode }) {
       try {
         // A world this tab built earlier comes back as it was left, admissions included. Only a
         // first visit runs the admissions, and only a first visit starts from an empty ledger.
-        const restored = loadWorld();
-        const created = restored ?? SandboxWorld.create();
+        const restored = await loadWorld();
+        const created = restored ?? (await SandboxWorld.create());
         if (!restored) await created.admitParties();
         if (cancelled) return;
         saveWorld(created);
