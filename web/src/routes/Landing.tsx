@@ -285,7 +285,7 @@ export function Landing() {
                 <a href="#refusals">Refusals</a>
               </li>
               <li>
-                <Link to="/whats-new">New in Wave 2</Link>
+                <Link to="/whats-new">New in Wave 3</Link>
               </li>
               <li>
                 <Link to="/proof">Proof</Link>

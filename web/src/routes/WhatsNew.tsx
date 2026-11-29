@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 //
-// What changed in Wave 2. A changelog for somebody who saw the previous submission: each item is
+// What changed in Wave 3. A changelog for somebody who saw the previous submission: each item is
 // what it is, why it exists, and a link to the thing itself. Items that have not landed are
 // printed as unfinished rather than left out.
 import { Link } from 'react-router-dom';
@@ -112,7 +112,7 @@ export function WhatsNew() {
             <p>
               Every shipped item above is a page you can open right now. The registry itself runs in your browser tab
               with no wallet and no install: the <Link to="/app/replay">guided replay</Link> drives the compiled
-              contract through seventeen steps, three of which are refused by the contract’s own asserts. What was
+              contract through nineteen steps, six of which are refused by the contract’s own asserts. What was
               deployed, and what was run against it, is on <Link to="/proof">the proof page</Link>, generated from the
               files the command-line tool wrote.
             </p>

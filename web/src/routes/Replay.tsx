@@ -230,7 +230,7 @@ export function Replay() {
           title="The First Brands replay."
           level="h1"
           small
-          dek={`One receivable, ${REPLAY_STEPS.length} steps: acknowledged, offered, pledged, paid, disclosed — and five frauds refused on the way. Every step is a real circuit call in this tab, and every refusal is the contract's own assert.`}
+          dek={`One receivable, ${REPLAY_STEPS.length} steps: acknowledged, offered, pledged, paid, disclosed — and six frauds refused on the way. Every step is a real circuit call in this tab, and every refusal is the contract's own assert.`}
         />
       </div>
 
