@@ -573,6 +573,14 @@ export async function scenario(args: Args): Promise<number> {
         run: async () => asOutcome(await seller.settleInvoice(invoices[SIGNED_KEY]!)),
       },
       {
+        id: 'claim-signed',
+        label: `Nobody financed #${SIGNED_KEY}, so the seller takes its proceeds`,
+        circuit: 'claimAsSeller',
+        persona: 'seller',
+        run: async () =>
+          asOutcome(await seller.claim(pureCircuits.nullifierOf(invoices[SIGNED_KEY]!), session.wallet.payTo)),
+      },
+      {
         id: 'offer-1001-a',
         label: 'Seller offers #1001 to financier A',
         circuit: 'offer',

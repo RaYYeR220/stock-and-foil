@@ -1,0 +1,1050 @@
+{
+  "project": "Stock & Foil",
+  "network": "preview",
+  "contractAddress": "6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418",
+  "compactVersion": "0.31.1",
+  "startedAt": "2026-11-29T03:35:56.225Z",
+  "finishedAt": "2026-11-29T03:59:09.043Z",
+  "explorer": {
+    "tx": "https://preview.midnightexplorer.com/transactions/{txHash}",
+    "contract": "https://preview.midnightexplorer.com/contracts/{address}",
+    "block": "https://preview.midnightexplorer.com/blocks/{height}",
+    "subscanBlock": "https://midnight-preview.subscan.io/block/{height}"
+  },
+  "deployment": {
+    "deployTx": {
+      "identifier": "004d6bb290d3b1685abe7d78cd5b2fd47f4354603045d65c0c02c8512bc58b2969",
+      "txHash": "b53518df001ff93ae9179866d4e0ebd38aa2d8a51de7c90ce01a6369d3a990c3",
+      "blockHeight": 317309,
+      "blockHash": "97f62e6f9d8912228296e224fec8290e4aa78e624a9f2385c27e2e461eb81078",
+      "blockTimestamp": "2026-11-29T02:48:54.000Z",
+      "feeSpeck": "12499963200000001",
+      "status": "SUCCESS"
+    },
+    "maintenanceTxs": [
+      {
+        "circuit": "certifyBorrowingBase",
+        "identifier": "00c54b7fbbf9a8c87e8658f8653eb933df544eb889996603120937956f2d2819b7",
+        "txHash": "f81082b6632e459b1d13cdd5805adb98f44901d67ee41bbdd8dbf054f8a1d27b",
+        "blockHeight": 317313,
+        "blockHash": "563a0d5481f7ed220807579811745e436a1aa009a8b0c9133b6d372411034375",
+        "blockTimestamp": "2026-11-29T02:49:18.000Z",
+        "feeSpeck": "1258081371428572",
+        "status": "SUCCESS"
+      },
+      {
+        "circuit": "payInvoice",
+        "identifier": "00cb2824e1c633de9778f72fa1449489f4f2e474953029e37a346e8c420765e120",
+        "txHash": "9f563bcb4aaf7bf9ad30d8e60c7503ffcafe2cdb7c31f43d27b7302145a788ee",
+        "blockHeight": 317316,
+        "blockHash": "a24838a532533266dcc1609738e4c3c4ab5313dae86909849361807185e42b88",
+        "blockTimestamp": "2026-11-29T02:49:36.000Z",
+        "feeSpeck": "1164578514285715",
+        "status": "SUCCESS"
+      },
+      {
+        "circuit": "settleInvoice",
+        "identifier": "009541f32605c08061c01dd40dff89ab3a18835d20c71274b8e40668b4729443c0",
+        "txHash": "80a12abc50085d8f049ebdc89e9533169fd82a343b6f5eb83232f3792e550234",
+        "blockHeight": 317320,
+        "blockHash": "a46af4618d4284333d3a141c67434be4fbddd093c45a04ce88b70b0c140e8a1c",
+        "blockTimestamp": "2026-11-29T02:50:00.001Z",
+        "feeSpeck": "1165972800000001",
+        "status": "SUCCESS"
+      },
+      {
+        "circuit": "claimAsHolder",
+        "identifier": "00c7a2f439f727dc5788e330c0e91564076d50ced0ebe8bbb848043ecf41155540",
+        "txHash": "9265f63237ed7129bbeaf569b61f03ccf6b044f181922d3075a7224e9f9f1e11",
+        "blockHeight": 317324,
+        "blockHash": "e5b06c03121a84e9b1a0a7030c331bff39b2ee9dd52410d75186d6b24e260457",
+        "blockTimestamp": "2026-11-29T02:50:24.000Z",
+        "feeSpeck": "1165972800000001",
+        "status": "SUCCESS"
+      },
+      {
+        "circuit": "claimAsSeller",
+        "identifier": "007aa9465aa61918f24af0f2120fd7802e8c3a8f9cc687ca09efd8cfece549572b",
+        "txHash": "bd19d0c8a828de59eea0201f4ec67139e4ccd7685d24beed7ddcf8fca33cdcfd",
+        "blockHeight": 317327,
+        "blockHash": "d53f70e9aaed3984cf9ac0a17db508d4405800bb1de21d1f64fee36179d9df9d",
+        "blockTimestamp": "2026-11-29T02:50:42.000Z",
+        "feeSpeck": "1165972800000001",
+        "status": "SUCCESS"
+      },
+      {
+        "circuit": "requestDisclosure",
+        "identifier": "0093ff4850be6473b691caa213870aa30e43faf7346a7293aabefcd64060721fa2",
+        "txHash": "916ba6ba3485909d48f2ca7a9a172a563b6508ca06147d3d928fc3e79e2d2508",
+        "blockHeight": 317330,
+        "blockHash": "3e12d4f7a53954dfa5f0d41a8b385faef47e50c8bd8494aa22f5de9f46dcc651",
+        "blockTimestamp": "2026-11-29T02:51:00.000Z",
+        "feeSpeck": "1256692800000001",
+        "status": "SUCCESS"
+      },
+      {
+        "circuit": "approveDisclosure",
+        "identifier": "001faf3431270f7932a4a40c12e879b09c6f64833dbaf97def5cafb9acad2fed6b",
+        "txHash": "5b0153539010b0805b78dd2f505d6c70c799734474e9295293bc8810408e73da",
+        "blockHeight": 317333,
+        "blockHash": "74a91582f5a0f3757bbc89fb90e2f4e3e9134c5d6f388db6fb5f7d8410f4720d",
+        "blockTimestamp": "2026-11-29T02:51:18.000Z",
+        "feeSpeck": "1256692800000001",
+        "status": "SUCCESS"
+      },
+      {
+        "circuit": "openCase",
+        "identifier": "00e3f40a1657e4f4daf2168219a779a8ef50c652273b80f5b7b84e671d5c626a31",
+        "txHash": "22a240b3b8419bdd4226f376ba845e25ea71801cd911bec8b2993cd3f62295a3",
+        "blockHeight": 317336,
+        "blockHash": "42cb1e7dae21ebaa6b5138a73c2312114aae1125fd446132cb5f621bcd0323ef",
+        "blockTimestamp": "2026-11-29T02:51:36.000Z",
+        "feeSpeck": "919264228571429",
+        "status": "SUCCESS"
+      },
+      {
+        "circuit": "approveCase",
+        "identifier": "001d6a2d5326570a5789981483d504ab505ec4083f7c817fc573dc0e4fad9a890f",
+        "txHash": "7de54eacbe09112f854aa2ac199dd114e1d8958f44f0fd488c7b98694bc06e10",
+        "blockHeight": 317340,
+        "blockHash": "b90d1684dc10b7fa1de8fdfabfcf3893f0b39e5bb2cb5e3f333c9dfc941b5145",
+        "blockTimestamp": "2026-11-29T02:52:00.001Z",
+        "feeSpeck": "1253909942857143",
+        "status": "SUCCESS"
+      }
+    ]
+  },
+  "steps": [
+    {
+      "id": "admit-debtor",
+      "label": "Operator admits the debtor after off-chain KYB",
+      "circuit": "admitDebtor",
+      "persona": "operator",
+      "txId": "00f85d0c12ca236c7817ea06a601fd909fcd67877a862da19b0690e8313e554cab",
+      "blockHeight": 317782,
+      "durationMs": 36244,
+      "at": "2026-11-29T03:36:32.485Z",
+      "txHash": "bac3c4a7b022b7b8efddc4ab148dac17f1cabaaa6155e92a4bd9f710e2b3aca1",
+      "blockHash": "71ba2d0b23b226ff090ee35827a19573b3fc0d4f589e1fa84d2fecc0c0578310",
+      "blockTimestamp": "2026-11-29T03:36:18.000Z",
+      "feeSpeck": "886944685714286"
+    },
+    {
+      "id": "admit-financier-a",
+      "label": "Operator admits financier A",
+      "circuit": "admitFinancier",
+      "persona": "operator",
+      "txId": "006b0a34c1bd3043128b7b3cc511be6160e8aafe35a9ef4755c2411bb5e638ce06",
+      "blockHeight": 317786,
+      "durationMs": 22549,
+      "at": "2026-11-29T03:36:55.041Z",
+      "txHash": "f0ffbe8363521379b8308b446a77a637cc46c96ea1ecb98f3256f03cb1b86e1d",
+      "blockHash": "b472c61bf12488b4a897db37417dc6d8b24d05e072ae9f348dbbd46a517b6f08",
+      "blockTimestamp": "2026-11-29T03:36:42.001Z",
+      "feeSpeck": "239725257142858"
+    },
+    {
+      "id": "admit-financier-b",
+      "label": "Operator admits financier B",
+      "circuit": "admitFinancier",
+      "persona": "operator",
+      "txId": "00ee1f58d529fc1a347311bf3e9127fd3fa8fb49535f31a12cfa449d47f197ee1e",
+      "blockHeight": 317789,
+      "durationMs": 18734,
+      "at": "2026-11-29T03:37:13.776Z",
+      "txHash": "780c4421894e77cce9ec3d2c9543162034a4e8a17f44d53c4ef0ced139601a5f",
+      "blockHash": "86fb5efa49f2793c13174bda1314efc46a5a3fcd4bce2d83320416e9eeec8735",
+      "blockTimestamp": "2026-11-29T03:37:00.000Z",
+      "feeSpeck": "239719542857143"
+    },
+    {
+      "id": "acknowledge-1001",
+      "label": "Debtor acknowledges invoice #1001 for $2,300.00",
+      "circuit": "acknowledge",
+      "persona": "debtor",
+      "txId": "00a97ef1e2b52ada812c325bdc56015b74e8b5a489fb5727ef03e7de467f034a42",
+      "blockHeight": 317798,
+      "durationMs": 53466,
+      "at": "2026-11-29T03:38:07.243Z",
+      "txHash": "7264d21df2676526948a7978add01360f34ebbabc0467786a61426740551131a",
+      "blockHash": "022d6c3ea476f37bbbe4d3f2c108ed261935359ad57adb8f62a87c8ce2ab2e4b",
+      "blockTimestamp": "2026-11-29T03:37:54.000Z",
+      "feeSpeck": "299388114285715"
+    },
+    {
+      "id": "admit-debtor-key",
+      "label": "Operator admits a buyer by public key alone, which is all it will ever have",
+      "circuit": "admitDebtor",
+      "persona": "operator",
+      "txId": "0089d03e7bf2147ce670cded3dd620a9e2a79b7f81a24670b0e04c2670a6723e21",
+      "blockHeight": 317802,
+      "durationMs": 24850,
+      "at": "2026-11-29T03:38:32.097Z",
+      "txHash": "445f6bfec9ff6a1cd4a46f9aa72d55d1d48c17bdd95a634f54b5c5574480303d",
+      "blockHash": "9c1b0cddd65832af1f564d73ccf2bf4cc3d7a8e178e0ed2b701e51a4f5c30cd9",
+      "blockTimestamp": "2026-11-29T03:38:18.000Z",
+      "feeSpeck": "239649828456603"
+    },
+    {
+      "id": "fraud-signed-wrong-invoice",
+      "label": "Fraud 0, a real signature over the wrong invoice: #3001 re-priced tenfold",
+      "circuit": "acknowledgeBySignature",
+      "persona": "seller",
+      "refused": "BAD_ACK_SIGNATURE",
+      "durationMs": 1109,
+      "at": "2026-11-29T03:38:33.210Z",
+      "note": "The buyer\u2019s signature does not cover these invoice terms, or was not made by the key the operator admitted."
+    },
+    {
+      "id": "acknowledge-by-signature",
+      "label": "A buyer that never joined acknowledges #3001 for $610.00",
+      "circuit": "acknowledgeBySignature",
+      "persona": "seller",
+      "txId": "0049284757e729fdbb34c7f952c2d13efe3b99f810bd1641aac5bc87e13e4b8623",
+      "blockHeight": 317850,
+      "durationMs": 286433,
+      "at": "2026-11-29T03:43:19.653Z",
+      "txHash": "3e8c79002d65e3f972b857609b6c80c13e0e9790b7d4380e3f4dd16efeb7d34a",
+      "blockHash": "0b27629d86d204f45b4ceefdfd049f9080bccaf3adcb202416994ca17bba3c98",
+      "blockTimestamp": "2026-11-29T03:43:06.000Z",
+      "feeSpeck": "271331428571429"
+    },
+    {
+      "id": "settle-signed",
+      "label": "#3001 settles through the registry, with no debtor to prove it",
+      "circuit": "settleInvoice",
+      "persona": "seller",
+      "txId": "00425cffaa2eae7060b0c1defae818e6a07eabbe13b7e4b2b46b6e44b793ad0060",
+      "blockHeight": 317856,
+      "durationMs": 36002,
+      "at": "2026-11-29T03:43:55.658Z",
+      "txHash": "e704ce4208aebb434fdb4991ccadc46c3deba7e5d8088ad5f6627478eae66f00",
+      "blockHash": "224d8b590eca1fffad201b55f63f869c87b4c5a8debcf241fbb89e4bf567d1b4",
+      "blockTimestamp": "2026-11-29T03:43:42.001Z",
+      "feeSpeck": "425133524716903"
+    },
+    {
+      "id": "offer-1001-a",
+      "label": "Seller offers #1001 to financier A",
+      "circuit": "offer",
+      "persona": "seller",
+      "txId": "00ff5a1c1d2af09d9033da80df33b60833c116a5fc9e8c4ca7cfac351d0a77b50a",
+      "blockHeight": 317864,
+      "durationMs": 48142,
+      "at": "2026-11-29T03:44:43.804Z",
+      "txHash": "1ade648809868de961807adfaced9c7a40d225a37e6acd414d85481d6c645608",
+      "blockHash": "b29662a5625489e06affc47719fc547668e86f765a0353a86c88b64fad6bd9b4",
+      "blockTimestamp": "2026-11-29T03:44:30.000Z",
+      "feeSpeck": "245125257142858"
+    },
+    {
+      "id": "accept-1001-a",
+      "label": "Financier A accepts: the receivable is pledged",
+      "circuit": "accept",
+      "persona": "financierA",
+      "txId": "00814ed7b2129a45bcce5c7274d9614ffbaf30c4ffe8957c4d5c8cbf21ac72eea3",
+      "blockHeight": 317871,
+      "durationMs": 62143,
+      "at": "2026-11-29T03:45:45.954Z",
+      "txHash": "ea3d7d2ea4677ddf417f05506301f10852e0b376322bc14d8a0212e08c94543e",
+      "blockHash": "2ee21f506c8a7dabb2036bb2c028bf58abffd00a4c0735760b6e1c89894e8726",
+      "blockTimestamp": "2026-11-29T03:45:12.000Z",
+      "feeSpeck": "241148114285715"
+    },
+    {
+      "id": "fraud-forged",
+      "label": "Fraud 1, forged: an invoice the debtor never owed",
+      "circuit": "offer",
+      "persona": "seller",
+      "refused": "NOT_ACKNOWLEDGED",
+      "durationMs": 596,
+      "at": "2026-11-29T03:45:46.552Z",
+      "note": "The debtor never acknowledged this invoice, at this amount, with these terms."
+    },
+    {
+      "id": "fraud-inflated",
+      "label": "Fraud 2, inflated: #1001 re-priced tenfold to $23,000.00",
+      "circuit": "offer",
+      "persona": "seller",
+      "refused": "NOT_ACKNOWLEDGED",
+      "durationMs": 458,
+      "at": "2026-11-29T03:45:47.012Z",
+      "note": "The debtor never acknowledged this invoice, at this amount, with these terms."
+    },
+    {
+      "id": "fraud-double-pledge",
+      "label": "Fraud 3, double pledge: #1001 offered to financier B while A holds it",
+      "circuit": "offer",
+      "persona": "seller",
+      "refused": "ALREADY_ENCUMBERED",
+      "durationMs": 532,
+      "at": "2026-11-29T03:45:47.545Z",
+      "note": "This receivable is already pledged to a financier."
+    },
+    {
+      "id": "release-1001",
+      "label": "Financier A releases the pledge",
+      "circuit": "release",
+      "persona": "financierA",
+      "txId": "008c1159930f3aa2bd60d2344a1b7657866876ea87130edcd524e09df7a30d1939",
+      "blockHeight": 317879,
+      "durationMs": 27767,
+      "at": "2026-11-29T03:46:15.313Z",
+      "txHash": "099ccf8c333947ca1b997ffd1cfc9a968503ee93795fb70d7b42e27a14c65349",
+      "blockHash": "600ecc61d9b3eebdb13877bc3a1fa3c26dd8da1d102beba7694bd44660d5e4fb",
+      "blockTimestamp": "2026-11-29T03:46:00.000Z",
+      "feeSpeck": "240050971428572"
+    },
+    {
+      "id": "offer-1001-b",
+      "label": "Seller re-offers #1001, now legitimately, to financier B",
+      "circuit": "offer",
+      "persona": "seller",
+      "txId": "00ffb82ef1dc76b276b679eef6d5d9de2b98a27ba5c4ea39e3d9e600314e325eed",
+      "blockHeight": 317888,
+      "durationMs": 52549,
+      "at": "2026-11-29T03:47:07.865Z",
+      "txHash": "b7c9cd3d6d350761909f55d6427340b87d169ee0d28efcef585fb0f177ece35c",
+      "blockHash": "905dcab4440b7e5bce444d18b014b733c1c32f8aaa2fc62f80d1fe0ae05b0ec5",
+      "blockTimestamp": "2026-11-29T03:46:54.001Z",
+      "feeSpeck": "246085257142858"
+    },
+    {
+      "id": "accept-1001-b",
+      "label": "Financier B accepts and funds the receivable",
+      "circuit": "accept",
+      "persona": "financierB",
+      "txId": "00ae2293790da89022dcf41f16063f9f036843f06f5d436cb7c7464698f382d32d",
+      "blockHeight": 317893,
+      "durationMs": 30455,
+      "at": "2026-11-29T03:47:38.321Z",
+      "txHash": "bc8640d3840271e309b1f945335a821b76a9eafc6064de579f04fdb90679c972",
+      "blockHash": "43608ccddee03fbfe6128c85fb63429e773fa7610df1123271a5c9f54cd9b41a",
+      "blockTimestamp": "2026-11-29T03:47:24.000Z",
+      "feeSpeck": "241108114285715"
+    },
+    {
+      "id": "pay-1001",
+      "label": "Debtor pays $2,300.00 into the registry",
+      "circuit": "payInvoice",
+      "persona": "debtor",
+      "txId": "00b95b3e7d27d4028daa762a3c67fbf7457388854bf8262ddb5902d9ed4c2cb223",
+      "blockHeight": 317902,
+      "durationMs": 55604,
+      "at": "2026-11-29T03:48:33.947Z",
+      "txHash": "d328185cdfd173ca5a1e10b955e29c2d4db9ef2369ada02ffafa85e136ef6353",
+      "blockHash": "9b37f1dc7accf1d99d57eaaa5a8f6d5b386484fc7a1b0257d2902fb095baf472",
+      "blockTimestamp": "2026-11-29T03:48:18.000Z",
+      "feeSpeck": "426575542857143"
+    },
+    {
+      "id": "fraud-seller-claim",
+      "label": "Fraud 4, diversion: the seller tries to take proceeds that are pledged to financier B",
+      "circuit": "claimAsSeller",
+      "persona": "seller",
+      "refused": "NOT_PAYEE",
+      "durationMs": 324,
+      "at": "2026-11-29T03:48:34.273Z",
+      "note": "These proceeds belong to another party."
+    },
+    {
+      "id": "claim-1001-b",
+      "label": "Financier B claims the proceeds; the seller cannot divert them",
+      "circuit": "claimAsHolder",
+      "persona": "financierB",
+      "txId": "0031d95306f9f5261eeb22c9d5179578575aaa068db427aef4d00a572c9992e5ea",
+      "blockHeight": 317907,
+      "durationMs": 27994,
+      "at": "2026-11-29T03:49:02.269Z",
+      "txHash": "d4530ac68a219fdf84c231876b8ee181f800a7607644558a4c07c5aa3070a230",
+      "blockHash": "4705cfc96180a5ad944a8296c1db164e6c7fa66790d4627d4c162e332bcf2bc1",
+      "blockTimestamp": "2026-11-29T03:48:48.000Z",
+      "feeSpeck": "499962971428572"
+    },
+    {
+      "id": "acknowledge-2001",
+      "label": "Debtor acknowledges invoice #2001 for $1,000.00",
+      "circuit": "acknowledge",
+      "persona": "debtor",
+      "txId": "0047ac6f13d079db5e8292ce98d8440c5bbfa8267fac7a25d9faac94bb8b66db08",
+      "blockHeight": 317917,
+      "durationMs": 60325,
+      "at": "2026-11-29T03:50:02.599Z",
+      "txHash": "42b635a4bc409f212ebb97969eb8b6d46f87b32d9eaab41efdf1efb185febcc5",
+      "blockHash": "ec8138eaafaaf8877bd1fea114b9d3fa4e52ac3395d388042e9d2be9ed867f42",
+      "blockTimestamp": "2026-11-29T03:49:48.000Z",
+      "feeSpeck": "322206857142858"
+    },
+    {
+      "id": "acknowledge-2002",
+      "label": "Debtor acknowledges invoice #2002 for $2,000.00",
+      "circuit": "acknowledge",
+      "persona": "debtor",
+      "txId": "00223515e570f39546023f8008b8f251c96270b5fdac28f92a6eeb2dcd992d763a",
+      "blockHeight": 317924,
+      "durationMs": 41587,
+      "at": "2026-11-29T03:50:44.189Z",
+      "txHash": "8526359a9383ae636e0117348b26ad8932e4f4f78da461a0a78924deab187a80",
+      "blockHash": "e0028685faff877729eea3e6a782d3cb883e62a51faaf16fc1fe48c9eca955b4",
+      "blockTimestamp": "2026-11-29T03:50:30.000Z",
+      "feeSpeck": "322206857142858"
+    },
+    {
+      "id": "acknowledge-2003",
+      "label": "Debtor acknowledges invoice #2003 for $3,000.00",
+      "circuit": "acknowledge",
+      "persona": "debtor",
+      "txId": "00ed14f3bae3372f99d4853b34833591a64132023be0d184e56ed44d80a0376f56",
+      "blockHeight": 317931,
+      "durationMs": 41379,
+      "at": "2026-11-29T03:51:25.569Z",
+      "txHash": "e9f7fe22adb2a82fd3c241a3ff9103383e1ede7dd86663156120fdd07c020e32",
+      "blockHash": "4b3eea62836f043c2a3a544736cc23f663b3469935a88d5ff200eee2fd9b54aa",
+      "blockTimestamp": "2026-11-29T03:51:12.000Z",
+      "feeSpeck": "340949714285715"
+    },
+    {
+      "id": "acknowledge-2004",
+      "label": "Debtor acknowledges invoice #2004 for $4,000.00",
+      "circuit": "acknowledge",
+      "persona": "debtor",
+      "txId": "003fe111b4f6720352185fabb17eeed8d43a5b5efe99f6f418402ecc19128445ba",
+      "blockHeight": 317936,
+      "durationMs": 30716,
+      "at": "2026-11-29T03:51:56.287Z",
+      "txHash": "30b9a94e45e6e35f01a7386f201d8a4ef81a97f2f970dc7b7915eb4931971ab2",
+      "blockHash": "5142638fb224da3ed6462f8f101d0cfc6bbe74fb335a97039c12f334f411010f",
+      "blockTimestamp": "2026-11-29T03:51:42.000Z",
+      "feeSpeck": "322677925565317"
+    },
+    {
+      "id": "certify-below-floor",
+      "label": "Borrowing base overstated: $10,000.00 of collateral claimed as $15,000.00",
+      "circuit": "certifyBorrowingBase",
+      "persona": "seller",
+      "refused": "BELOW_FLOOR",
+      "durationMs": 356,
+      "at": "2026-11-29T03:51:56.644Z",
+      "note": "The pooled invoices are worth less than the floor the certificate claims."
+    },
+    {
+      "id": "certify-pool",
+      "label": "Borrowing base: 4 invoices locked to one lender over a $8,000.00 floor",
+      "circuit": "certifyBorrowingBase",
+      "persona": "seller",
+      "txId": "0044cd6a09e835accc8e9241ea3c1a3341f982013ee80bfe6e12eefa774fe8c1bf",
+      "blockHeight": 317966,
+      "durationMs": 178694,
+      "at": "2026-11-29T03:54:55.340Z",
+      "txHash": "13a4e5abdb95a6b400f011ff9de4a3c411e1701487455d27b852ffc70a7196ea",
+      "blockHash": "13992cfc099578b5ddff42916ca56ce7be2d022c13147f1d80073fe5ecbc933c",
+      "blockTimestamp": "2026-11-29T03:54:42.000Z",
+      "feeSpeck": "942567287925075"
+    },
+    {
+      "id": "check-certificate",
+      "label": "The lender checks the certificate really locks its pool to it, and only to it",
+      "circuit": "checkCertificate (off chain)",
+      "persona": "financierA",
+      "durationMs": 278,
+      "at": "2026-11-29T03:54:55.636Z",
+      "note": "certificate 25f615482d56d5b8ed floor $8,000.00, 4 slots, all live and addressed to the lender that asked for it; the same certificate checked by another financier reports ok=false (0 of 4 slots addressed to it)"
+    },
+    {
+      "id": "accept-pool-2001",
+      "label": "The pool lender takes up the first certified invoice",
+      "circuit": "accept",
+      "persona": "financierA",
+      "txId": "009f48ccafe163d3dea70554abe55d75af27ed25c2c9cde7d17fc74a4a1c532626",
+      "blockHeight": 317970,
+      "durationMs": 25783,
+      "at": "2026-11-29T03:55:21.422Z",
+      "txHash": "2346fd6d439eb2a7ba1cc8ea2a2fe84a627d931b9d30260991b843fa3b65efbf",
+      "blockHash": "39b4f00b348fee418cf1fe51cf494a1be31d1494a36a420eec019824e3a6dc11",
+      "blockTimestamp": "2026-11-29T03:55:06.000Z",
+      "feeSpeck": "333149714285715"
+    },
+    {
+      "id": "accept-pool-batch",
+      "label": "The pool lender takes the remaining three certified invoices in one atomic batch",
+      "circuit": "acceptBatch",
+      "persona": "financierA",
+      "txId": "009faab54b179ab9a12829b0a5a92ad631a98819caab0c40462753915f0cb986ac",
+      "blockHeight": 317976,
+      "durationMs": 34978,
+      "at": "2026-11-29T03:55:56.402Z",
+      "txHash": "9069ef908fdbac25bb968ab5651a014f2167e4879a2bfa705e5d88e12413277a",
+      "blockHash": "04116cb82e01a3c1b8e5c6a5e971d2a73bc7df756acd7501891a5a2c6730cd13",
+      "blockTimestamp": "2026-11-29T03:55:42.000Z",
+      "feeSpeck": "337147577889201"
+    },
+    {
+      "id": "request-disclosure",
+      "label": "Auditor requests disclosure of invoice #1001's sealed record",
+      "circuit": "requestDisclosure",
+      "persona": "auditor",
+      "txId": "00cfb221743c05cee486e1c7318facf6fff08f44b1b9e7ead2f448723f848ca773",
+      "blockHeight": 317980,
+      "durationMs": 22750,
+      "at": "2026-11-29T03:56:19.291Z",
+      "txHash": "8e91b62ee4633db6683b3e6c0a7e65cc0ec0da3a7f62f73f278a3d937831d807",
+      "blockHash": "220fedbc22995f3323e042e8eb7e495e04751fc9c3c0b8940ad4f119cce9b1b7",
+      "blockTimestamp": "2026-11-29T03:56:06.000Z",
+      "feeSpeck": "321560685714286"
+    },
+    {
+      "id": "approve-keyholder-1",
+      "label": "Keyholder 1 approves the disclosure on the ledger",
+      "circuit": "approveDisclosure",
+      "persona": "keyholder1",
+      "txId": "00214006ad9ec4ba6af124413699fb9129597394d488313171ceb26d1df624dec4",
+      "blockHeight": 317985,
+      "durationMs": 30560,
+      "at": "2026-11-29T03:56:49.997Z",
+      "txHash": "bad7a4173fb08d26cfbdacb744fb58b0bd19a1d3a1fa4f3bcb72369ba7e569d4",
+      "blockHash": "25db4754ed2c9e767bf19b377f93e13e0a14dafe698afdf0e7006ed4e31ce722",
+      "blockTimestamp": "2026-11-29T03:56:36.000Z",
+      "feeSpeck": "326942577579757"
+    },
+    {
+      "id": "approve-keyholder-3",
+      "label": "Keyholder 3 approves: the 2-of-3 threshold is met",
+      "circuit": "approveDisclosure",
+      "persona": "keyholder3",
+      "txId": "0022f59de166fa1a60a8ea9d150a0737f1a2d238c761aaad2617357be1106b1391",
+      "blockHeight": 317989,
+      "durationMs": 24819,
+      "at": "2026-11-29T03:57:14.967Z",
+      "txHash": "8e912d8af52ec5852952b1d2df0f0ad0ed01f21d9e47dbf70452832c0b122e9b",
+      "blockHash": "a705c7e708ae270a22187579190df2d512bca585b6000e2917432fee4c9a4ab5",
+      "blockTimestamp": "2026-11-29T03:57:00.000Z",
+      "feeSpeck": "327014872315744"
+    },
+    {
+      "id": "open-disclosure",
+      "label": "Auditor opens the record and it proves itself against the ledger",
+      "circuit": "verifyDisclosure (off chain)",
+      "persona": "auditor",
+      "durationMs": 395,
+      "at": "2026-11-29T03:57:15.365Z",
+      "note": "shares 1 + 3 recombined; invoice #1001 $2,300.00 recomputes nullifier 65fc2720be42c196ce9498badfa2958b88cba919a39aefcfb04c6e3189542937"
+    },
+    {
+      "id": "open-case",
+      "label": "Auditor opens an insolvency case over four receivables at once",
+      "circuit": "openCase",
+      "persona": "auditor",
+      "txId": "000b3fa356bb1778de49f4695eb8c0c2c3f4707b4f5eafbcd34899214eaea0535e",
+      "blockHeight": 317993,
+      "durationMs": 23073,
+      "at": "2026-11-29T03:57:38.902Z",
+      "txHash": "2e042dfe13c474630bdd14f7eacf6f810a9fa2831a40efad153e275fb9c4d998",
+      "blockHash": "cdcd2b83f9da3a1ffd3b3daf19427d59d551528bcce887e271d6ad66d0cf602f",
+      "blockTimestamp": "2026-11-29T03:57:24.001Z",
+      "feeSpeck": "314320685714286"
+    },
+    {
+      "id": "approve-case-keyholder-1",
+      "label": "Keyholder 1 approves the whole case in one signature",
+      "circuit": "approveCase",
+      "persona": "keyholder1",
+      "txId": "00b0315f15c933f6312c4164c3fb03fa2bebfa2d737302072a36652b282bd7dbf0",
+      "blockHeight": 317999,
+      "durationMs": 36018,
+      "at": "2026-11-29T03:58:14.921Z",
+      "txHash": "b863a7f823f6017a29fe0a3748e5310347b0f601b7bf175cfe6558a7f7d78607",
+      "blockHash": "a233951395289751b7ed69e6bfd668cedcb38be44f5cf9b47c9927f52f867414",
+      "blockTimestamp": "2026-11-29T03:58:00.000Z",
+      "feeSpeck": "641720685714286"
+    },
+    {
+      "id": "approve-case-keyholder-3",
+      "label": "Keyholder 3 approves: two of three, for all four records the case names",
+      "circuit": "approveCase",
+      "persona": "keyholder3",
+      "txId": "003f5002cc2fc29d95518c52b8e6a29e5d4a8afe8901087cce8ad19ae481c1e05c",
+      "blockHeight": 318004,
+      "durationMs": 28613,
+      "at": "2026-11-29T03:58:43.535Z",
+      "txHash": "c26f5bb6de2c0b7742257fb75c1013c5f15ec7d0beaddf421ee84037bf4b61b3",
+      "blockHash": "172222b8e0f32c52bad90afb44db0aad41763d00c303c615a66c20af2c4961ab",
+      "blockTimestamp": "2026-11-29T03:58:30.000Z",
+      "feeSpeck": "350715428571429"
+    },
+    {
+      "id": "open-whole-case",
+      "label": "Auditor opens every record of the case, and each one proves itself",
+      "circuit": "openWholeCase (off chain)",
+      "persona": "auditor",
+      "durationMs": 542,
+      "at": "2026-11-29T03:58:44.078Z",
+      "note": "4 records opened from one pair of approvals; invoices #1001, #2001, #2002, #2003, each recomputing its own on-ledger marker"
+    },
+    {
+      "id": "register-peer",
+      "label": "Operator declares 6b6b80197f... as a peer registry",
+      "circuit": "registerPeer",
+      "persona": "operator",
+      "txId": "001512f2392fb566181155f00278083f8f47d08b4771f4a7cf85bfac7670a648ae",
+      "blockHeight": 318008,
+      "durationMs": 23381,
+      "at": "2026-11-29T03:59:07.462Z",
+      "note": "the ledger holds the address and the label commitment ce84eeda454d834213..., not the operator's name for it",
+      "txHash": "7cf01dc3ce0cd095e15a872de774e67c87e4a567ed623654b6b42fd3f8d94169",
+      "blockHash": "4981ecaafb704b4b62f9558f287a8b953a7f6b87290ffaf5b353c2d360892f86",
+      "blockTimestamp": "2026-11-29T03:58:54.000Z",
+      "feeSpeck": "318686571847407"
+    },
+    {
+      "id": "check-across-registries",
+      "label": "A lender asks every registry it knows of whether the receivable is already pledged",
+      "circuit": "checkEncumbranceAcross (off chain)",
+      "persona": "financierA",
+      "durationMs": 286,
+      "at": "2026-11-29T03:59:07.749Z",
+      "note": "marker 65fc2720be42c196ce... is SETTLED in this registry and 6b6b80197f...: FREE. Answer complete: every registry answered"
+    }
+  ],
+  "summary": {
+    "steps": 38,
+    "transactions": 28,
+    "refusals": [
+      {
+        "id": "fraud-signed-wrong-invoice",
+        "label": "Fraud 0, a real signature over the wrong invoice: #3001 re-priced tenfold",
+        "circuit": "acknowledgeBySignature",
+        "code": "BAD_ACK_SIGNATURE"
+      },
+      {
+        "id": "fraud-forged",
+        "label": "Fraud 1, forged: an invoice the debtor never owed",
+        "circuit": "offer",
+        "code": "NOT_ACKNOWLEDGED"
+      },
+      {
+        "id": "fraud-inflated",
+        "label": "Fraud 2, inflated: #1001 re-priced tenfold to $23,000.00",
+        "circuit": "offer",
+        "code": "NOT_ACKNOWLEDGED"
+      },
+      {
+        "id": "fraud-double-pledge",
+        "label": "Fraud 3, double pledge: #1001 offered to financier B while A holds it",
+        "circuit": "offer",
+        "code": "ALREADY_ENCUMBERED"
+      },
+      {
+        "id": "fraud-seller-claim",
+        "label": "Fraud 4, diversion: the seller tries to take proceeds that are pledged to financier B",
+        "circuit": "claimAsSeller",
+        "code": "NOT_PAYEE"
+      },
+      {
+        "id": "certify-below-floor",
+        "label": "Borrowing base overstated: $10,000.00 of collateral claimed as $15,000.00",
+        "circuit": "certifyBorrowingBase",
+        "code": "BELOW_FLOOR"
+      }
+    ],
+    "firstBlockHeight": 317782,
+    "lastBlockHeight": 318008,
+    "totalDurationMs": 1390484,
+    "totalFeeSpeck": "10263816052010304",
+    "totalFeeDust": "10.263816"
+  },
+  "disclosure": {
+    "requestId": "158bcfacb128fc6006dc07f1c4cf06ee2d02ffdd5b8ef33badf78b1d20359461",
+    "recordId": "d001393040e03e008c92801d690f29460baef41964f4c2e003a9f2458b60d588",
+    "caseRef": "3c1a58084a5cc2ce6553e5492983c80cd7c26692072e12fb557ea3a97ab273b5",
+    "approvals": [
+      true,
+      false,
+      true
+    ],
+    "shamirIndices": [
+      1,
+      3
+    ],
+    "recomputedNullifier": "65fc2720be42c196ce9498badfa2958b88cba919a39aefcfb04c6e3189542937",
+    "ledgerNullifier": "65fc2720be42c196ce9498badfa2958b88cba919a39aefcfb04c6e3189542937",
+    "fingerprint": "e8c241ba94036981dc0c147939e627504f330e89353e01753e3a2a2677d337fe",
+    "ackLeaf": "deae99b9fd0a058f9e51cad26802c15bbf85acc30bdae5e7b1a1c70a03d1bcb1",
+    "recordIdMatches": true,
+    "verified": true,
+    "openedInvoice": {
+      "invoiceNo": "1001",
+      "amount": "230000",
+      "dueDate": "1803699342"
+    },
+    "holderTagMatchesLedger": true
+  },
+  "finalState": {
+    "counts": {
+      "debtors": 2,
+      "financiers": 2,
+      "acks": 6,
+      "ackNullifiers": 6,
+      "pledges": 6,
+      "records": 6,
+      "certificates": 1,
+      "requests": 1,
+      "shares": 10,
+      "peers": 1,
+      "cases": 1
+    },
+    "config": {
+      "operatorId": "074c53b1a7c84ea3de85c3ff1fd5c71504373cca4ed5b7dfd177d295686ecbd3",
+      "disclosurePk": {
+        "x": "44143589639784400835725725486755489009527544142997204466208625615152415297307",
+        "y": "11541694176006373153435853938773109916059376352309940306660202485915690723426"
+      },
+      "keyholderPks": [
+        {
+          "x": "4262343812758639019546416506017202042848984406399315339632395471333266299584",
+          "y": "48551838996558800334384044841223222100661136969319030392186206635876590488945"
+        },
+        {
+          "x": "49281112434330380759029686069226951703183505373705207576520876941547822241969",
+          "y": "49037035867584312221248064788984432429217280270685711311765534185435152862474"
+        },
+        {
+          "x": "40013200058373969932787226304539722175348451868990193839446899012573451623828",
+          "y": "14248319997329175646401278443634105674796316516954808905147669854759643402143"
+        }
+      ],
+      "auditorPk": {
+        "x": "27706808808908696608673606196092949922945808518864191358765734579123156304446",
+        "y": "37388889271826774345338810945898808090066364537891270471868902663748886363427"
+      },
+      "settlementColor": "0000000000000000000000000000000000000000000000000000000000000000",
+      "threshold": 2
+    },
+    "pledges": [
+      {
+        "nullifier": "43e125bfb1c6fa6135222d0d97b6517d6d5de13b0bd8ca6fab2e4c5920dd45fb",
+        "status": "PLEDGED",
+        "holderTag": "187992516210044753779285869093053581554371403102875230995500030234045255950",
+        "expiry": "1798515342",
+        "recordId": "a960c90e2fd90c6228dc6d22ddb7be26e0124e4ca691bec7dd444631bfa08813",
+        "payeeTag": "0",
+        "amount": "0",
+        "claimed": false
+      },
+      {
+        "nullifier": "43f156718cbd21675837f99df731770a26baa0e62905567b6585e3b079928261",
+        "status": "SETTLED",
+        "holderTag": "0",
+        "expiry": "0",
+        "recordId": "0000000000000000000000000000000000000000000000000000000000000000",
+        "payeeTag": "45781616760621110452232764739591277879304325850649298005667244486310703437",
+        "amount": "61000",
+        "claimed": false
+      },
+      {
+        "nullifier": "65fc2720be42c196ce9498badfa2958b88cba919a39aefcfb04c6e3189542937",
+        "status": "SETTLED",
+        "holderTag": "219324790028354096693280502460284468238506230229698113838519935692651291816",
+        "expiry": "1796528142",
+        "recordId": "d001393040e03e008c92801d690f29460baef41964f4c2e003a9f2458b60d588",
+        "payeeTag": "219324790028354096693280502460284468238506230229698113838519935692651291816",
+        "amount": "230000",
+        "claimed": true
+      },
+      {
+        "nullifier": "89fec2c31970cdc91e3a819b3d40b845dc402d53a551a728f9d41f1842886bf9",
+        "status": "PLEDGED",
+        "holderTag": "141581078265592903539544174868104910759390241976271215658442139813242030038",
+        "expiry": "1798515342",
+        "recordId": "db8c1575a3373daf367fad2874d3141b3bcb76c07423213c60e1f755b370f9c2",
+        "payeeTag": "0",
+        "amount": "0",
+        "claimed": false
+      },
+      {
+        "nullifier": "a69cab4089d197bdcd2878d545a005fd6fd64645c9efe0b3f8ed6b6030e1c714",
+        "status": "PLEDGED",
+        "holderTag": "169901324945069426774675711624475358534732379191863488323458745691631253801",
+        "expiry": "1798515342",
+        "recordId": "8d3709d22ec11599fc8bb666f8de54078c21f23a190913878960463b0d4bac71",
+        "payeeTag": "0",
+        "amount": "0",
+        "claimed": false
+      },
+      {
+        "nullifier": "bd1f6a889b66d6ce4c8e10abf92efab234e85ec1ac0e4619b518abae408c6b4d",
+        "status": "PLEDGED",
+        "holderTag": "413672873386361260667114342947405372544862839862981485277803657697512570556",
+        "expiry": "1798515342",
+        "recordId": "8d33184fbd40ae86e31731efb803cf6e80b44de4ac2f248ab3bbc8c48b56a41d",
+        "payeeTag": "0",
+        "amount": "0",
+        "claimed": false
+      }
+    ],
+    "records": [
+      {
+        "recordId": "5f1ec2a9936839a38c269854aafdbb96af63f20a9f3a4df7e340ad3ae35bc771",
+        "version": 1,
+        "E": {
+          "x": "42176534437669194397959495916656396047679840524218778801205031869421725940840",
+          "y": "47575267237779834168397913050980422507820656904690372803085497514691968463141"
+        },
+        "ct": [
+          "21346036472244129252175541425941399187996929228802963338117680244098070153648",
+          "20960299349008870663430512035320811864416797774133910653931840043749800413064",
+          "41418506929483354440510893546610690386789570986964592193606225272314503590252",
+          "39328186514628060711850443173572919466020749272312600217477680131059231251236",
+          "28664193769993543986282888847311855040900719577221590677062510310483154863293"
+        ]
+      },
+      {
+        "recordId": "8d33184fbd40ae86e31731efb803cf6e80b44de4ac2f248ab3bbc8c48b56a41d",
+        "version": 1,
+        "E": {
+          "x": "20724601821557569373336971677929952152255964579844132756733330703454675942590",
+          "y": "20851554952453505200682442735727191962669471624039861770847151954192951331084"
+        },
+        "ct": [
+          "21128622317034358923945013935950019611827042759896784991384054104354384763649",
+          "5495011876515162336966051762978116936712807256433975893870616122764882473842",
+          "40305684832495801364287678586808981629306396557267837507122120737262716518577",
+          "23241810333545958612456905922933349568745346503949672661310966082902104589793",
+          "4571236596316776510953357871736269823440119660822922919560177472880039753853"
+        ]
+      },
+      {
+        "recordId": "8d3709d22ec11599fc8bb666f8de54078c21f23a190913878960463b0d4bac71",
+        "version": 1,
+        "E": {
+          "x": "27291033911197111822716108496209779986110500766375019456627109846259349645737",
+          "y": "1269291773165737694316683395644662134942808732095976628198837702676226611394"
+        },
+        "ct": [
+          "20635312855688781166340970485922319594999734309236683321469176622883245804595",
+          "50514691449095028468068060282088282618384945774237557789341033735578789476424",
+          "5024964354644648912762700593911921016617881328350826710791517449157422102670",
+          "2315459016125670596652952782755647961747289956086700808161004813874360191511",
+          "8112323159701036599705050996413846633633363109354984391187829985122180275778"
+        ]
+      },
+      {
+        "recordId": "a960c90e2fd90c6228dc6d22ddb7be26e0124e4ca691bec7dd444631bfa08813",
+        "version": 1,
+        "E": {
+          "x": "49554162835672745230276030012492922094773891318632195068720820838268029957031",
+          "y": "17657458092129332915161646020543322582548748844974577159112137229910983685906"
+        },
+        "ct": [
+          "25496383585192109045678804812312425400394749936747747899549254311977253309288",
+          "20774544267592112809503537187358215706651333537050259796314371429173897975319",
+          "23751897977022304549637903323028128057327405186254321349031395507876583147212",
+          "44437435551050312232147610547825781594591070874802156700951058731822853454293",
+          "39782593654275368567979412547786224262720276748984415014569583479270312738673"
+        ]
+      },
+      {
+        "recordId": "d001393040e03e008c92801d690f29460baef41964f4c2e003a9f2458b60d588",
+        "version": 1,
+        "E": {
+          "x": "38595633633146777838808843551546842913493473117753335306511262491772206513696",
+          "y": "28463111412657135489464480796235296656979791511643237176059013781452963271496"
+        },
+        "ct": [
+          "8499228243845366522532680219270540521458497163139138110611867268237801731850",
+          "42737042150536050719714532197220116819380604497638278402217048682714166203619",
+          "24158911075144330882354082148642930907250735001531503983069248008267842142362",
+          "36149082408555308285485209862402068999846838065602692986025792210355137401115",
+          "39213986069865634773773594250690933872434305210896441329132201423959567665151"
+        ]
+      },
+      {
+        "recordId": "db8c1575a3373daf367fad2874d3141b3bcb76c07423213c60e1f755b370f9c2",
+        "version": 1,
+        "E": {
+          "x": "31048548830367074548290842339569393551077301413647464492882286238618130678197",
+          "y": "10731873202687148009910904133262864309126539902966481585547377761914185254723"
+        },
+        "ct": [
+          "3073998537873470432347090177919983825346197388321144098527779006701299507562",
+          "42374422813163679261969202136745118895180841850878819014620900172822626334783",
+          "35019235520475407490493104286167506322818393120898004925538387709866894838666",
+          "22082385971321894658637797572393349430151303457208292369936252592784301684701",
+          "12357481426037691924124464041966390821589042927931649863855302708370236556969"
+        ]
+      }
+    ],
+    "certificates": [
+      {
+        "certId": "25f615482d56d5b8edd68d0daacb5b51b6b320b41e6c47912f61eb51b2609955",
+        "borrowerCommit": "fdaa09789420ab766867f3d523aadce9d56dc8933ecdedd57e889d28ce288f25",
+        "lenderRef": "315d1ab1573ac7042ca15fa8148859184959af89d760eb3b4b4f1f1088f66f7d",
+        "floor": "800000",
+        "count": 4,
+        "validUntil": "1798515342",
+        "nullifiers": [
+          "43e125bfb1c6fa6135222d0d97b6517d6d5de13b0bd8ca6fab2e4c5920dd45fb",
+          "89fec2c31970cdc91e3a819b3d40b845dc402d53a551a728f9d41f1842886bf9",
+          "a69cab4089d197bdcd2878d545a005fd6fd64645c9efe0b3f8ed6b6030e1c714",
+          "bd1f6a889b66d6ce4c8e10abf92efab234e85ec1ac0e4619b518abae408c6b4d"
+        ]
+      }
+    ],
+    "requests": [
+      {
+        "requestId": "158bcfacb128fc6006dc07f1c4cf06ee2d02ffdd5b8ef33badf78b1d20359461",
+        "recordId": "d001393040e03e008c92801d690f29460baef41964f4c2e003a9f2458b60d588",
+        "caseRef": "3c1a58084a5cc2ce6553e5492983c80cd7c26692072e12fb557ea3a97ab273b5",
+        "approvals": [
+          true,
+          false,
+          true
+        ]
+      }
+    ],
+    "shares": [
+      {
+        "shareKey": "3ee4778d4fb0bab66619eeceb6ef9c32c785b8aa41f8e9dddb7cb2890beaccde",
+        "version": 1,
+        "E2": {
+          "x": "58024043971305279017269495464380710577746812322915095456604353144269219810",
+          "y": "44820588825476372571158604408361446179837530369541766468824252274268224824211"
+        },
+        "ct": [
+          "25138734097305381846703786801198171880442517702417828539255547350958864856491",
+          "2584760175612685643419291656798155041345449026071736692260047542188297723895"
+        ]
+      },
+      {
+        "shareKey": "4973d11857a90b10d83e5c3ac33244c8a63721c46e34e261fc3b5b701e516d3a",
+        "version": 1,
+        "E2": {
+          "x": "24078900958063898588857554969289312513204774245080702996880125108041173485748",
+          "y": "7436023346988974036395841299183754535784565618170845117536078057700088247746"
+        },
+        "ct": [
+          "17238381093413164386707040763615798943102817248599404023475253378445979699230",
+          "24362620243954840382433704345761345649415790880280956076451601327573456476776"
+        ]
+      },
+      {
+        "shareKey": "817c2679149ed553c2054ec81647dbde51d2da1038aba3ba24fe09a61e8b391b",
+        "version": 1,
+        "E2": {
+          "x": "58024043971305279017269495464380710577746812322915095456604353144269219810",
+          "y": "44820588825476372571158604408361446179837530369541766468824252274268224824211"
+        },
+        "ct": [
+          "1740272717228056222119141201787817554621654930939784271170588274827756515142",
+          "36840969307724061981862841755998879356973614839093860643100785566481555123431"
+        ]
+      },
+      {
+        "shareKey": "84ec8ba971b9abdeb569856bb21738f356d49c3aca93d23fe165eb684b0f4b4d",
+        "version": 1,
+        "E2": {
+          "x": "43819607597548474753068324729527685671271653854746855802825637002587054550161",
+          "y": "7660726249402194321329440641461146131727972126716341626991119475447085001622"
+        },
+        "ct": [
+          "30850112929095959371067658110754806493703353474556224044974598544266068305958",
+          "34005358238195590019183348495296112593609098515026547690241947723640021466858"
+        ]
+      },
+      {
+        "shareKey": "8c3905d3e26f1be8ca9827a0c2ddc5e328a0f15af5146bbae72f899e1efb0e98",
+        "version": 1,
+        "E2": {
+          "x": "24078900958063898588857554969289312513204774245080702996880125108041173485748",
+          "y": "7436023346988974036395841299183754535784565618170845117536078057700088247746"
+        },
+        "ct": [
+          "9533400909421314689023147721638161861130660340490623404055341240058884381442",
+          "27609304036423678365310977290463573299273698136411628411464591043971204212769"
+        ]
+      },
+      {
+        "shareKey": "8d1739bc1efcb270601b9821e5a69f2d730b84546653cc9045bc5ad71bdf54a7",
+        "version": 1,
+        "E2": {
+          "x": "58024043971305279017269495464380710577746812322915095456604353144269219810",
+          "y": "44820588825476372571158604408361446179837530369541766468824252274268224824211"
+        },
+        "ct": [
+          "46611481745525718522037061567471872348453319524029437944085316955351704080665",
+          "39669821540237891554988998976292081219747572793935834713356081825555464499099"
+        ]
+      },
+      {
+        "shareKey": "962fc39747cf96101b0ca0e631435b2ebff361426ba58be651c45dbd30b8708d",
+        "version": 1,
+        "E2": {
+          "x": "24078900958063898588857554969289312513204774245080702996880125108041173485748",
+          "y": "7436023346988974036395841299183754535784565618170845117536078057700088247746"
+        },
+        "ct": [
+          "4465463705545831090908429713836470143973948801528433846937500459304555154242",
+          "10414745842441123150911827896367856971874436053087367135356887701998108834264"
+        ]
+      },
+      {
+        "shareKey": "b8f19cf91d1078511926b2e078ba26ea18cdeaa9cec0e2b33f2f476afed97ace",
+        "version": 1,
+        "E2": {
+          "x": "32608834507778339972221691633569040323412659694737388187055141981752107545821",
+          "y": "21441151542419396100800208179754092287590656510096549586095734494963899620629"
+        },
+        "ct": [
+          "3295757494614634194874841117363126919681643165949158122836907801400851859673",
+          "47117095558677279883694698471753569939363766064867308726580888157492917554575"
+        ]
+      },
+      {
+        "shareKey": "d71ebda34144355d86010e469c52458699fd28ee0a3086017c82a33a382fb969",
+        "version": 1,
+        "E2": {
+          "x": "58024043971305279017269495464380710577746812322915095456604353144269219810",
+          "y": "44820588825476372571158604408361446179837530369541766468824252274268224824211"
+        },
+        "ct": [
+          "16146908329771484773846029568130957151238577405898095418041007130076073206158",
+          "13889789005791163726846465140154118026145082298048901348652981875387850746782"
+        ]
+      },
+      {
+        "shareKey": "d9e4a62fcd231b4771bfc85b26ea34bd9e5ea9e9af8a073729f065cfe205916e",
+        "version": 1,
+        "E2": {
+          "x": "24078900958063898588857554969289312513204774245080702996880125108041173485748",
+          "y": "7436023346988974036395841299183754535784565618170845117536078057700088247746"
+        },
+        "ct": [
+          "18529815324662563887539627953778007672690273226266340848910135602214435948349",
+          "41712412853129127776906862327466842369200122284010132677638141347826202892486"
+        ]
+      }
+    ],
+    "peers": [
+      {
+        "address": "6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b",
+        "labelCommit": "ce84eeda454d8342131aa4fc8a02c25f5e63c363d61125b42cbe9346415216d5"
+      }
+    ],
+    "cases": [
+      {
+        "caseRef": "85b97377b4354e926a8e39f0c8594070394194d2489de808888edbef73dea5a5",
+        "count": 4,
+        "recordIds": [
+          "d001393040e03e008c92801d690f29460baef41964f4c2e003a9f2458b60d588",
+          "a960c90e2fd90c6228dc6d22ddb7be26e0124e4ca691bec7dd444631bfa08813",
+          "db8c1575a3373daf367fad2874d3141b3bcb76c07423213c60e1f755b370f9c2",
+          "8d33184fbd40ae86e31731efb803cf6e80b44de4ac2f248ab3bbc8c48b56a41d"
+        ],
+        "approvals": [
+          true,
+          false,
+          true
+        ]
+      }
+    ]
+  }
+}
