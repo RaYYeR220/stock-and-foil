@@ -1,0 +1,62 @@
+{
+  "ranAt": "2026-11-29T02:37:56.107Z",
+  "inputs": {
+    "invoices": 200,
+    "sample": 0.2,
+    "seed": 20261129,
+    "priorFilingRate": 0.8,
+    "collusionRate": 0.1,
+    "notifiableRate": 0.35
+  },
+  "book": {
+    "planted": 40,
+    "legitimate": 160
+  },
+  "arms": {
+    "UCC / PPSA lien search": {
+      "caught": 35,
+      "missed": 5,
+      "falseAlarms": 127,
+      "flagged": 162,
+      "precision": 0.21604938271604937,
+      "note": "Flags any supplier with a prior filing, which is nearly every actively financed supplier, and can never name the invoice. Its real product is legal priority, which this registry does not provide at all."
+    },
+    "invoice verification": {
+      "caught": 5,
+      "missed": 35,
+      "falseAlarms": 0,
+      "flagged": 5,
+      "precision": 1,
+      "note": "Sampled at 20%. Catches a forged or inflated invoice when the buyer is reached and answers honestly; catches a duplicate pledge never, at any sampling rate."
+    },
+    "debtor notification": {
+      "caught": 0,
+      "missed": 40,
+      "falseAlarms": 0,
+      "flagged": 0,
+      "precision": null,
+      "note": "Refuses nothing at origination; it decides who gets paid afterwards, and only where the facility permits telling the buyer at all."
+    },
+    "Stock & Foil": {
+      "caught": 40,
+      "missed": 0,
+      "falseAlarms": 0,
+      "flagged": 40,
+      "precision": 1,
+      "note": "The real contract; every refusal is its own assert."
+    }
+  },
+  "proceedsProtectedByNotification": 15,
+  "refusalCodes": {
+    "NOT_ACKNOWLEDGED": 27,
+    "ALREADY_ENCUMBERED": 13
+  },
+  "modelled": [
+    "UCC / PPSA lien search",
+    "invoice verification",
+    "debtor notification"
+  ],
+  "measured": [
+    "Stock & Foil"
+  ]
+}

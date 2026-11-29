@@ -13,7 +13,8 @@
     "estimate": "tsx src/index.ts estimate",
     "verify": "tsx src/index.ts verify",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "build": "tsc -p tsconfig.json --noEmit"
+    "build": "tsc -p tsconfig.json --noEmit",
+    "baseline": "tsx src/index.ts baseline"
   },
   "dependencies": {
     "@midnightntwrk/midnight-js-indexer-public-data-provider": "5.0.3",

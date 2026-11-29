@@ -45,6 +45,12 @@ const USAGE = `stock-and-foil cli
       Prints the wallet's NIGHT and DUST, the addresses to fund, and what to do if there is no
       DUST yet. Never waits for DUST: a wallet with none is the normal case here.
 
+  baseline [--invoices <n>] [--sample <0..1>] [--seed <n>]
+      Runs one synthetic book past a lien search, invoice verification, debtor notification and
+      the registry, and prints what each catches and how often it cries wolf. Only the registry
+      arm is measured against the real contract; the other three are models whose rules are
+      printed with the results and written to results/baseline.json.
+
   register --network <id> [--mnemonic-file <path>] [--no-sync]
       Registers this wallet's NIGHT for DUST generation, which a test network needs before it
       can pay for anything. Mainnet DUST is registered on Cardano instead, and this says so.
@@ -98,6 +104,10 @@ async function run(args: Args): Promise<number> {
     case 'balance': {
       const { balance } = await import('./balance.js');
       return balance(args);
+    }
+    case 'baseline': {
+      const { baseline } = await import('./baseline.js');
+      return baseline(args);
     }
     case 'register': {
       const { register } = await import('./register.js');
