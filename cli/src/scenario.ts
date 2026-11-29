@@ -17,6 +17,7 @@
 // whole scenario; `--from <step>` replays from a chosen point and `--fresh` starts over.
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
+import { secp256k1 } from '@noble/curves/secp256k1';
 import { pureCircuits } from '@stockandfoil/contract';
 import {
   AuditorClient,
@@ -90,6 +91,15 @@ const FORGED_AMOUNT = 500_000n;
  * and so accepts it, which is why the contract's own suite passes with three slots. A full pool
  * is the shape the evidence run therefore uses; see PROOF.md's honest limits.
  */
+/** The receivable drawn on a buyer that never joins the registry. */
+const SIGNED_KEY = '3001';
+const SIGNED_AMOUNT = 61_000n;
+/**
+ * The key that buyer's accounting system signs with. Fixed, so a resumed run reproduces the same
+ * identity, the same fingerprint and the same signature; a real buyer's key never comes near this.
+ */
+const SIGNING_BUYER_SECRET = new Uint8Array(32).fill(0x2b);
+
 const POOL_KEYS = ['2001', '2002', '2003', '2004'] as const;
 const POOL_AMOUNTS = [100_000n, 200_000n, 300_000n, 400_000n] as const;
 const POOL_TOTAL = POOL_AMOUNTS.reduce((a, b) => a + b, 0n);
@@ -242,6 +252,18 @@ export async function scenario(args: Args): Promise<number> {
         ? fromInvoiceJson(stored)
         : seller.issueInvoice({ debtorId: debtor.id, invoiceNo: spec.invoiceNo, amount: spec.amount, dueDate });
     }
+
+    // The buyer that never joins: identified by the public half of a key its own systems hold.
+    const affine = secp256k1.ProjectivePoint.fromPrivateKey(SIGNING_BUYER_SECRET).toAffine();
+    const signingBuyer = { x: affine.x, y: affine.y, identity: false };
+    const storedSigned = saved?.invoices[SIGNED_KEY];
+    invoices[SIGNED_KEY] = storedSigned
+      ? fromInvoiceJson(storedSigned)
+      : seller.issueInvoiceTo(signingBuyer, { invoiceNo: BigInt(SIGNED_KEY), amount: SIGNED_AMOUNT, dueDate });
+    const signAck = (inv: Invoice) => {
+      const sig = secp256k1.sign(seller.ackMessageOf(inv), SIGNING_BUYER_SECRET);
+      return { r: sig.r, s: sig.s };
+    };
 
     const constants = {
       caseRef: hex(randomBytes32()),
@@ -507,6 +529,48 @@ export async function scenario(args: Args): Promise<number> {
         circuit: 'acknowledge',
         persona: 'debtor',
         run: async () => asOutcome(await debtor.acknowledge(main)),
+      },
+      {
+        id: 'admit-debtor-key',
+        label: 'Operator admits a buyer by public key alone, which is all it will ever have',
+        circuit: 'admitDebtor',
+        persona: 'operator',
+        run: async () => asOutcome(await operator.admitDebtorKey(signingBuyer)),
+      },
+      {
+        id: 'fraud-signed-wrong-invoice',
+        label: `Fraud 0, a real signature over the wrong invoice: #${SIGNED_KEY} re-priced tenfold`,
+        circuit: 'acknowledgeBySignature',
+        persona: 'seller',
+        run: () =>
+          expectRefusal('BAD_ACK_SIGNATURE', () =>
+            seller.acknowledgeBySignature(
+              { ...invoices[SIGNED_KEY]!, amount: SIGNED_AMOUNT * 10n },
+              signingBuyer,
+              signAck(invoices[SIGNED_KEY]!),
+            ),
+          ),
+      },
+      {
+        id: 'acknowledge-by-signature',
+        label: `A buyer that never joined acknowledges #${SIGNED_KEY} for ${money(SIGNED_AMOUNT)}`,
+        circuit: 'acknowledgeBySignature',
+        persona: 'seller',
+        run: async () =>
+          asOutcome(
+            await seller.acknowledgeBySignature(
+              invoices[SIGNED_KEY]!,
+              signingBuyer,
+              signAck(invoices[SIGNED_KEY]!),
+            ),
+          ),
+      },
+      {
+        id: 'settle-signed',
+        label: `#${SIGNED_KEY} settles through the registry, with no debtor to prove it`,
+        circuit: 'settleInvoice',
+        persona: 'seller',
+        run: async () => asOutcome(await seller.settleInvoice(invoices[SIGNED_KEY]!)),
       },
       {
         id: 'offer-1001-a',

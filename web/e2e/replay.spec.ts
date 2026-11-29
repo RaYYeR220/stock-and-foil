@@ -73,9 +73,9 @@ test('the guided replay refuses the three frauds and opens a verified disclosure
 
   // The replay admitted each party exactly once: step one starts from the contract as deployed.
   await page.getByRole('link', { name: 'Public ledger', exact: true }).click();
-  await expect(page.locator('.counts div').nth(0)).toContainText('1Debtors');
+  await expect(page.locator('.counts div').nth(0)).toContainText('2Debtors');
   await expect(page.locator('.counts div').nth(1)).toContainText('2Financiers');
-  await expect(page.locator('.counts div').nth(2)).toContainText('3Acknowledgments');
+  await expect(page.locator('.counts div').nth(2)).toContainText('4Acknowledgments');
 
   expect(consoleErrors, `console errors: ${consoleErrors.join(' | ')}`).toHaveLength(0);
 });
@@ -107,11 +107,11 @@ test('resetting the replay puts the registry back to an empty ledger', async ({ 
 test('the world survives a reload, and a page opened by its URL', async ({ page }) => {
   await page.goto('/app/replay');
   await expect(page.getByTestId('run-step')).toBeEnabled({ timeout: 60_000 });
-  // admit → acknowledge → offer → accept
-  for (let i = 0; i < 4; i += 1) {
+  // admit → acknowledge → signature refused → acknowledged by signature → offer → accept
+  for (let i = 0; i < 6; i += 1) {
     await page.getByTestId('run-step').click();
     await expect(page.getByTestId('next-step')).toBeVisible();
-    if (i < 3) await page.getByTestId('next-step').click();
+    if (i < 5) await page.getByTestId('next-step').click();
   }
 
   // A deep link, not an in-app navigation: this loads a new document, so the registry is rebuilt
@@ -152,11 +152,11 @@ test('an empty ledger offers the replay, and the link runs it', async ({ page })
 test('the public explorer shows what the chain holds after a pledge', async ({ page }) => {
   await page.goto('/app/replay');
   await expect(page.getByTestId('run-step')).toBeEnabled({ timeout: 60_000 });
-  // admit → acknowledge → offer → accept
-  for (let i = 0; i < 4; i += 1) {
+  // admit → acknowledge → signature refused → acknowledged by signature → offer → accept
+  for (let i = 0; i < 6; i += 1) {
     await page.getByTestId('run-step').click();
     await expect(page.getByTestId('next-step')).toBeVisible();
-    if (i < 3) await page.getByTestId('next-step').click();
+    if (i < 5) await page.getByTestId('next-step').click();
   }
 
   await page.getByRole('link', { name: 'Public ledger', exact: true }).click();
