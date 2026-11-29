@@ -1325,7 +1325,7 @@ noted by name. No wallet.</i></pre>
         <p class="n" style="font-family:var(--mono);font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:11px">Communication<i style="flex:1;height:2px;background:var(--pink);mix-blend-mode:multiply"></i>answered</p>
         <blockquote class="said"><i>“Add a team and ask to the deck, and show a real lender or factoring platform willing to test the product.”</i></blockquote>
         <h3 style="font-size:22px;margin-top:16px">One builder, and an ask in three lines</h3>
-        <p class="body" style="font-size:16.5px;margin-top:8px">The deck now ends on who built this and what we actually want: one lender for a four-week pilot on their own synthetic invoices, an introduction to somebody who has sat in a credit committee and declined a facility, and the independent contract review that is the gate before any regulated lender can pay for this.</p>
+        <p class="body" style="font-size:16.5px;margin-top:8px">Slide 18 names the one builder and asks for three things: a four-week pilot with one lender on its own synthetic invoices, an introduction to somebody who has sat in a credit committee, and the independent contract review that is the gate before any regulated lender can pay.</p>
         <p class="src" style="margin-top:auto;padding-top:14px">slide 18 · bizdev/pilot-pack.md</p>
       </article>
 
@@ -1333,7 +1333,7 @@ noted by name. No wallet.</i></pre>
         <p class="n" style="font-family:var(--mono);font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:11px">Product<i style="flex:1;height:2px;background:var(--pink);mix-blend-mode:multiply"></i>answered</p>
         <blockquote class="said"><i>“Today lenders manage it with UCC and PPSA lien searches, invoice verification and debtor notification.”</i></blockquote>
         <h3 style="font-size:22px;margin-top:16px">Measured against all three, including where they win</h3>
-        <p class="body" style="font-size:16.5px;margin-top:8px">A lien search is a <i>notice</i> filing indexed by debtor, and UCC §9-504 lets the collateral be described as “all assets”, so it cannot say that invoice 4471 is pledged. Verification catches a forged or inflated invoice when the buyer answers honestly, and double-pledging never. Notification protects the proceeds and is unavailable in confidential discounting, which is where the volume is. And the row the other way: a lien registration creates legal <i>priority</i>; we create evidence, so a lender using this still files.</p>
+        <p class="body" style="font-size:16.5px;margin-top:8px">200 receivables, 40 planted frauds. We refuse <b>40 of 40</b> with no false alarm. A lien search reaches 35 only by flagging <b>162 of the 200</b> — 22% precision — because a notice filing indexed by debtor can never name the invoice. Verification at a 20% sample catches 5, and a duplicate pledge never. And the row the other way: a lien registration creates legal <i>priority</i>; we create evidence, so a lender using this still files.</p>
         <p class="src" style="margin-top:auto;padding-top:14px">docs/BASELINE.md · npm run -w cli baseline</p>
       </article>
 
@@ -1341,7 +1341,7 @@ noted by name. No wallet.</i></pre>
         <p class="n" style="font-family:var(--mono);font-size:14px;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:11px">Business Development<i style="flex:1;height:2px;background:var(--pink);mix-blend-mode:multiply"></i>attempted, not landed</p>
         <blockquote class="said"><i>“Show a real lender or factoring platform willing to test the product.”</i></blockquote>
         <h3 style="font-size:22px;margin-top:16px">No design partner yet. This is where it stands</h3>
-        <p class="body" style="font-size:16.5px;margin-top:8px">We have none, and we will not dress an intention up as one. What exists: a researched list where every address was read off the organisation's own site, three written approaches, and a four-week pilot that costs a lender nothing and about four hours of one person's time. This is the one thing in the project engineering cannot produce — it needs a credit or risk lead to say yes.</p>
+        <p class="body" style="font-size:16.5px;margin-top:8px">We have none, and will not dress an intention up as one. What exists: a researched list where every address was read off the organisation's own site, six written approaches sent, and a four-week pilot that costs a lender nothing. This is the one thing engineering cannot produce — it needs a credit or risk lead to say yes.</p>
         <p class="src" style="margin-top:auto;padding-top:14px">bizdev/targets.md · bizdev/outreach-email.md · bizdev/pilot-pack.md</p>
       </article>
     </div>
@@ -1353,14 +1353,14 @@ noted by name. No wallet.</i></pre>
           <span class="lbl">none of it was in the Wave 2 submission</span>
         </div>
         <ul class="dots grid g2" style="margin-top:9px;gap:6px 34px">
-          <li><span><b>The whole stack on ledger 9.</b> Not optional: mainnet hard-forked on 6 November and preview relaunched as a new chain the day after, taking our contracts with it.</span></li>
+          <li><span><b>The whole stack on ledger 9.</b> Not optional: the fork took our contracts with it.</span></li>
           <li><span><b>The buyer never joins.</b> Its own ECDSA key, verified in-circuit.</span></li>
-          <li><span><b>Two circuits, 16 → 18,</b> and the ledger now records which settlements the debtor actually proved.</span></li>
-          <li><span><b>Tests 388 → 403.</b></span></li>
-          <li><span><b>A measured comparison with today's controls,</b> including where they beat us.</span></li>
+          <li><span><b>Two circuits, 16 → 18.</b> Tests 388 → 403.</span></li>
+          <li><span><b>The ledger records which settlements the debtor proved.</b></span></li>
+          <li><span><b>A measured comparison with today's controls.</b></span></li>
           <li><span><b>Compact 0.36.1, midnight-js 5, wallet SDK 2, proof server 9.</b></span></li>
         </ul>
-        <p class="note" style="margin-top:auto;padding-top:12px;border-top:1px solid var(--hair);font-size:17px"><b>Next, in order:</b> one pilot on a real book · an independent review of the contract, the gate before any lender pays · distributed key generation, removing the dealer the ceremony still trusts · an adapter for one real e-invoicing format.</p>
+        <p class="note" style="margin-top:auto;padding-top:12px;border-top:1px solid var(--hair);font-size:17px"><b>Next, in order:</b> one pilot on a real book · an independent review of the contract · distributed key generation · an adapter for one real e-invoicing format.</p>
       </div>
       <div style="display:flex;flex-direction:column">
         <article class="card">

@@ -86,7 +86,12 @@ async function main(): Promise<void> {
   const policy: SponsorPolicy = {
     contracts,
     circuits: csv(env.SPONSOR_CIRCUITS).length > 0 ? csv(env.SPONSOR_CIRCUITS) : [...DEFAULT_SPONSORED_CIRCUITS],
-    maxFeeSpeck: BigInt(env.SPONSOR_MAX_FEE_SPECK ?? 50_000_000_000_000n.toString()),
+    // 1 DUST per transaction. The ledger-8 default here was 0.05 DUST, which ledger 9 turned into
+    // a refusal of everything: a single `acknowledge` on preview now prices at about 0.5 DUST, and
+    // the evidence run paid 10.78 DUST for 29 transactions. A cap is still the point — this one
+    // refuses a transaction that costs twice what any circuit here should — but it has to be a cap
+    // on this chain's prices rather than the last one's.
+    maxFeeSpeck: BigInt(env.SPONSOR_MAX_FEE_SPECK ?? 1_000_000_000_000_000n.toString()),
     budgetSpeck,
     rateLimit: {
       maxRequests: Number(env.SPONSOR_RATE_MAX ?? DEFAULT_RATE_LIMIT.maxRequests),
