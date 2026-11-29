@@ -6,6 +6,7 @@
 //
 // Two things a chain cannot give a demo are used here: block time is set by the page, and the
 // whole world can be snapshotted and restored, which is what "replay from here" rewinds.
+import { secp256k1 } from '@noble/curves/secp256k1';
 import { pureCircuits } from '@stockandfoil/contract';
 import {
   AuditorClient,
@@ -21,6 +22,8 @@ import {
   type Invoice,
   type PublicLedgerView,
   type RegistryKeys,
+  type Secp256k1Point,
+  type Secp256k1Signature,
   type SimulatorSnapshot,
   type StockAndFoilPrivateState,
 } from './sdk.js';
@@ -133,6 +136,19 @@ export interface BookEntry {
   fabricated?: boolean;
 }
 
+/**
+ * A buyer that never joins the registry: one secp256k1 key, and nothing else.
+ *
+ * Fixed rather than random for the same reason the salts are — resetting the world has to
+ * reproduce the same identity, the same invoice fingerprint and the same signature. A real buyer's
+ * key lives in its own accounting system and never comes near this code.
+ */
+const SIGNING_BUYER_SECRET = new Uint8Array(32).fill(0x2b);
+const signingBuyerPoint = (): Secp256k1Point => {
+  const { x, y } = secp256k1.ProjectivePoint.fromPrivateKey(SIGNING_BUYER_SECRET).toAffine();
+  return { x, y, identity: false };
+};
+
 const fixedInvoice = (
   seller: SellerClient,
   debtorId: bigint,
@@ -163,6 +179,8 @@ export class SandboxWorld {
   readonly financierB: FinancierClient;
   readonly auditor: AuditorClient;
   readonly keyholders: [KeyholderClient, KeyholderClient, KeyholderClient];
+  /** The buyer that never joins, identified only by the key its accounting system signs with. */
+  readonly signingBuyer: Secp256k1Point = signingBuyerPoint();
   /** Invoices the parties know about. Never on the ledger; the workspaces read it. */
   book: BookEntry[];
   /** Bumped whenever the world changes, so React can re-read it. */
@@ -253,6 +271,16 @@ export class SandboxWorld {
         note: 'Written by the supplier alone. The buyer has never seen it.',
         fabricated: true,
       },
+      {
+        ref: 'SF-2026-2001',
+        invoice: fixedInvoice(this.seller, pureCircuits.debtorIdOfKey(this.signingBuyer), {
+          invoiceNo: 2001n,
+          amount: 61_000n,
+          dueDays: 60n,
+          salt: 0x51a17_2001n,
+        }),
+        note: 'Drawn on a buyer that has never joined this registry and never will.',
+      },
     ];
   }
 
@@ -310,8 +338,21 @@ export class SandboxWorld {
   /** Admissions the registry has already made when a visitor arrives is a lie; this is a step. */
   async admitParties(): Promise<void> {
     await this.operator.admitDebtor(this.debtor.leaf);
+    // The buyer that never joins is admitted by its public key alone. The operator learns nothing
+    // secret doing it: the key is public, and the leaf is its domain-separated hash.
+    await this.operator.admitDebtorKey(this.signingBuyer);
     await this.operator.admitFinancier(this.financierA.leaf);
     await this.operator.admitFinancier(this.financierB.leaf);
+  }
+
+  /**
+   * The signature that buyer's accounting system would produce over an invoice's terms. The
+   * message is what the circuit recomputes from the invoice being filed, so signing anything else
+   * is refused.
+   */
+  signAck(invoice: Invoice): Secp256k1Signature {
+    const sig = secp256k1.sign(this.seller.ackMessageOf(invoice), SIGNING_BUYER_SECRET);
+    return { r: sig.r, s: sig.s };
   }
 }
 

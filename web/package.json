@@ -13,6 +13,7 @@
     "zk:stage": "node scripts/stage-zk.mjs"
   },
   "dependencies": {
+    "@noble/curves": "^1.9.7",
     "@stockandfoil/contract": "0.1.0",
     "@stockandfoil/sdk": "0.1.0",
     "react": "^18.3.1",

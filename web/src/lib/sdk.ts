@@ -72,6 +72,8 @@ export {
   type PledgeView,
   type Point,
   type PublicLedgerView,
+  type Secp256k1Point,
+  type Secp256k1Signature,
   type RecordView,
   type RequestView,
   type StockAndFoilPrivateState,

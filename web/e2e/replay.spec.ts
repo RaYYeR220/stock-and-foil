@@ -7,6 +7,7 @@ import { expect, test, type Page } from '@playwright/test';
 
 /** Steps that must be refused, in order, with the code the contract emits. */
 const REFUSALS: Record<string, string> = {
+  'A signature over the wrong invoice': 'BAD_ACK_SIGNATURE',
   'Fraud 1 — a forged invoice': 'NOT_ACKNOWLEDGED',
   'Fraud 2 — the same invoice, ten times the value': 'NOT_ACKNOWLEDGED',
   'Fraud 3 — the same receivable, a second lender': 'ALREADY_ENCUMBERED',

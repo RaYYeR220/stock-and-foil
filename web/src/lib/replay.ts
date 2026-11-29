@@ -64,7 +64,7 @@ async function pledgeFacts(w: SandboxWorld, ref: string): Promise<Fact[]> {
 }
 
 /**
- * The seventeen steps. Nothing here is scripted output: each `run` calls the SDK, which calls the
+ * The nineteen steps. Nothing here is scripted output: each `run` calls the SDK, which calls the
  * contract, and the step is refused or accepted on what the circuit decides.
  */
 export const REPLAY_STEPS: readonly ReplayStep[] = [
@@ -105,6 +105,54 @@ export const REPLAY_STEPS: readonly ReplayStep[] = [
         { label: 'Amount acknowledged', value: money(entry.invoice.amount) },
         { label: 'Due', value: day(entry.invoice.dueDate) },
         { label: 'Acknowledgment leaf', value: shortHex(toHex(w.ackLeaf('SF-2026-1001'))), mono: true },
+        { label: 'Acknowledgments on the ledger', value: String(view.counts.acks) },
+        ...receiptFacts([receipt]),
+      ];
+    },
+  },
+  {
+    id: 'signed-forged',
+    actor: 'seller',
+    title: 'A signature over the wrong invoice',
+    body: 'Ardmore Supply never joined this registry and never will — no key here, no wallet, no transaction. Its accounting system signed invoice 2001 for $610.00, and Kestrel now files that genuine signature against an invoice for ten times the amount. The signature verifies. The invoice does not.',
+    cta: 'File a real signature over an inflated invoice',
+    refusal: 'BAD_ACK_SIGNATURE',
+    chain: 'Nothing. The proof could not be built, so no transaction existed to send.',
+    kept: 'Everything, the attempt included.',
+    async run(w) {
+      const honest = w.invoice('SF-2026-2001');
+      const inflated = { ...honest, amount: honest.amount * 10n };
+      const receipt = await w.seller.acknowledgeBySignature(inflated, w.signingBuyer, w.signAck(honest));
+      return receiptFacts([receipt]);
+    },
+    async onRefused(w) {
+      const view = await w.publicState();
+      return [
+        { label: 'Signature', value: 'valid — the buyer really did sign' },
+        { label: 'What it signed', value: money(w.invoice('SF-2026-2001').amount) },
+        { label: 'What was filed', value: money(w.invoice('SF-2026-2001').amount * 10n) },
+        { label: 'Acknowledgments on the ledger', value: String(view.counts.acks) },
+        { label: 'Why', value: 'The circuit recomputes the signed message from the invoice it is filing' },
+      ];
+    },
+  },
+  {
+    id: 'signed-ack',
+    actor: 'seller',
+    title: 'The same buyer acknowledges, without ever joining',
+    body: 'Now the terms match what was signed. The proof shows the signature is valid under a key the operator admitted, that the key is the one this invoice names, and that the message is this invoice — while publishing neither the key, the signature, nor any field of the invoice.',
+    cta: 'File the signature the buyer actually produced',
+    seal: 'Signed',
+    chain: 'One acknowledgment leaf, and a marker that stops this buyer acknowledging invoice 2001 twice.',
+    kept: 'The buyer’s public key, the signature, and every field of the invoice.',
+    async run(w) {
+      const invoice = w.invoice('SF-2026-2001');
+      const receipt = await w.seller.acknowledgeBySignature(invoice, w.signingBuyer, w.signAck(invoice));
+      const view = await w.publicState();
+      return [
+        { label: 'Buyer', value: 'never registered a key with this chain' },
+        { label: 'Amount acknowledged', value: money(invoice.amount) },
+        { label: 'Signed with', value: 'secp256k1, verified inside the proof', mono: true },
         { label: 'Acknowledgments on the ledger', value: String(view.counts.acks) },
         ...receiptFacts([receipt]),
       ];
