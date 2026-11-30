@@ -308,7 +308,7 @@ Evidence: [`cli/evidence/federation-preview-2026-11-29T04-34-27Z.json`](./cli/ev
 ## Registry B: the second, independent deployment
 
 Harbour exists to be a peer, not a second demonstration, so it has no scenario run of its own:
-the only things it has done are the eleven transactions that deployed it and the cross-registry
+the only things it has done are the ten transactions that deployed it and the cross-registry
 steps above. Its deployment record is
 [`cli/deployments/preview-b.json`](./cli/deployments/preview-b.json), with all ten
 transaction hashes.

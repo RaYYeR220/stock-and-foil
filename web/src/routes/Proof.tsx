@@ -512,13 +512,15 @@ export function Proof() {
               </li>
               <li>
                 <span>
-                  Nothing is deployed to Midnight mainnet. We attempted it three times through a wallet that pays the
-                  DUST fee from its own pool: each transaction was proved, balanced and accepted by the node, and each
-                  was marked invalid in its pool about 75 seconds later. Nothing landed and nothing was spent. Fees
-                  (0.002008 DUST quoted by the node for all eleven transactions, against 1.000000 held), block limits
-                  and every static cause are excluded; what is left is the DUST input the sponsoring wallet supplies.
-                  The measurements are in PROOF.md and docs/MAINNET.md, and this page will say “not deployed” until it
-                  is.
+                  Nothing is deployed to Midnight mainnet, and this is the third wave it has not been. In Wave 2 we
+                  attempted it three times through a wallet paying the DUST fee from its own pool: each transaction was
+                  proved, balanced and accepted by the node, and each was marked invalid in its pool about 75 seconds
+                  later. Nothing landed and nothing was spent. We concluded then that the DUST input was what remained
+                  unexplained — and that question has since been closed upstream, by the fix on 17 November 2026 to the
+                  rejection of a single-DUST spend. What stopped this wave is duller: a mainnet wallet syncs from
+                  genesis over roughly 2.84 million blocks, no wallet state persists between runs, so every command
+                  starts that sync again. The measurements are in PROOF.md and docs/MAINNET.md, and this page will say
+                  “not deployed” until it is.
                 </span>
               </li>
               <li>
