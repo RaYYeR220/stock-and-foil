@@ -186,9 +186,9 @@ test('the sponsorship section links the transaction a wallet with no DUST made',
   const section = page.locator('#sponsorship');
   await expect(section.getByRole('heading', { name: 'Nobody has to buy a token first.' })).toBeVisible();
   await expect(section).toContainText('0 SPECK');
-  await expect(section.getByRole('link', { name: /^0xa46d2c3a01/ })).toHaveAttribute(
+  await expect(section.getByRole('link', { name: /^0x2792e29d13/ })).toHaveAttribute(
     'href',
-    'https://preview.midnightexplorer.com/transactions/a46d2c3a01b49d1ebca0ef7c9bb65d0f3c5927623cfedad116550daeffd06e07',
+    'https://preview.midnightexplorer.com/transactions/2792e29d13c19930b819f95ef0043f442a63bb3da71c620ce7d5eae598f71525',
   );
   // No sponsor endpoint ships with the public build, and the page says that rather than implying one.
   await expect(section).toContainText('No sponsor endpoint is hosted with this site');
@@ -196,7 +196,7 @@ test('the sponsorship section links the transaction a wallet with no DUST made',
 
 test('the changelog says what shipped, what did not, and quotes the review', async ({ page }) => {
   await page.goto('/whats-new');
-  await expect(page.getByRole('heading', { level: 1, name: 'What changed in Wave 2.' })).toBeVisible();
+  await expect(page.getByRole('heading', { level: 1, name: 'What changed in Wave 3.' })).toBeVisible();
 
   const shipped = page.locator('.change[data-status="shipped"]');
   const open = page.locator('.change[data-status="in-flight"]');
@@ -204,23 +204,22 @@ test('the changelog says what shipped, what did not, and quotes the review', asy
 
   // Three items answer a Wave 1 note, quoted.
   expect(await page.locator('.judge').count()).toBeGreaterThanOrEqual(3);
-  await expect(page.locator('.judge').first()).toContainText('who stands to benefit');
+  await expect(page.locator('.judge').first()).toContainText('UCC and PPSA lien searches');
 
-  // The four things that landed this wave are listed as shipped, not as intentions.
+  // What landed this wave is listed as shipped, not as an intention.
   for (const title of [
-    'Fee sponsorship, so a first-time user needs no DUST',
-    'Peer registration, batch acceptance and case-scoped disclosure',
-    'A second registry, run by somebody else',
-    'The cross-registry check, running in the visitor’s browser',
+    'The buyer never has to join',
+    'Measured against what lenders do today',
+    'The whole stack moved to ledger 9',
+    'The ledger says which settlements the debtor actually proved',
+    'Who is building this, and what we are asking for',
   ]) {
     await expect(shipped.filter({ hasText: title })).toHaveCount(1);
   }
-  // The mainnet entry records an attempt, and claims no deployment. If a deployment ever lands
-  // it is a new entry; this one must never start saying the registry is on mainnet.
-  const mainnet = shipped.filter({ hasText: 'Mainnet attempted' });
-  await expect(mainnet).toHaveCount(1);
-  await expect(mainnet).toContainText('Nothing reached a block, nothing was spent');
-  await expect(mainnet).toContainText('0.002008 DUST');
+  // The one thing engineering cannot produce is the one thing still open, and it says so rather
+  // than being quietly dropped or dressed up as a pilot.
+  const lender = open.filter({ hasText: 'A lender willing to test it' });
+  await expect(lender).toHaveCount(1);
 
   // Nothing is outstanding, so the unshipped section is absent rather than empty. While
   // something is, it is printed there and says "Not shipped yet" on the item itself.
@@ -257,7 +256,7 @@ test('the proof page reports both registries, their peers and the sponsored tran
   const sponsored = page.locator('section').filter({ hasText: 'A party holding zero DUST transacted anyway' });
   await expect(sponsored.getByText('Its DUST before')).toBeVisible();
   await expect(sponsored).toContainText('0 SPECK');
-  await expect(sponsored.getByRole('link', { name: /^0xa46d2c3a01/ })).toBeVisible();
+  await expect(sponsored.getByRole('link', { name: /^0x2792e29d13/ })).toBeVisible();
 
   // And the limit that goes with it is stated where the limits are stated.
   await expect(page.locator('.seelist')).toContainText('One registry cannot see another.');

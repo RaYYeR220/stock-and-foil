@@ -88,6 +88,7 @@ export const CHANGES: readonly Change[] = [
     what: 'A receivable acknowledged by signature could be pledged and never settled, because the settlement circuit binds the payer to the debtor the invoice names and a key-only debtor can prove nothing. There is a second path that does not ask — holding the invoice is what authorises it, since every field including the salt is needed to reach the acknowledgment leaf. Both pay only the payee tag, and the pledge now records which of the two settled it.',
     why: '“The buyer paid” and “somebody paid” are different facts, and a registry whose product is evidence must not quietly conflate them.',
     status: 'shipped',
+    links: [{ label: 'The settlement step, in the replay', to: '/app/replay' }],
   },
   {
     id: 'team-and-ask',
