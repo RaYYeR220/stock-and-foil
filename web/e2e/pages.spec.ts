@@ -19,12 +19,12 @@ const FIXTURE = JSON.parse(
   readFileSync(fileURLToPath(new URL('./fixtures/preview-registries.json', import.meta.url)), 'utf8'),
 ) as { block: { height: number; timestamp: number }; states: Record<string, string> };
 
-const REGISTRY_A = '74fe0bf972edc0c6c1edcec7fd41dfa09c52b1920511a29c416b3245918a0fad';
-const REGISTRY_B = '2d8f8f23b311b9596354b92c4ac01805a8921cc9bd54daa950e49877890cccbd';
+const REGISTRY_A = '6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418';
+const REGISTRY_B = '6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b';
 /** Pledged in A; offered in B afterwards, which is the finding the panel owns up to. */
-const MARKER_PLEDGED = 'f563d3877ef55c73c2c2f23e36260d4b552218890b9b86a66c0f1dd5f1b069ca';
+const MARKER_PLEDGED = '43e125bfb1c6fa6135222d0d97b6517d6d5de13b0bd8ca6fab2e4c5920dd45fb';
 /** Never offered, never pledged, anywhere. */
-const MARKER_FREE = 'bfc2fda848f76b7069dff5d73f378c75a4b727c879b1ffdaa8f0f162bf1ab044';
+const MARKER_FREE = 'a1e8607652bb9a6be43ceede530430a53d8922faade8ecac0787317e98a4fe42';
 
 /** Answers the two queries the panel makes, from the captured fixture. */
 async function serveFixture(route: Route): Promise<void> {
@@ -93,7 +93,7 @@ test('the cold-start objection is answered on the page, and the gap it leaves is
   const own = fed.locator('.fed-own');
   await expect(own).toContainText('Harbour accepted a receivable that was already pledged in Stock & Foil.');
   await expect(own).toContainText('one ledger cannot see another');
-  await expect(own.getByRole('link', { name: /block 1322275/ })).toHaveAttribute(
+  await expect(own.getByRole('link', { name: /block 318359/ })).toHaveAttribute(
     'href',
     /preview\.midnightexplorer\.com\/transactions\//,
   );
