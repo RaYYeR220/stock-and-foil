@@ -37,3 +37,17 @@ fix was to finish the lifecycle with a `claim-signed` step rather than to relax 
 - `federation-preview-2026-11-29T04-34-27Z.json` — the two ledger-9 registries, each declaring the
   other a peer, and the honest finding: Harbour accepted a receivable already pledged in Stock &
   Foil, because no ledger can see another.
+
+## Added 2026-11-30
+
+| File | Why it is here |
+|---|---|
+| `sponsored-preview-2026-10-16T11-34-09Z.json` | Wave 2 zero-DUST sponsorship proof, on the chain that was wiped on 2026-11-07. |
+
+It was replaced the same day by `sponsored-preview-2026-11-30T01-08-25Z.json`, a fresh run on
+ledger 9: the acting wallet held **0 SPECK before and after** and transacted anyway, with the
+sponsor paying **0.501339 DUST** for one `acknowledge` in block **330,396**.
+
+That fee is also the measurement behind the sponsor's fee cap fix. Ledger 9 raised prices roughly
+tenfold, so the Wave 2 default of 0.05 DUST per transaction refused *everything* with
+`FEE_TOO_LARGE` — the cap worked exactly as designed, calibrated to the wrong chain.

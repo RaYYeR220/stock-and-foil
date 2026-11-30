@@ -154,8 +154,13 @@ function deploymentTable(deployment: DeploymentFile, evidence: EvidenceFile): st
     '',
     "A Midnight block caps the bytes one transaction may write, and this contract's verifier keys",
     'do not fit under it, so the deployment is staged: the deploy transaction carries the',
-    `constructor and the first six keys, and ${total - 1} \`VerifierKeyInsert\` maintenance transactions`,
-    "carry the rest. They are signed by the deployer's maintenance authority, whose key lives in",
+    // No key count in this sentence. It used to read "the first six keys", which was true when a
+    // transaction carried six and silently false once it carried nine — a number the table
+    // immediately below it contradicted. The table lists one row per maintenance transaction with
+    // the circuit it carried, so the split is visible there and does not need asserting here.
+    `constructor and as many verifier keys as fit under that cap, and ${total - 1} \`VerifierKeyInsert\` maintenance`,
+    "transactions carry the rest, one circuit each. They are signed by the deployer's maintenance",
+    'authority, whose key lives in',
     'the private-state store under `cli/.secrets/` and never leaves this machine.',
     '',
     '| # | Stage | Transaction | Block | Time (UTC) |',

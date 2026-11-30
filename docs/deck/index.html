@@ -256,6 +256,26 @@ blockquote.said cite{display:block;font-family:var(--mono);font-size:12.5px;font
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* Slides 13, 14 and 17 carry the most copy of any in the deck and ran 20-25px past the sheet,
+   which the PDF clips at the footer. Trimmed here rather than by deleting a claim. */
+#s13 .body, #s11 .body, #s17 .body { font-size: 15.4px !important; line-height: 1.4; }
+#s13 .note, #s11 .note, #s17 .note { font-size: 14.4px !important; line-height: 1.4; }
+#s17 .card { padding: 16px 19px; }
+/* Slide 14 gained a line when the sixth refusal code was added to it. */
+#s11 .card { padding: 13px 17px; }
+#s11 dl.data dt, #s11 dl.data dd { padding-top: 5px; padding-bottom: 5px; }
+/* Slide 13 stacks four cards two-up under a full-width one, so the row itself was 13px too tall
+   rather than any single block; the saving has to come from the gap and the padding, not the copy. */
+#s13 .card { padding: 12px 17px; }
+#s13 .grid.g2 { gap: 9px !important; }
+/* The left card charts 23 suites. Adding the buyer-signature suite added a 24th row, so the gauge
+   comes down a notch rather than the suite coming off the chart. */
+#s13 .bars.mini { gap: 1px; }
+#s13 .bars.mini .t { height: 9px; }
+#s13 .bars.mini .k, #s13 .bars.mini .v { font-size: 11.5px; }
+#s13 .barhead { margin: 7px 0 4px; }
+#s13 dl.data { margin-top: 10px !important; }
 </style>
 </head>
 <body>
@@ -295,7 +315,7 @@ blockquote.said cite{display:block;font-family:var(--mono);font-size:12.5px;font
     </figure>
     <p class="cap" style="display:flex;justify-content:space-between">
       <span>Stock, kept by the lender · Foil, kept by the buyer · notches cut from 0x31e5…46f7</span>
-      <span>Compact 0.31.1 · 16 circuits · 388 tests · stock-and-foil.vercel.app, no wallet needed</span>
+      <span>Compact 0.36.1 · 18 circuits · 403 tests · stock-and-foil.vercel.app, no wallet needed</span>
     </p>
   </div>
 </section>
@@ -692,7 +712,7 @@ blockquote.said cite{display:block;font-family:var(--mono);font-size:12.5px;font
           <article class="card flag" style="display:flex;flex-direction:column;padding:18px 20px">
             <p class="lbl">the part that does not flatter us</p>
             <h3 style="margin-top:6px;font-size:20px">Harbour accepted a receivable already pledged in Stock &amp; Foil.</h3>
-            <p class="body" style="font-size:16.5px;margin-top:9px">Harbour's ledger had never heard of the pledge, so its contract took the offer at block <span style="font-family:var(--mono);font-size:14px">1322275</span> — and no contract could have done otherwise, because one ledger cannot read another. Offered a second time <i>inside</i> Harbour it is refused on the spot, <span class="chip" style="font-size:12px">ALREADY_ENCUMBERED</span>.</p>
+            <p class="body" style="font-size:16.5px;margin-top:9px">Harbour's ledger had never heard of the pledge, so its contract took the offer at block <span style="font-family:var(--mono);font-size:14px">318359</span> — and no contract could have done otherwise, because one ledger cannot read another. Offered a second time <i>inside</i> Harbour it is refused on the spot, <span class="chip" style="font-size:12px">ALREADY_ENCUMBERED</span>.</p>
             <p class="body" style="font-size:16.5px;margin-top:auto;padding-top:11px;border-top:1px solid rgba(0,0,175,.2)"><b>That gap is the entire reason the check above exists</b> — and it is written into PROOF.md rather than left out of it.</p>
           </article>
         </div>
@@ -702,8 +722,8 @@ blockquote.said cite{display:block;font-family:var(--mono);font-size:12.5px;font
         <article class="card" style="padding:17px 20px">
           <h3 style="font-size:21px">Two deployments, nothing shared</h3>
           <dl class="data" style="margin-top:10px">
-            <dt>A · Stock &amp; Foil</dt><dd>74fe0bf9…8a0fad</dd>
-            <dt>B · Harbour</dt><dd>2d8f8f23…0cccbd</dd>
+            <dt>A · Stock &amp; Foil</dt><dd>6c42fa7d…4ef418</dd>
+            <dt>B · Harbour</dt><dd>6b6b8019…2d9c0b</dd>
             <dt>Operators</dt><dd>79f27d5f… · 54f28d2d…</dd>
             <dt>Ceremonies</dt><dd>2, independent</dd>
             <dt>Peer declarations</dt><dd>mutual, on chain</dd>
@@ -756,7 +776,7 @@ blockquote.said cite{display:block;font-family:var(--mono);font-size:12.5px;font
               <g font-family="Space Mono, monospace" font-size="13.5" fill="#0000AF">
                 <text x="20" y="78">0 NIGHT · 0 DUST</text><text x="412" y="78">a funded wallet beside it</text>
               </g>
-              <text x="750" y="78" font-family="Space Mono, monospace" font-size="13.5" fill="#9B9BFF">preview, block 1321650</text>
+              <text x="750" y="78" font-family="Space Mono, monospace" font-size="13.5" fill="#9B9BFF">preview, block 330396</text>
               <g font-family="Work Sans, sans-serif" font-size="16.5" fill="#0000AF">
                 <text x="20" y="108">proves the circuit</text>
                 <text x="20" y="132">balances the shielded and</text>
@@ -1037,7 +1057,7 @@ blockquote.said cite{display:block;font-family:var(--mono);font-size:12.5px;font
   <div class="sheet">
     <div class="opener">
       <h2 class="title" data-ghost="Sixteen circuits, one contract.">Sixteen circuits, one contract.</h2>
-      <p class="dek">Compact 0.31.1, language 0.23. Authorisation is always knowledge of a secret whose hash is on the ledger, never the caller's key. Four circuits are new this wave, in pink.</p>
+      <p class="dek">Compact 0.36.1, language 0.28. Authorisation is always knowledge of a secret whose hash is on the ledger, never the caller's key. Four circuits are new this wave, in pink.</p>
     </div>
     <hr class="dotrule">
     <div class="fill" style="display:grid;grid-template-columns:calc(5*var(--col) + 4*40px) 1fr;gap:40px;align-items:start">
@@ -1093,7 +1113,7 @@ blockquote.said cite{display:block;font-family:var(--mono);font-size:12.5px;font
 <section class="slide" id="s13" data-rh="13 · quality">
   <div class="sheet">
     <div class="opener">
-      <h2 class="title" data-ghost="388 tests, and the ones&#10;that are meant to fail.">388 tests, and the ones<br>that are meant to fail.</h2>
+      <h2 class="title" data-ghost="403 tests, and the ones&#10;that are meant to fail.">403 tests, and the ones<br>that are meant to fail.</h2>
       <p class="dek">Up from 177 in Wave 1. No Docker, no node, no proof server — and green on GitHub Actions on every push.</p>
     </div>
     <hr class="dotrule">
@@ -1101,9 +1121,9 @@ blockquote.said cite{display:block;font-family:var(--mono);font-size:12.5px;font
       <div class="card" style="height:100%;display:flex;flex-direction:column;padding:17px 21px">
         <div style="display:flex;justify-content:space-between;align-items:baseline">
           <h3 style="font-size:22px">Every suite, by name</h3>
-          <span class="lbl">22 files · 388 tests</span>
+          <span class="lbl">23 files · 403 tests</span>
         </div>
-        <p class="barhead">contract · 139</p>
+        <p class="barhead">contract · 154</p>
         <div class="bars mini" id="testBarsContract"></div>
         <p class="barhead">sdk · 162</p>
         <div class="bars mini" id="testBarsSdk"></div>
@@ -1154,16 +1174,16 @@ blockquote.said cite{display:block;font-family:var(--mono);font-size:12.5px;font
             <span class="chip" style="font-size:13px">PREVIEW · PUBLIC TESTNET</span>
           </div>
           <dl class="data" style="margin-top:14px">
-            <dt>A · Stock &amp; Foil</dt><dd>74fe0bf9…8a0fad</dd>
-            <dt>Deploy tx</dt><dd>c61e4a58…3e286d</dd>
-            <dt>Block</dt><dd>1320927</dd>
-            <dt>Deployed</dt><dd>16 Oct 2026, 10:24 UTC</dd>
-            <dt>B · Harbour</dt><dd>2d8f8f23…0cccbd</dd>
-            <dt>Deploy tx</dt><dd>c61851ae…53797a</dd>
-            <dt>Deployed</dt><dd>16 Oct 2026, 12:03 UTC</dd>
-            <dt>Transactions each</dt><dd>11</dd>
+            <dt>A · Stock &amp; Foil</dt><dd>6c42fa7d…4ef418</dd>
+            <dt>Deploy tx</dt><dd>b53518df…a990c3</dd>
+            <dt>Block</dt><dd>317309</dd>
+            <dt>Deployed</dt><dd>29 Nov 2026, 02:48 UTC</dd>
+            <dt>B · Harbour</dt><dd>6b6b8019…2d9c0b</dd>
+            <dt>Deploy tx</dt><dd>1067d97f…4a64fc</dd>
+            <dt>Deployed</dt><dd>29 Nov 2026, 03:19 UTC</dd>
+            <dt>Transactions each</dt><dd>10</dd>
           </dl>
-          <p class="note" style="margin-top:14px;font-size:16px">A public Midnight testnet anyone can query without asking us for anything. Eleven transactions apiece: a constructor carrying six verifier keys, then one maintenance transaction per remaining circuit, because sixteen keys do not fit in one.</p>
+          <p class="note" style="margin-top:14px;font-size:16px">A public Midnight testnet anyone can query without asking us for anything. Ten transactions apiece: a constructor carrying as many verifier keys as fit under the block's byte cap, then one maintenance transaction per remaining circuit, because eighteen keys total 39,810 bytes against a 50,000-byte limit.</p>
           <p class="note" style="margin-top:auto;padding-top:14px;font-size:16px"><b>And a local devnet:</b> a node, an indexer and a proof server on one laptop, reproducible by anyone with Docker and no faucet. It shows the code runs but proves nothing to a stranger, and <b style="font-family:var(--mono);font-size:15px">PROOF.md</b> labels it that way.</p>
         </article>
       </div>
@@ -1175,25 +1195,25 @@ blockquote.said cite{display:block;font-family:var(--mono);font-size:12.5px;font
             <span class="chip" style="font-size:13px">PREVIEW</span>
           </div>
           <dl class="data" style="margin-top:14px">
-            <dt>Steps</dt><dd>33</dd>
-            <dt>Transactions</dt><dd>24</dd>
-            <dt>Blocks</dt><dd>1321121 → 1321369</dd>
-            <dt>Refusals recorded</dt><dd>5</dd>
+            <dt>Steps</dt><dd>39</dd>
+            <dt>Transactions</dt><dd>29</dd>
+            <dt>Blocks</dt><dd>317782 → 318181</dd>
+            <dt>Refusals recorded</dt><dd>6</dd>
             <dt>Off-chain checks</dt><dd>4</dd>
             <dt>Disclosure</dt><dd>2 of 3, verified</dd>
-            <dt>Whole run cost</dt><dd>24 SPECK</dd>
+            <dt>Whole run cost</dt><dd>10.775973 DUST</dd>
           </dl>
-          <p class="note" style="margin-top:12px;font-size:16px">Two <span class="chip" style="font-size:12.5px">NOT_ACKNOWLEDGED</span>, then <span class="chip" style="font-size:12.5px">ALREADY_ENCUMBERED</span>, <span class="chip" style="font-size:12.5px">NOT_PAYEE</span> and <span class="chip" style="font-size:12.5px">BELOW_FLOOR</span>. None has a transaction id on any explorer, because none exists: the contract asserts while the transaction is being built.</p>
+          <p class="note" style="margin-top:10px;font-size:15px">New this wave and first in the run: <span class="chip" style="font-size:12px">BAD_ACK_SIGNATURE</span>, a real buyer signature filed against the same invoice re-priced tenfold. Then two <span class="chip" style="font-size:12px">NOT_ACKNOWLEDGED</span>, <span class="chip" style="font-size:12px">ALREADY_ENCUMBERED</span>, <span class="chip" style="font-size:12px">NOT_PAYEE</span>, <span class="chip" style="font-size:12px">BELOW_FLOOR</span>. None has a transaction id anywhere, because none exists.</p>
         </article>
         <article class="card">
           <h3 style="font-size:22px">What a reviewer runs</h3>
           <pre class="cmd" style="margin-top:12px">npm test
-<i>388 tests, no Docker, no node,
+<i>403 tests, no Docker, no node,
 no proof server. Same on CI.</i>
 
 npm run verify:onchain
 <i>field by field against the evidence:
-119 checks pass, 4 later entries
+125 checks pass, 2 later entries
 noted by name. No wallet.</i></pre>
         </article>
       </div>
@@ -1204,9 +1224,9 @@ noted by name. No wallet.</i></pre>
           <p class="body" style="font-size:17px">The web app runs the real compiled circuits in the browser tab. No wallet, no install, no chain, about thirty seconds. Every refusal on screen is the contract's own assert, not a message the page invented.</p>
         </article>
         <div class="shot" style="height:184px">
-          <img src="assets/shots/replay-refusal.png" alt="The guided replay in the app: fraud 3, the same receivable offered to a second lender, stamped REFUSED, with the refusal code ALREADY_ENCUMBERED and the line &quot;Refused by offer while the transaction was being built, in 24 ms. Nothing reached the ledger.&quot;" style="object-position:50% 50%">
+          <img src="assets/shots/replay-refusal.png" alt="The guided replay in the app: a signature over the wrong invoice, stamped REFUSED, with the code BAD_ACK_SIGNATURE and the line &quot;Refused by acknowledgeBySignature while the transaction was being built, in 21 ms. Nothing reached the ledger.&quot; Beneath it: the signature is valid, what it signed is 10.00, what was filed is ,100.00." style="object-position:50% 0%">
         </div>
-        <p class="cap" style="margin-top:0">The double pledge, refused in the browser tab in 24 ms, with nothing reaching the ledger.</p>
+        <p class="cap" style="margin-top:0">A real buyer signature, filed against the same invoice at ten times the amount — refused in the browser tab in 21 ms, with nothing reaching the ledger.</p>
         <article class="card" style="padding:19px 21px;margin-top:auto">
           <h3 style="font-size:22px">Re-check it without us</h3>
           <p class="body" style="font-size:17px"><b style="font-family:var(--mono);font-size:15px">verify</b> needs no wallet, no mnemonic, no proof server and no proving keys. It reads the deployed contract through the public indexer, re-derives the projection the SDK uses, and re-checks the evidence's own claims against the chain.</p>
@@ -1283,7 +1303,7 @@ noted by name. No wallet.</i></pre>
     <div class="fill grid g2" style="gap:0 60px">
       <ul class="dots" style="gap:15px;align-content:start;font-size:17px">
         <li><span><b>It has never seen a real invoice.</b> Every run is synthetic: our personas, our numbers. No lender has used this, no pilot has run, and nothing here has been tested against a real book.</span></li>
-        <li><span><b>One registry cannot see another.</b> A ledger cannot read another ledger, so a second registry will accept a receivable already pledged in the first — Harbour did, on preview, at block 1322275. Only the lender's own cross-registry check stops the advance, and <i>registerPeer</i> is a declaration, not a proof that a peer is honest.</span></li>
+        <li><span><b>One registry cannot see another.</b> A ledger cannot read another ledger, so a second registry will accept a receivable already pledged in the first — Harbour did, on preview, at block 318359. Only the lender's own cross-registry check stops the advance, and <i>registerPeer</i> is a declaration, not a proof that a peer is honest.</span></li>
         <li><span><b>Collusion still works.</b> A buyer who colludes with a supplier can acknowledge an invoice that does not exist. The registry makes that acknowledgment non-repudiable; it does not prevent it.</span></li>
         <li><span><b>Settlement is public.</b> The settlement token is unshielded, so amounts and payer and payee addresses are visible at payment time. Contract custody of shielded coins is blocked upstream.</span></li>
         <li><span><b>The operator is trusted twice.</b> It decides who is admitted, and as the deployer it holds the contract's maintenance authority — a strictly larger power. Production should move that authority to a multi-party key, or burn it.</span></li>
@@ -1514,8 +1534,8 @@ bars(D.getElementById('keyBars'), [
 ], ' MB');
 bars(D.getElementById('testBarsContract'), [
   ['refusals, one per code', 65], ['lifecycle', 27], ['disclosure, 2 of 3', 15],
-  ['public transcript', 14], ['documented limits', 10], ['deploy-time ceremony', 7],
-  ['property model', 1]
+  ['buyer signatures', 15, 1], ['public transcript', 14], ['documented limits', 10],
+  ['deploy-time ceremony', 7], ['property model', 1]
 ], '', 65);
 bars(D.getElementById('testBarsSdk'), [
   ['the whole scenario', 27], ['wallet connector', 26, 1], ['indexer client', 23],

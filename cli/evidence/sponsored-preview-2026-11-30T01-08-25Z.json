@@ -1,0 +1,42 @@
+{
+  "project": "Stock & Foil",
+  "kind": "dust-sponsorship-proof",
+  "network": "preview",
+  "contractAddress": "6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418",
+  "compactVersion": "0.36.1",
+  "at": "2026-11-30T01:08:25.946Z",
+  "explorer": {
+    "tx": "https://preview.midnightexplorer.com/transactions/{txHash}",
+    "contract": "https://preview.midnightexplorer.com/contracts/{address}",
+    "block": "https://preview.midnightexplorer.com/blocks/{height}",
+    "subscanBlock": "https://midnight-preview.subscan.io/block/{height}"
+  },
+  "claim": "The acting wallet held 0 SPECK of DUST before and after this run, and could not have paid a fee. It proved, balanced the shielded and unshielded sides, signed and bound the transaction; a sponsor balanced the DUST and submitted it. The registry authenticates by secret knowledge, not by fee payer, so the sponsor bought a block slot and nothing else.",
+  "actingWallet": {
+    "address": "mn_addr_preview1h757pw885u2sytzdjpmnwjpta2g7tad0qhqjz7sg5khlrhlsfacsy42wwl",
+    "dustSpeckBefore": "0",
+    "dustSpeckAfter": "0",
+    "nightStar": "0",
+    "registeredForDustGeneration": 0
+  },
+  "sponsor": {
+    "endpoint": "http://127.0.0.1:7391"
+  },
+  "steps": [
+    {
+      "id": "sponsored-acknowledge",
+      "circuit": "acknowledge",
+      "persona": "debtor (zero DUST)",
+      "label": "A debtor holding no DUST acknowledges invoice #840566",
+      "txId": "00161f47f07ab7ba0d33f39102aa0f1a70c2a7bd05a8f2ed71d78fb0e17d85954b",
+      "blockHeight": 330396,
+      "durationMs": 65161,
+      "sponsorReportedFeeSpeck": "501339007660405",
+      "txHash": "2792e29d13c19930b819f95ef0043f442a63bb3da71c620ce7d5eae598f71525",
+      "blockTimestamp": "2026-11-30T01:07:48.000Z",
+      "feeSpeck": "404479771428572"
+    }
+  ],
+  "totalSponsoredFeeSpeck": "404479771428572",
+  "totalSponsoredFeeDust": "0.404479"
+}

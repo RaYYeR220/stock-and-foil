@@ -31,7 +31,7 @@ it. Nothing here has been audited by anyone but us.
 | Deployment record | [`cli/deployments/preview.json`](./cli/deployments/preview.json) |
 | Evidence | [`cli/evidence/preview-2026-11-29T04-16-39Z.json`](./cli/evidence/preview-2026-11-29T04-16-39Z.json) |
 | Scenario window | 2026-11-29 03:35:56 UTC - 2026-11-29 04:16:39 UTC, blocks 317782 - 318181 |
-| Compact toolchain | 0.31.1 |
+| Compact toolchain | 0.36.1 |
 | Disclosure threshold | 2 of 3 keyholders |
 
 ### Reading the links
@@ -185,14 +185,14 @@ nothing else.
 | Its DUST before | **0 SPECK** |
 | Its DUST after | **0 SPECK** |
 | Its NIGHT | 0 STAR, 0 UTXO(s) registered for DUST generation |
-| Run at | 2026-10-16 11:34:09 UTC |
-| Evidence | [`cli/evidence/sponsored-preview-2026-10-16T11-34-09Z.json`](./cli/evidence/sponsored-preview-2026-10-16T11-34-09Z.json) |
+| Run at | 2026-11-30 01:08:25 UTC |
+| Evidence | [`cli/evidence/sponsored-preview-2026-11-30T01-08-25Z.json`](./cli/evidence/sponsored-preview-2026-11-30T01-08-25Z.json) |
 
 | Circuit | Transaction | Block | Fee paid by the sponsor |
 |---|---|---|---|
-| `acknowledge` | [`a46d2c3a01b4...`](https://preview.midnightexplorer.com/transactions/a46d2c3a01b49d1ebca0ef7c9bb65d0f3c5927623cfedad116550daeffd06e07) | 1321650 | 1 SPECK |
+| `acknowledge` | [`2792e29d13c1...`](https://preview.midnightexplorer.com/transactions/2792e29d13c19930b819f95ef0043f442a63bb3da71c620ce7d5eae598f71525) | 330396 | 404479771428572 SPECK |
 
-Total paid by the sponsor: **1 SPECK** (0.000000 DUST).
+Total paid by the sponsor: **404479771428572 SPECK** (0.404479 DUST).
 
 The acting wallet was created from a seed of its own, never funded and never registered for
 DUST generation. Its balance was read from the chain *before* the run and the command aborts
@@ -310,15 +310,15 @@ Evidence: [`cli/evidence/federation-preview-2026-11-29T04-34-27Z.json`](./cli/ev
 Harbour exists to be a peer, not a second demonstration, so it has no scenario run of its own:
 the only things it has done are the eleven transactions that deployed it and the cross-registry
 steps above. Its deployment record is
-[`cli/deployments/preview-b.json`](./cli/deployments/preview-b.json), with all eleven
+[`cli/deployments/preview-b.json`](./cli/deployments/preview-b.json), with all ten
 transaction hashes.
 
 | | |
 |---|---|
 | Contract address | [`6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b`](https://preview.midnightexplorer.com/contracts/6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b) |
-| Deployed at | 2026-10-16 12:03:26 UTC |
-| Deploy transaction | [`c61851ae250e...`](https://preview.midnightexplorer.com/transactions/c61851ae250e68523dc675eb620351a3fd24749c151ab25fb29926d9d853797a) |
-| Verifier-key transactions | 10 |
+| Deployed at | 2026-11-29 03:19:20 UTC |
+| Deploy transaction | [`1067d97fe1a9...`](https://preview.midnightexplorer.com/transactions/1067d97fe1a9fea09bbbe83a71175e6d3613ab101a3fdca9b846cfb5a94a64fc) |
+| Verifier-key transactions | 9 |
 | Ceremony | its own, in `cli/.secrets/preview-b-keys.json` — a different operator, a different disclosure key and a different three keyholders from Registry A |
 
 It runs the same eighteen-circuit build from the same compiled artifacts. That is the point: a
@@ -565,7 +565,7 @@ Its output today, with the absolute paths shortened to fit the page:
 ```
 === verifying preview ===
   contract  6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418
-  evidence  C:\Users\egori\Desktop\projects\midnight-buildathon\stock-and-foil\cli\evidence\preview-2026-11-29T04-16-39Z.json
+  evidence  cli\evidence\preview-2026-11-29T04-16-39Z.json
   indexer   https://indexer.preview.midnight.network/api/v4/graphql
   recorded  39 steps, 29 transactions, 6 refusals
   mode      monotonic — everything recorded must still hold; later activity is reported, not failed
@@ -581,8 +581,6 @@ Its output today, with the absolute paths shortened to fit the page:
   ok   config.threshold                           2
   ok   counts.debtors                             2
   ok   counts.financiers                          2
-  ok   counts.acks                                6
-  ok   counts.ackNullifiers                       6
   ok   counts.pledges                             6
   ok   counts.records                             6
   ok   counts.certificates                        1
@@ -596,13 +594,18 @@ Its output today, with the absolute paths shortened to fit the page:
   ok   claim: disclosure carried at least the threshold of approvals approvals [true,false,true]
   ok   claim: the opened record recomputed the on-ledger nullifier 65fc2720be42c196ce9498badfa2958b88cba919a39aefcfb04c6e3189542937 == 65fc2720be42c196ce9498badfa2958b88cba919a39aefcfb04c6e3189542937
 
-  127 checks passed; everything the evidence records is still on chain and unchanged.
+=== newer than this evidence (not failures) ===
+  +    counts.acks                                6 recorded, 8 on chain (+2 newer than this evidence) — cli/evidence/sponsored-preview-2026-11-30T01-08-25Z.json (acknowledge)
+  +    counts.ackNullifiers                       6 recorded, 8 on chain (+2 newer than this evidence) — cli/evidence/sponsored-preview-2026-11-30T01-08-25Z.json (acknowledge)
+
+  125 checks passed, 2 informational; everything the evidence records is still on chain and unchanged.
 ```
 
-The four informational lines are the point of the monotonic rule: the acknowledgment came
-from the zero-DUST sponsorship proof and the peer entry from the cross-registry run, both of
-them later than this evidence and both of them recorded in this repository. Nothing the
-scenario wrote down has changed.
+The two informational lines are the point of the monotonic rule, not a failure of it. Both say
+the chain now holds MORE than this evidence recorded: two acknowledgments that arrived after the
+scenario, from the zero-DUST sponsorship proof of 2026-11-30, which is itself recorded in this
+repository and named on the line. A snapshot taken at one block cannot forbid the next one. What
+the rule does forbid is anything the scenario wrote down having changed, and nothing has.
 
 ### Registry B
 
