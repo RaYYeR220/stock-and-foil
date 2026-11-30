@@ -1317,8 +1317,8 @@ noted by name. No wallet.</i></pre>
         <li><span><b>A settled, unfinanced book is linkable.</b> An opened record reveals the supplier's id, and the seller payee tag derives from it, so every settled-but-unfinanced receivable of that supplier becomes recognisable without further approval.</span></li>
         <li><span><b>Timing correlates.</b> An observer can link an acknowledgment to a later offer by when each happened.</span></li>
         <li><span><b>Sealing rests on Poseidon.</b> The platform does not promise the hash stays stable across upgrades, which is why every record carries a version.</span></li>
-        <!-- MAINNET LINE — if the mainnet deployment lands, this is the only line to change. -->
-        <li><span><b>Preview, not mainnet.</b> Two registries run on Midnight preview, a public testnet anyone can query. We attempted mainnet three times through a sponsoring wallet: each transaction was proved, balanced and accepted by the node, and each was invalidated in its pool 75 seconds later. Nothing landed, nothing was spent, and the cause we could not exclude is on the sponsor's side of the line — slide 17.</span></li>
+        <!-- MAINNET LINE — landed 2026-11-30. Kept as its own line so the claim and its limits stay together. -->
+        <li><span><b>On mainnet, and that is not an audit.</b> Deployed 30 Nov 2026 — contract <span style="font-family:var(--mono);font-size:13px">ac1db048e1871ac6…ad10d4</span>, thirteen staged transactions, blocks 3,679,859–3,679,896, checkable with <span style="font-family:var(--mono);font-size:13px">verify --network mainnet</span>. Every scenario on these slides still ran on preview; nothing has been run on mainnet and nothing has been audited.</span></li>
         <li><span><b>Not audited.</b> An internal security review, with findings accepted on the record — one of them, F-08, is what case-scoped disclosure answers. No external audit.</span></li>
       </ul>
     </div>
