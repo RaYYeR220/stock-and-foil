@@ -247,7 +247,7 @@ so it is not in a bundle, in devtools or in a HAR. Midnight's own mainnet indexe
 wallet reports and reads through Blockfrost.
 
 **What it does, in order.** Checks this machine (token, indexer, the compiled artefacts against
-the frozen sixteen-circuit build, the staged keys digest-compared with the compiler output, the
+the frozen eighteen-circuit build, the staged keys digest-compared with the compiler output, the
 ceremony), connects and reads the wallet including its DUST balance — zero is the expected
 reading — then a dry run that walks the whole flow and stops before any signature. Then the
 eleven deployment transactions, one approval each, then the ceremony and lifecycle steps
@@ -402,6 +402,15 @@ the private-state provider is scoped to a contract address and sharing one would
 witnesses under A.
 
 ## 5. Version pins, and why each one
+
+> 🔴 **Superseded on 2026-11-06.** Everything in this section is a true record of why the stack
+> was pinned where it was *at the time*, and is wrong as a description of today. Ledger 9 hard-forked
+> **mainnet** on 2026-11-06 and preprod on 11-09, and preview was relaunched as a **new chain** on
+> 11-07, which wiped every ledger-8 contract. The row below reading "ledger 9, which is not deployed
+> on any public network" was accurate when written and is now the opposite of the truth. The live
+> matrix is in the README's *Built with*: Compact 0.36.1, compact-runtime 0.21.0, midnight-js 5.0.3
+> under the new `@midnightntwrk/*` scope, wallet SDK 2.0.1, proof server 9.0.2, indexer API v4.
+> Kept rather than rewritten because the reasoning is the useful part of a pinning record.
 
 The matrix is identical across preview, preprod and mainnet as of 2026-10-09.
 

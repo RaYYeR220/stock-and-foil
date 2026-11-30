@@ -216,8 +216,11 @@ Counts and the live evidence are in [PROOF.md](./PROOF.md).
 
 ## Built with
 
-[Midnight](https://midnight.network) · Compact 0.31.1 (language 0.23) · compact-runtime 0.16.0 ·
-midnight-js 4.1.1 · Midnight wallet SDK 1.2.0 · DApp Connector 4.0.1 · proof server 8.1.3 ·
-TypeScript · React · Vite · Vitest · fast-check · Playwright.
+[Midnight](https://midnight.network) · Compact 0.36.1 (language 0.28) · compact-runtime 0.21.0 ·
+midnight-js 5.0.3 · Midnight wallet SDK 2.0.1 · DApp Connector 4.1.0 · proof server 9.0.2 ·
+indexer API v4 · TypeScript · React · Vite · Vitest · fast-check · Playwright.
+
+Everything above is the ledger 9 toolchain. The previous line of this file named the ledger 8 one
+long after the migration had shipped, which is the sort of claim a reader checks first.
 
 Licensed under [Apache 2.0](./LICENSE).

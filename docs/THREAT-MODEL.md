@@ -45,10 +45,12 @@ them:
    `claimAsHolder`, stranding settled proceeds — or replace one with a differently-compiled
    circuit at the same entry point. This is a strictly larger power than "admits participants",
    which is how the README describes the operator. A production deployment should replace the
-   maintenance authority with a multi-party key, or burn it, once the sixteen verifier keys are in.
-2. **Deployment is staged.** All sixteen verifier keys do not fit in one transaction
-   (`VERIFIER_KEYS_PER_TX = 6`, see `sdk/src/backend/network.ts`), so a deploy is followed by ten
-   maintenance transactions. Between them the registry is live with `admitDebtor`,
+   maintenance authority with a multi-party key, or burn it, once the eighteen verifier keys are in.
+2. **Deployment is staged.** All eighteen verifier keys do not fit in one transaction — the node
+   caps a block at 50,000 bytes and the eighteen keys total 39,810 — so a deploy is followed by
+   maintenance transactions. The default `VERIFIER_KEYS_PER_TX = 6` in `sdk/src/backend/network.ts`
+   is the conservative floor; the ledger-9 preview deploys were run at nine per transaction, which
+   fits nine keys in the deploy itself and leaves **nine** maintenance transactions. Between them the registry is live with `admitDebtor`,
    `admitFinancier`, `acknowledge`, `offer`, `accept` and `release` only — it can take pledges it
    cannot yet settle or pay out. Do not publish a contract address until every circuit has a key.
 
