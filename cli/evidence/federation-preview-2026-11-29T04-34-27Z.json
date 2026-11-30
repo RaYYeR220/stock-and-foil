@@ -2,7 +2,7 @@
   "project": "Stock & Foil",
   "kind": "cross-registry-encumbrance-check",
   "network": "preview",
-  "compactVersion": "0.31.1",
+  "compactVersion": "0.36.1",
   "at": "2026-11-29T04:34:27.843Z",
   "explorer": {
     "tx": "https://preview.midnightexplorer.com/transactions/{txHash}",

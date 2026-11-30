@@ -15,8 +15,16 @@
 // do not survive a double, and byte strings are lower-case hex.
 import type { ChainNetwork, Point, PublicLedgerView, TxAnchor } from '@stockandfoil/sdk';
 
-/** Compact toolchain the committed artifacts were produced with. */
-export const COMPACT_VERSION = '0.31.1';
+/**
+ * Compact toolchain the committed artifacts were produced with.
+ *
+ * 🔴 Keep this equal to `VERSION` in `scripts/compact.sh`, which is what actually compiles the
+ * contract. It was left at 0.31.1 through the whole ledger-9 migration and stamped that version
+ * into every deploy record and onto the public `/proof` page, beside addresses that could only
+ * have been produced by 0.36.1 — the kind of claim a reader checks first and the kind of wrong
+ * that costs more than it saves.
+ */
+export const COMPACT_VERSION = '0.36.1';
 
 /** Threshold of the disclosure key: two of three keyholders. */
 export const THRESHOLD = 2;

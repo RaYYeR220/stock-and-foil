@@ -173,7 +173,7 @@ export function Proof() {
                 {registry ? (
                   <p>
                     Its own key ceremony: a different operator, a different disclosure key and a different three
-                    keyholders from the other registry. It runs the same sixteen-circuit build from the same compiled
+                    keyholders from the other registry. It runs the same eighteen-circuit build from the same compiled
                     artifacts — a rival running the same software, not a second copy of our book.
                   </p>
                 ) : null}

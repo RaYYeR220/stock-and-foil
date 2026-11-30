@@ -74,7 +74,7 @@
     "y": "36722086893714646620524672233981611866359868807737042826148699755773857616090"
   },
   "settlementColor": "0000000000000000000000000000000000000000000000000000000000000000",
-  "compactVersion": "0.31.1",
+  "compactVersion": "0.36.1",
   "explorer": {
     "tx": "https://preview.midnightexplorer.com/transactions/{txHash}",
     "contract": "https://preview.midnightexplorer.com/contracts/{address}",

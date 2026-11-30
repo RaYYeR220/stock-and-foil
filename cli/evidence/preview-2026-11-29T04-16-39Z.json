@@ -2,7 +2,7 @@
   "project": "Stock & Foil",
   "network": "preview",
   "contractAddress": "6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418",
-  "compactVersion": "0.31.1",
+  "compactVersion": "0.36.1",
   "startedAt": "2026-11-29T03:35:56.225Z",
   "finishedAt": "2026-11-29T04:16:39.753Z",
   "explorer": {
