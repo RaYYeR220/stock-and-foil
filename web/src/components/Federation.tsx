@@ -371,7 +371,7 @@ function LiveCheck() {
           <p className="lbl">The part that does not flatter us</p>
           <h3>Harbour accepted a receivable that was already pledged in Stock &amp; Foil.</h3>
           <p>
-            The seller offered invoice #2002 to Harbour, whose ledger had never heard of the pledge in Stock &amp;
+            The seller offered invoice #2001 to Harbour, whose ledger had never heard of the pledge in Stock &amp;
             Foil. Harbour’s contract took it —{' '}
             <a href={HARBOUR_ACCEPTANCE.url}>block {HARBOUR_ACCEPTANCE.blockHeight}</a> — and no contract could have
             done otherwise, because one ledger cannot see another. Offer the same receivable a second time{' '}

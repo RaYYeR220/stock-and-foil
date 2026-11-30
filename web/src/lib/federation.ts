@@ -149,14 +149,14 @@ export interface MarkerPreset {
 export const MARKER_PRESETS: readonly MarkerPreset[] = [
   {
     key: 'pledged',
-    label: 'Invoice #2002',
-    marker: 'f563d3877ef55c73c2c2f23e36260d4b552218890b9b86a66c0f1dd5f1b069ca',
-    note: 'A receivable from the scenario run: acknowledged by the buyer, then pledged to a lender in Stock & Foil.',
+    label: 'Invoice #2001',
+    marker: '43e125bfb1c6fa6135222d0d97b6517d6d5de13b0bd8ca6fab2e4c5920dd45fb',
+    note: 'A receivable from the scenario run: acknowledged by the buyer, then pledged to a lender in Stock & Foil — and later taken by Harbour as well, which is the finding linked below.',
   },
   {
     key: 'control',
-    label: 'Invoice #772002',
-    marker: 'bfc2fda848f76b7069dff5d73f378c75a4b727c879b1ffdaa8f0f162bf1ab044',
+    label: 'Invoice #772001',
+    marker: 'a1e8607652bb9a6be43ceede530430a53d8922faade8ecac0787317e98a4fe42',
     note: 'The control. A receivable that was never offered, never acknowledged and never pledged anywhere.',
   },
 ];
@@ -167,9 +167,9 @@ export const MARKER_PRESETS: readonly MarkerPreset[] = [
  * single ledger can see another, which is the whole reason the check above exists.
  */
 export const HARBOUR_ACCEPTANCE = {
-  blockHeight: 1322275,
-  txHash: 'de94a8f076d158c35c93cb9626b2859e4d4a844699b5d9536f3facb3bc89bf0d',
-  url: 'https://preview.midnightexplorer.com/transactions/de94a8f076d158c35c93cb9626b2859e4d4a844699b5d9536f3facb3bc89bf0d',
+  blockHeight: 318359,
+  txHash: '5b5e565aa9e9172e5302d94f2494173be4713898f68e30901d5dd0f675eaf3ea',
+  url: 'https://preview.midnightexplorer.com/transactions/5b5e565aa9e9172e5302d94f2494173be4713898f68e30901d5dd0f675eaf3ea',
   refusalCode: 'ALREADY_ENCUMBERED',
 } as const;
 

@@ -121,7 +121,7 @@ test('the federation panel reads both registries and prints one bit', async ({ p
   await expect(panel.getByText('declares the other a peer')).toHaveCount(2);
 
   // The control receivable is free in both, which is the other half of the claim.
-  await panel.getByRole('button', { name: 'Invoice #772002' }).click();
+  await panel.getByRole('button', { name: 'Invoice #772001' }).click();
   await expect(verdictOf(page, 'a')).toHaveText('FREE');
   await expect(verdictOf(page, 'b')).toHaveText('FREE');
   await expect(page.getByTestId('fed-bit-word')).toHaveText('FREE');
