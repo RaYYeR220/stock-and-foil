@@ -78,7 +78,7 @@ a transaction paid for by a sponsor from a wallet holding zero DUST, and the cro
 encumbrance check. To re-check any of it against the chain yourself:
 
 ```bash
-npm run -w cli verify -- --network preview                            # registry A, 119 checks
+npm run -w cli verify -- --network preview                            # registry A, 127 checks
 npm run -w cli verify -- --network preview --instance b --deployment-only   # registry B
 ```
 
@@ -86,8 +86,9 @@ Neither needs a wallet, a mnemonic, a proof server or proving keys — only a ne
 `verify` is monotonic: everything the evidence recorded must still be on chain and unchanged,
 and a ledger map that shrank fails, but the chain having *more* than the snapshot saw is listed
 as informational rather than failed, because a public ledger keeps moving after a photograph of
-it. Today that surplus is one acknowledgment from the sponsorship proof and one peer entry from
-the cross-registry run, both named in the output. `--exact` demands strict equality instead.
+it. Today that surplus is two acknowledgments from the zero-DUST sponsorship runs, each named in
+the output with the evidence file it came from — so 125 of the 127 pass and 2 are informational.
+That split moves as the chain does; the 127 does not. `--exact` demands strict equality instead.
 
 ## 6. What we do not claim
 
@@ -96,8 +97,13 @@ supplier can still acknowledge an invoice that does not exist; settlement is in 
 so amounts and addresses are public at payment time; two colluding keyholders could open a record
 off-chain; this is a public test network, not mainnet, and the code is not audited.
 
-**We do not claim a mainnet deployment.** We attempted one three times through a sponsoring wallet:
-every transaction was proved, balanced and accepted by the node, and every one was invalidated in
-its pool about 75 seconds later. Nothing is on chain and nothing was spent. What we measured, what
-that excludes and what is left is in
-[PROOF.md → Mainnet](./PROOF.md#mainnet-attempted-not-deployed).
+**We do not claim a mainnet deployment, and this is the third wave we have not.** In Wave 2 we
+attempted one three times through a sponsoring wallet: every transaction was proved, balanced and
+accepted by the node, and every one was invalidated in its pool about 75 seconds later. Nothing is
+on chain and nothing was spent. The likeliest cause of that was fixed upstream on 17 November 2026
+— the `OutsideTimeToDismiss` rejection of a single-DUST spend — so it is no longer the open
+question it was when we wrote it up. This wave it was something duller: a mainnet wallet sync runs
+for hours, no wallet state persists between CLI invocations, so every command re-syncs from
+scratch, and the window closed. We have two timings and both were taken while the machine was busy
+with a preview deploy, so neither is published as a measurement. What we did measure, and what it
+excludes, is in [PROOF.md → Mainnet](./PROOF.md#mainnet-attempted-not-deployed).

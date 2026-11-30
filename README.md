@@ -25,12 +25,13 @@ already split cannot be split again.
 
 ## The problem
 
-Receivables finance loses billions to three frauds that look identical on paper:
+Supply-chain finance loses billions to a handful of frauds that look identical on paper:
 
 | Fraud | What happens | Stock & Foil |
 |---|---|---|
 | **Forged invoice** | Financing raised against an invoice the buyer never owed | `NOT_ACKNOWLEDGED` |
 | **Inflated invoice** | The buyer owes $2,300; the financier is shown $23,000 | `NOT_ACKNOWLEDGED` |
+| **A real signature, the wrong invoice** | The buyer genuinely signed — for $610, and $6,100 is filed | `BAD_ACK_SIGNATURE` |
 | **Double pledge** | One invoice financed by several financiers at once | `ALREADY_ENCUMBERED` |
 | **Diverted proceeds** | The buyer pays, the supplier keeps the cash | proceeds are claimable only by the pledge holder |
 
@@ -186,11 +187,17 @@ Counts and the live evidence are in [PROOF.md](./PROOF.md).
   upgrades; records carry a version for that reason.
 - The registry is young: it has been exercised end to end on a public network and in a property
   model, not by a lender's back office.
-- **Not on mainnet.** Three deployment attempts were proved, balanced and accepted by a mainnet
-  node, and each was marked `Invalid` by the pool about 75 seconds later; nothing landed and
-  nothing was spent. Fees, block limits and every static cause are excluded — what remains is the
-  DUST input the sponsoring wallet supplies. [PROOF.md](./PROOF.md#mainnet-attempted-not-deployed)
-  and [docs/MAINNET.md](./docs/MAINNET.md).
+- **Not on mainnet, after three waves of trying.** In Wave 2, three attempts were proved, balanced
+  and accepted by a mainnet node, then marked `Invalid` by the pool about 75 seconds later;
+  nothing landed and nothing was spent. The most likely cause has since been fixed upstream — the
+  single-DUST-spend `OutsideTimeToDismiss` rejection, repaired on 17 November 2026 — so that
+  diagnosis is no longer the open question it was. What stopped this wave is different and duller:
+  a mainnet wallet sync runs for hours against the only remaining public route, and nothing
+  persists wallet state between CLI invocations, so every command starts the sync again. Both
+  timings we have were taken while the machine was also running a preview deploy, so we will not
+  publish them as a measurement of anything. Preview is therefore the deployment this submission
+  stands on. [PROOF.md](./PROOF.md#mainnet-attempted-not-deployed) and
+  [docs/MAINNET.md](./docs/MAINNET.md).
 - Not audited.
 
 ## Roadmap

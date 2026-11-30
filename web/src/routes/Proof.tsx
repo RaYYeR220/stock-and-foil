@@ -524,7 +524,7 @@ export function Proof() {
               <li>
                 <span>
                   One registry cannot see another. Harbour’s contract accepted a receivable already pledged in Stock
-                  &amp; Foil, in block 1322275, and no contract could have refused it — what catches that is the
+                  &amp; Foil, in block 318359, and no contract could have refused it — what catches that is the
                   lender’s cross-registry check, run before the advance, not the ledger.
                 </span>
               </li>
