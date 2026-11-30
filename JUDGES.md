@@ -3,7 +3,7 @@
 # Review this in five minutes
 
 Everything below is verifiable without installing anything. Commands are for the optional deeper checks.
-If you would rather watch than click: [the Wave 2 walkthrough, three and a half minutes](https://youtu.be/aHc4QGMr4ck).
+If you would rather watch than click: [the Wave 3 walkthrough, three minutes](https://youtu.be/a0eLc4jQKAQ).
 
 ## 1. See it work (60 seconds, no wallet, no install)
 
@@ -97,13 +97,10 @@ supplier can still acknowledge an invoice that does not exist; settlement is in 
 so amounts and addresses are public at payment time; two colluding keyholders could open a record
 off-chain; this is a public test network, not mainnet, and the code is not audited.
 
-**We do not claim a mainnet deployment, and this is the third wave we have not.** In Wave 2 we
-attempted one three times through a sponsoring wallet: every transaction was proved, balanced and
-accepted by the node, and every one was invalidated in its pool about 75 seconds later. Nothing is
-on chain and nothing was spent. The likeliest cause of that was fixed upstream on 17 November 2026
-— the `OutsideTimeToDismiss` rejection of a single-DUST spend — so it is no longer the open
-question it was when we wrote it up. This wave it was something duller: a mainnet wallet sync runs
-for hours, no wallet state persists between CLI invocations, so every command re-syncs from
-scratch, and the window closed. We have two timings and both were taken while the machine was busy
-with a preview deploy, so neither is published as a measurement. What we did measure, and what it
-excludes, is in [PROOF.md → Mainnet](./PROOF.md#mainnet-attempted-not-deployed).
+**It is on mainnet.** Contract `ac1db048e1871ac6099421fb0f384d914f235c7001b1f86e2cff3b9dbbad10d4`, thirteen staged
+transactions, blocks 3,679,859 to 3,679,896, deployed 30 November 2026. Check it without us:
+`npm run -w cli verify -- --network mainnet --deployment-only` — it reads the contract through
+the indexer and compares what it holds against the ceremony that sealed it. The three Wave 2
+attempts that failed, and why, stay in [PROOF.md](./PROOF.md): the record of what did not work is
+part of the evidence, not something to delete once it does. **This is a deployment, not an
+audit** — nothing here has been audited, and no scenario has been run on mainnet.

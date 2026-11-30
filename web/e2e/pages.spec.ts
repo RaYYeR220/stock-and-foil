@@ -262,17 +262,30 @@ test('the proof page reports both registries, their peers and the sponsored tran
   await expect(page.locator('.seelist')).toContainText('One registry cannot see another.');
 });
 
-test('nothing on the site claims mainnet', async ({ page }) => {
+test('the mainnet claim is exact, and is not dressed up as an audit', async ({ page }) => {
+  // This replaced 'nothing on the site claims mainnet' on 2026-11-30, the day the registry was
+  // deployed to mainnet. That test was a guard against claiming a deployment we did not have; it
+  // failed by design when we got one. The guard is kept, pointed at the next thing worth guarding:
+  // a deployment is not an audit, and the scenarios still run on preview.
   await page.goto('/proof');
+  // Wait for the page to render before reading it: innerText on a React route that has not
+  // painted yet returns an empty string, which fails as "the claim is missing" rather than as
+  // "the page was not ready".
+  await expect(page.getByRole('heading', { name: 'Show your working.' })).toBeVisible();
   const body = await page.locator('body').innerText();
-  await expect(page.getByText('Nothing is deployed to Midnight mainnet.')).toBeVisible();
-  // The gate that was removed on 2026-09-28 is no longer given as the reason.
+
+  // The claim is the contract address, not an adjective.
+  expect(body).toContain('ac1db048e1871ac6099421fb0f384d914f235c7001b1f86e2cff3b9dbbad10d4');
+  expect(body).toMatch(/blocks 3,679,859 to 3,679,896/);
+
+  // And the two things it must not be read as.
+  expect(body).toMatch(/not an audit/i);
+  expect(body).toMatch(/nothing here has been audited/i);
+  expect(body).toMatch(/still preview/i);
+
+  // The removed gate is still not given as a reason for anything.
   expect(body).not.toMatch(/mainnet deployment goes through the Foundation/i);
   expect(body).not.toMatch(/gated by the Foundation/i);
-  // Every mention of mainnet on this page is a denial, never a claim.
-  for (const line of body.split(/\r?\n/).filter((l) => /mainnet/i.test(l))) {
-    expect(line, `unqualified mainnet mention: ${line}`).toMatch(/\b(no|not|nothing|never)\b/i);
-  }
 });
 
 test('the pages a reviewer reads do not scroll sideways on a phone', async ({ page }) => {

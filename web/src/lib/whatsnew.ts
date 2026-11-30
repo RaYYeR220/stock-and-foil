@@ -75,6 +75,14 @@ export const CHANGES: readonly Change[] = [
     ],
   },
   {
+    id: 'mainnet',
+    title: 'On mainnet',
+    what: 'Contract ac1db048e1871ac6099421fb0f384d914f235c7001b1f86e2cff3b9dbbad10d4, thirteen staged transactions across blocks 3,679,859 to 3,679,896, deployed 30 November 2026. Verify it with npm run -w cli verify -- --network mainnet --deployment-only.',
+    why: 'It was declared and missed for three waves. The blocker was never the contract: a mainnet wallet re-syncs from genesis on every command, and this run spent six hours and sixteen minutes doing that before it could spend anything. A deployment is not an audit — nothing here is audited, and the scenarios still run on preview.',
+    status: 'shipped',
+    links: [{ label: 'Every transaction', to: '/proof' }],
+  },
+  {
     id: 'ledger-9',
     title: 'The whole stack moved to ledger 9',
     what: 'Compact 0.31.1 → 0.36.1, midnight-js 4 → 5 under a new npm scope, wallet SDK 1 → 2, proof server 8 → 9, indexer v4. Circuit execution became asynchronous, the curve API became multi-curve so every scalar is typed, and the provider model gained an era. 403 tests pass on the other side of it.',

@@ -1,0 +1,86 @@
+{
+ "network": "mainnet",
+ "contractAddress": "ac1db048e1871ac6099421fb0f384d914f235c7001b1f86e2cff3b9dbbad10d4",
+ "deployTxHash": "304cc5b1c97a5e4b84d5ae7cff1bf6a149930258e3ab4999d6120b4e8861d9b4",
+ "maintenanceTxs": [
+  {
+   "circuit": "accept",
+   "txHash": "c2183819bb605ee4bba7eb2f49b64724537826af8563b32e72ffde84d461c805"
+  },
+  {
+   "circuit": "acceptBatch",
+   "txHash": "dd3ecbf6545d109d50ac7e55238264dc6099a349ad157880eedec10390e53cc4"
+  },
+  {
+   "circuit": "release",
+   "txHash": "dd7cea17254bf81ee576a1f598e071dc38e54cb22174b599d48f7e25c9a22854"
+  },
+  {
+   "circuit": "certifyBorrowingBase",
+   "txHash": "d633dac9b75f7f7d201ee43c5f77fc250ca489eae3ca7f2493e3ca6f0ada20c6"
+  },
+  {
+   "circuit": "payInvoice",
+   "txHash": "4c72170dd7d3de0678d89e2f8cd68747a29612cf52f5c65315195b3d94ac6182"
+  },
+  {
+   "circuit": "settleInvoice",
+   "txHash": "f7377530c3c48b31e84b24085b5b521616f9e9da93a9d215dc2b33672a78e711"
+  },
+  {
+   "circuit": "claimAsHolder",
+   "txHash": "54a6c5791efb40a090765b5a3886baacfa8de15436a66f3fc6a81cf0da94e151"
+  },
+  {
+   "circuit": "claimAsSeller",
+   "txHash": "39103ce63cada3e314cab0c05615cf515102efbafe3a6f367f1f3c95445d651b"
+  },
+  {
+   "circuit": "requestDisclosure",
+   "txHash": "94970f7eb276e624d5d6435504d1e2e2130dc61df2467d7cae7cc40ca772a4ba"
+  },
+  {
+   "circuit": "approveDisclosure",
+   "txHash": "b9fc37b89ccea9a3d7966032682523becce89d265d1cd847e99016b7fe4dc4e2"
+  },
+  {
+   "circuit": "openCase",
+   "txHash": "ee677189f0a3a2261e1382dfc37fb8fb3457965cda0e187232772597294080c5"
+  },
+  {
+   "circuit": "approveCase",
+   "txHash": "cb938cefe0176ba8af15b82196d9d72b3c19d015407504fbf31d7078b8d5962c"
+  }
+ ],
+ "deployedAt": "2026-11-30T12:57:00Z",
+ "keyholderPks": [
+  {
+   "x": "31028797391142401629326251836189640098202299581273493958870294162243649093066",
+   "y": "51163065492957977322015848040624137545755145642569386006840938269421854314334"
+  },
+  {
+   "x": "41282553793920140056635900558367632198832603016250373432797257024692858107514",
+   "y": "36433845968191595211861341581076231569950622880149303486932646961512403789965"
+  },
+  {
+   "x": "31633092658673685045477654011551590256853878166610821798975776179831761608488",
+   "y": "36893514072851533814367766107059268809195242168266581212874455468829921591847"
+  }
+ ],
+ "auditorPk": {
+  "x": "45529942817848991969912241108044235212297152992210662098371631919341047443763",
+  "y": "33950595029133073547718106015649485634935711953814689230382777709535515612565"
+ },
+ "disclosurePk": {
+  "x": "35208705563748865178706675972388190768466288472181012597381575255286578736193",
+  "y": "35037023929647290745599548791277135198465394216868756739629323692418555396333"
+ },
+ "settlementColor": "0000000000000000000000000000000000000000000000000000000000000000",
+ "compactVersion": "0.36.1",
+ "explorer": {
+  "tx": "https://midnightexplorer.com/transactions/{txHash}",
+  "contract": "https://midnightexplorer.com/contracts/{address}",
+  "block": "https://midnightexplorer.com/blocks/{height}"
+ },
+ "recoveredFromChain": "The deploy submitted all thirteen transactions and then threw MissingBlockfrostTokenError while building its return value, so no record was written at the time. This file was rebuilt by reading the chain: blocks 3,679,859 to 3,679,896, one ContractDeploy and twelve ContractUpdate on this address. The fix is in cli/src/deploy.ts. Note what is NOT here: the midnight-js transaction identifiers. Every other deployment record in this directory carries both an identifier and a hash, because the CLI has them at submit time. These were lost with the crash and the indexer does not expose them \u2014 its Transaction type has only a numeric row id and the hash \u2014 so the identifiers are omitted rather than filled with the row id, which is not the same thing. The hashes are real and are what the explorer keys on."
+}

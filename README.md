@@ -14,7 +14,7 @@ already split cannot be split again.
 | | |
 |---|---|
 | Live app, no wallet needed | **https://stock-and-foil.vercel.app** |
-| Walkthrough video | https://youtu.be/aHc4QGMr4ck |
+| Walkthrough video | https://youtu.be/a0eLc4jQKAQ |
 | Deployed contract (Midnight preview) | `6c42fa7d268dd9012eeec62d262689fd6a624d1cb7b7cd7f5357cdb1c84ef418` |
 | A second, independent registry (Harbour) | `6b6b80197fae97705885899bef7a13b5bd90641a1b9a1428b2e2cfa8c02d9c0b` |
 | Ask both about one receivable, live in your browser | https://stock-and-foil.vercel.app/#check |
@@ -121,7 +121,7 @@ whom, not for how much, not since when.
 - **[What the chain sees](https://stock-and-foil.vercel.app/app/ledger)** · **[the workspaces](https://stock-and-foil.vercel.app/app/seller)** · **[the evidence](https://stock-and-foil.vercel.app/proof)** · **[the deck](https://stock-and-foil.vercel.app/deck)**
 - **On a public network:** [PROOF.md](./PROOF.md) has the deployed contract on Midnight preview,
   every transaction with explorer links, and the one command that re-verifies them.
-- **Walkthrough video:** [youtu.be/aHc4QGMr4ck](https://youtu.be/aHc4QGMr4ck) — three and a half minutes, most of it live capture.
+- **Walkthrough video:** [youtu.be/a0eLc4jQKAQ](https://youtu.be/a0eLc4jQKAQ) — three minutes, most of it live capture.
 - **In five minutes:** [JUDGES.md](./JUDGES.md).
 
 ```bash
@@ -187,17 +187,15 @@ Counts and the live evidence are in [PROOF.md](./PROOF.md).
   upgrades; records carry a version for that reason.
 - The registry is young: it has been exercised end to end on a public network and in a property
   model, not by a lender's back office.
-- **Not on mainnet, after three waves of trying.** In Wave 2, three attempts were proved, balanced
-  and accepted by a mainnet node, then marked `Invalid` by the pool about 75 seconds later;
-  nothing landed and nothing was spent. The most likely cause has since been fixed upstream — the
-  single-DUST-spend `OutsideTimeToDismiss` rejection, repaired on 17 November 2026 — so that
-  diagnosis is no longer the open question it was. What stopped this wave is different and duller:
-  a mainnet wallet sync runs for hours against the only remaining public route, and nothing
-  persists wallet state between CLI invocations, so every command starts the sync again. Both
-  timings we have were taken while the machine was also running a preview deploy, so we will not
-  publish them as a measurement of anything. Preview is therefore the deployment this submission
-  stands on. [PROOF.md](./PROOF.md#mainnet-attempted-not-deployed) and
-  [docs/MAINNET.md](./docs/MAINNET.md).
+- **On Midnight mainnet since 30 November 2026.** Contract `ac1db048e1871ac6099421fb0f384d914f235c7001b1f86e2cff3b9dbbad10d4`,
+  deployed in thirteen staged transactions across blocks 3,679,859 to 3,679,896. Check it
+  without us: `npm run -w cli verify -- --network mainnet --deployment-only`.
+  Three Wave 2 attempts were proved, balanced and accepted by a mainnet node and then marked
+  invalid in the pool about 75 seconds later; the likeliest cause was fixed upstream on
+  17 November 2026. What kept it out of the two waves after that was duller — a mainnet wallet
+  syncs from genesis over roughly 2.85 million blocks and no wallet state persists between runs,
+  so every command restarted that sync. This one took six hours and sixteen minutes of sync on an
+  otherwise idle machine before it could spend anything. [PROOF.md](./PROOF.md).
 - Not audited.
 
 ## Roadmap

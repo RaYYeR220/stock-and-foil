@@ -203,6 +203,14 @@ export async function deploy(args: Args): Promise<number> {
       network,
       providers: session.providers,
       compiledAssetsPath: session.assets,
+      // 🔴 The NetworkBackend constructor re-resolves endpoints, and on a Blockfrost network that
+      // needs the token. deploy() ran all thirteen transactions and then threw
+      // MissingBlockfrostTokenError constructing its return value, because these two were missing
+      // here while the connect() path below has always passed them. The transactions were already
+      // on chain; what was lost was the record of them. Cost: a six-hour mainnet wallet sync.
+      blockfrostToken: blockfrostTokenFlag(args),
+      env: process.env,
+      endpoints: session.endpoints,
       constructorArgs: session.keys.constructorArgs,
       operator: session.keys.operator,
       verifierKeysPerTx: perTx,
